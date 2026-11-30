@@ -84,14 +84,6 @@ O script `ecosystem-nav.js` (Web Component com Shadow DOM) conecta as páginas d
 ## Estrutura de arquivos
 
 ```text
-ev/
-├── .github/
-│   └── workflows/
-│       └── ci.yml               # Validação automática de sintaxe JS e links relativos
-├── .editorconfig                # Padrão de codificação (UTF-8, LF e indentação)
-├── .gitattributes               # Normalização de quebras de linha e binários para Git
-├── .gitignore                   # Exclusão de arquivos locais, logs, pasta np/ e skills externas
-├── .nojekyll                    # Compatibilidade direta com GitHub Pages (sem Jekyll)
 ├── index.html                   # Portal principal autocontido (6 módulos + SVG memory cards)
 ├── referencias.html             # Página de referências bibliográficas e fontes científicas
 ├── src/
@@ -101,7 +93,6 @@ ev/
 ├── pcr.html                     # Laboratório Forense 3D em 5 estações
 ├── laborat_rio_virtual_3d_replica_o_do_dna.html            # Laboratório virtual 3D de replicação do DNA
 ├── simula_o_interativa_de_pcr_rea_o_em_cadeia_da_polimerase.html # Simulação interativa de PCR
-├── simulador_de_laborat_rio_de_biologia_molecular.html     # Simulador de laboratório de biologia molecular
 ├── banner.html                  # Banner Roll-Up 3D UFPA com tripé e introdução de DNA
 ├── folder.html                  # Folder 3D dobrável frente e verso
 ├── mistery.html                 # Jogo Noir Arquivo Confidencial (+ mistery-*.js)
@@ -109,7 +100,6 @@ ev/
 ├── dna-snake.html               # Jogo Arcade DNA Snake: Síntese de Fita 5′→3′ (A-T / C-G)
 ├── natal.html                   # Vila Natalina 2D ASCII + Modo 3D 2026 (Easter Egg na estrela)
 ├── rvore_de_natal_3d_ascii.html # Experiência standalone da Árvore 3D ASCII integrada ao ecossistema
-├── np/                          # Arquivos locais/apoio não versionados (docs de design, PDFs e QR codes)
 └── README.md                    # Documentação do projeto
 ```
 
@@ -124,11 +114,6 @@ npx serve .
 # ou
 python -m http.server 8000
 ```
-
-### Opção 3: Publicação no GitHub Pages
-1. Envie o repositório para o GitHub na branch `main`.
-2. Em **Settings → Pages**, selecione **Deploy from a branch**, escolha a branch `main` e a pasta `/ (root)`.
-3. O arquivo `.nojekyll` permite servir todas as páginas e assets estáticos diretamente.
 
 ## Equipe e créditos acadêmicos
 
