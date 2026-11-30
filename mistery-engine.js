@@ -62,7 +62,7 @@
                 volume: 0.58,
                 audioBuses: {
                     ambience: 0.62,
-                    music: 0.58,
+                    music: 0.78,
                     sfx: 0.85,
                     ui: 0.72
                 },

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080410" />
-  <title>DNA Forense 3D — Mistérios Genéticos | Extensão UFPA</title>
+  <title>DNA Forense 3D: Mistérios Genéticos | Extensão UFPA</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23110922' stroke='%23a855f7' stroke-width='2'/><path d='M9 7c5 0 5 18 14 18M9 25c5 0 5-18 14-18M12 11h8M12 21h8' stroke='%23e879f9' stroke-width='2' fill='none' stroke-linecap='round'/></svg>" />
 
   <!-- Tipografia Científica Alinhada ao Ecossistema UFPA -->
@@ -164,11 +164,14 @@
       font-size: 0.8125rem;
       font-weight: 700;
       text-decoration: none;
-      transition: top 0.15s var(--ease-out);
+      top: 1rem;
+      transform: translateY(-180%);
+      transition: transform 0.15s var(--ease-out);
     }
 
     .skip-link:focus {
       top: 1rem;
+      transform: translateY(0);
     }
 
     /* ============================================================
@@ -238,6 +241,14 @@
       justify-content: space-between;
       gap: 0.65rem;
       flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .hud-shell {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(14, 9, 26, 0.94);
+      }
     }
 
     .hud-brand-btn {
@@ -331,10 +342,13 @@
     }
 
     .hud-bar-fill {
+      width: 100%;
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent-cta) 0%, var(--accent-primary) 55%, var(--accent-bright) 100%);
-      transition: width 0.35s var(--ease-out);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.35s var(--ease-out);
     }
 
     .hud-actions {
@@ -1828,7 +1842,7 @@
     }
 
     body.reduced-motion * {
-      transition-duration: 0.08s !important;
+      transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
 
@@ -1841,7 +1855,7 @@
       }
 
       * {
-        transition-duration: 0.08s !important;
+        transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
     }
@@ -1989,7 +2003,7 @@
             <span class="start-subtitle">Mistérios Genéticos</span>
           </h1>
           <p class="start-lead" style="margin-top: 0.75rem;">
-            Assuma a bancada de espectroscopia UV e desvende <strong>9 estudos de caso reais</strong> usando marcadores STR autossômicos, cromossomos X/Y, DNA felino e sequências mitocondriais de 12 bases.
+            Analise 9 casos forenses usando marcadores STR autossômicos, cromossomos X e Y, DNA felino e sequências mitocondriais de 12 bases.
           </p>
         </div>
 
@@ -2290,7 +2304,7 @@
             <span class="guide-item-tag">CASO 5 • DYS391</span>
           </div>
           <p>
-            Apenas homens possuem cromossomo Y (1 alelo único). O pai transmite seu cromossomo Y praticamente intacto ao filho homem — o número de repetições deve coincidir.
+            Apenas homens têm cromossomo Y (um único alelo). O pai transmite esse cromossomo praticamente intacto ao filho homem, então o número de repetições deve coincidir.
           </p>
         </div>
 
@@ -2300,13 +2314,13 @@
             <span class="guide-item-tag">CASO 8 • DXS8378</span>
           </div>
           <p>
-            Como o pai (XY) tem apenas um cromossomo X, ele passa exatamente esse mesmo alelo X para todas as filhas. Meias-irmãs paternas compartilham ao menos 1 alelo igual.
+            Como o pai (XY) tem apenas um cromossomo X, ele passa esse mesmo alelo X para todas as filhas. Por isso, meias-irmãs paternas compartilham ao menos 1 alelo.
           </p>
         </div>
 
         <div class="guide-item">
           <div class="guide-item-title">
-            <span>4. mtDNA (DNA Mitocondrial — 12 Bases)</span>
+            <span>4. mtDNA (DNA mitocondrial, 12 bases)</span>
             <span class="guide-item-tag">CASOS 3 e 9 • HVR1</span>
           </div>
           <p>
@@ -2394,7 +2408,7 @@
         ],
         question: 'Com base na análise do DNA, Clara é adotada?',
         correctAnswer: 'Sim',
-        justification: 'Nenhum dos pais possui o alelo 6 nem o alelo 10 no marcador TH01. Como um filho biológico herda obrigatoriamente um alelo da mãe e outro do pai, há exclusão biológica de filiação, confirmando que Clara é adotada.',
+        justification: 'Nenhum dos pais tem o alelo 6 nem o alelo 10 no marcador TH01. Como um filho biológico herda obrigatoriamente um alelo da mãe e outro do pai, o exame exclui a filiação biológica e confirma que Clara é adotada.',
         highlightMode: 'parentage_none'
       },
       {
@@ -2417,7 +2431,7 @@
         ],
         question: 'O marcador analisado é compatível com a vítima ser o filho de Lúcia e Roberto?',
         correctAnswer: 'Sim',
-        justification: 'A vítima apresenta o alelo 8 (herdado de Lúcia) e o alelo 11 (herdado de Roberto), demonstrando compatibilidade genética direta. Em perícias reais, esse padrão é checado em mais de 15 marcadores para alcançar mais de 99,99% de certeza.',
+        justification: 'A vítima tem o alelo 8 (herdado de Lúcia) e o alelo 11 (herdado de Roberto), o que indica compatibilidade genética direta. Em perícias reais, esse padrão é checado em mais de 15 marcadores para passar de 99,99% de certeza.',
         highlightMode: 'match_values',
         matchedValues: [8, 11]
       },
@@ -2439,7 +2453,7 @@
         ],
         question: 'Com base no DNA mitocondrial, é possível que Lucas e Rafael sejam irmãos completos (mesmo pai e mesma mãe)?',
         correctAnswer: 'Não',
-        justification: 'O DNA mitocondrial (mtDNA) passa de mãe para filho sem recombinação, sendo idêntico entre irmãos completos. Como existem 3 bases diferentes entre as sequências (posições 3, 6 e 10), eles não têm a mesma mãe biológica e não podem ser irmãos completos.'
+        justification: 'O DNA mitocondrial (mtDNA) passa de mãe para filho sem recombinação e é idêntico entre irmãos completos. Como há 3 bases diferentes entre as sequências (posições 3, 6 e 10), eles não têm a mesma mãe biológica e não podem ser irmãos completos.'
       },
       {
         id: 4,
@@ -2449,7 +2463,7 @@
         markerName: 'CSF1PO',
         markerType: 'Autossômico',
         repeatUnit: 'AGAT',
-        readingTip: 'A mãe biológica sempre compartilha pelo menos 1 alelo igual com o bebê.',
+        readingTip: 'A mãe biológica sempre compartilha pelo menos 1 alelo com o bebê.',
         paragraphs: [
           'Poucos dias após o parto, Camila recebeu uma ligação do hospital informando sobre uma possível troca de pulseiras entre dois recém-nascidos no berçário. Abalada, ela imediatamente solicitou um exame genético no laboratório forense.',
           'Foi analisado o marcador autossômico CSF1PO (bloco repetido A G A T) para descobrir se o bebê que está em seus braços é realmente seu filho biológico.'
@@ -2460,7 +2474,7 @@
         ],
         question: 'Com base na comparação do DNA, o bebê que está com Camila é o filho biológico dela?',
         correctAnswer: 'Não',
-        justification: 'O bebê tem os alelos 7 e 12, enquanto Camila possui apenas os alelos 9 e 11 no marcador CSF1PO. Sem nenhum alelo compartilhado entre os dois, confirma-se a exclusão de maternidade e que houve troca na maternidade.',
+        justification: 'O bebê tem os alelos 7 e 12, enquanto Camila tem os alelos 9 e 11 no marcador CSF1PO. Sem nenhum alelo em comum entre os dois, o exame exclui a maternidade biológica e confirma a troca no berçário.',
         highlightMode: 'parentage_none'
       },
       {
@@ -2483,7 +2497,7 @@
         ],
         question: 'O resultado do cromossomo Y é compatível com Matheus ser filho biológico do Sr. Antônio?',
         correctAnswer: 'Sim',
-        justification: 'O cromossomo Y é transmitido praticamente intacto de pai para filho homem. Ambos possuem exatamente 10 repetições no marcador DYS391, confirmando compatibilidade paterna (na justiça, esse exame é complementado por marcadores autossômicos para distinguir pai de outros parentes homens da mesma família).',
+        justification: 'O cromossomo Y passa praticamente intacto de pai para filho homem. Ambos têm 10 repetições no marcador DYS391, o que confirma a compatibilidade paterna. Na Justiça, esse exame é complementado por marcadores autossômicos para distinguir o pai de outros parentes homens da mesma família.',
         highlightMode: 'match_values',
         matchedValues: [10]
       },
@@ -2495,9 +2509,9 @@
         markerName: 'FCA733',
         markerType: 'DNA Felino',
         repeatUnit: 'AATG',
-        readingTip: 'Por se tratar do MESMO animal, os dois alelos precisam ser exatamente iguais aos da caminha.',
+        readingTip: 'Por se tratar do mesmo animal, os dois alelos precisam ser iguais aos da caminha.',
         paragraphs: [
-          'Júlia deixou a janela do apartamento entreaberta e levou um susto ao voltar para casa: havia dois gatos rajados completamente idênticos na sala, um deles sendo seu pet Mochi e o outro o gato do vizinho.',
+          'Júlia deixou a janela do apartamento entreaberta e levou um susto ao voltar para casa: havia dois gatos rajados idênticos na sala, o seu pet Mochi e o gato do vizinho.',
           'Como os dois reagiam igual aos chamados, ela levou pelos coletados da caminha de Mochi e uma amostra de saliva do gato que estava no sofá para um teste de DNA veterinário. O laboratório comparou o marcador felino real FCA733 (bloco repetido A A T G).'
         ],
         analyzed: { label: 'Amostra da Caminha (Mochi)', alleles: [6, 9] },
@@ -2506,7 +2520,7 @@
         ],
         question: 'O gato que estava no sofá é o Mochi (o gato verdadeiro de Júlia)?',
         correctAnswer: 'Não',
-        justification: 'Apesar de ambos terem o alelo 6, o segundo alelo diverge (9 na amostra da caminha contra 11 no gato do sofá). Como o DNA de um indivíduo é igual em todas as células do corpo, esse gato é o do vizinho — Mochi é o outro felino!',
+        justification: 'Apesar de ambos terem o alelo 6, o segundo alelo diverge (9 na amostra da caminha contra 11 no gato do sofá). Como o DNA de um indivíduo é igual em todas as células do corpo, esse gato é o do vizinho, e Mochi é o outro felino.',
         highlightMode: 'identity_partial',
         matchedValues: [6],
         mismatchedValues: [9, 11]
@@ -2531,7 +2545,7 @@
         ],
         question: 'O teste confirma compatibilidade de que Sônia e Carlos são os pais biológicos de Pedro?',
         correctAnswer: 'Sim',
-        justification: 'Pedro herdou o alelo 9 de Sônia e o alelo 12 de Carlos no marcador D16S539. Esse encaixe mendeliano perfeito confirma compatibilidade biológica com o casal (ratificada na prática com um painel completo de marcadores STR).',
+        justification: 'Pedro herdou o alelo 9 de Sônia e o alelo 12 de Carlos no marcador D16S539. Esse padrão confirma a compatibilidade biológica com o casal, que na prática é validada com um painel completo de marcadores STR.',
         highlightMode: 'match_values',
         matchedValues: [9, 12]
       },
@@ -2766,16 +2780,25 @@
        5. CENA 3D REATIVA EM THREE.JS (r128) — ZERO ALOCAÇÕES NO LOOP
        ============================================================ */
     const PurpleDNA3D = (() => {
-      let scene, camera, renderer;
+      let scene, camera, renderer, containerEl;
       let helixGroup, particles;
+      let nodesInst, rodsInst, bondsInst;
       let rungItems = [];
       let strandMats = [];
+      let disposables = [];
+      let resizeObserver = null;
       let clock;
       let ready = false;
+      let disposed = false;
       let animFrameId = null;
       let reducedMotion = false;
+      let dirtyFrame = false;
 
-      // Paleta numérica sem alocar THREE.Color fora de init() (seguro offline / sem CDN)
+      // Scratch objects (zero allocations in loop)
+      let _tmpCol = null;
+      let _tmpCol2 = null;
+      let _pulseBlendCol = null;
+
       const THEME_HEX_PRESETS = {
         autosomal: { b1: 0xa855f7, b2: 0xe879f9, e1: 0x7c3aed, e2: 0xc084fc },
         chrY:      { b1: 0x6366f1, b2: 0xa855f7, e1: 0x4f46e5, e2: 0x818cf8 },
@@ -2793,8 +2816,8 @@
       let curBackbone2 = null;
       let curEmissive1 = null;
       let curEmissive2 = null;
+      let colorsDirty = true;
 
-      // Controle de interação suave (mouse + arraste)
       let mouseNormX = 0;
       let mouseNormY = 0;
       let isMouseDown = false;
@@ -2806,7 +2829,6 @@
       let manualSpinY = 0;
       let manualTiltX = 0;
 
-      // Feedback graduado em tiers (small / medium / large)
       const pulse = {
         active: false,
         tier: 'medium',
@@ -2819,24 +2841,42 @@
 
       function createSparkTexture() {
         const c = document.createElement('canvas');
-        c.width = 48;
-        c.height = 48;
+        c.width = 64;
+        c.height = 64;
         const ctx = c.getContext('2d');
-        const g = ctx.createRadialGradient(24, 24, 0, 24, 24, 24);
+        const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
         g.addColorStop(0, 'rgba(245, 240, 255, 1)');
         g.addColorStop(0.35, 'rgba(216, 180, 254, 0.65)');
         g.addColorStop(1, 'rgba(124, 58, 237, 0)');
         ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 48, 48);
-        return new THREE.CanvasTexture(c);
+        ctx.fillRect(0, 0, 64, 64);
+        const tex = new THREE.CanvasTexture(c);
+        if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+        disposables.push(tex);
+        return tex;
+      }
+
+      function isMobileViewport() {
+        return window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      }
+
+      function onContextLost(e) {
+        e.preventDefault();
+        stopLoop();
+      }
+
+      function onContextRestored() {
+        if (!document.hidden && !reducedMotion) startLoop();
+        else renderOnce();
       }
 
       function init() {
         try {
           if (typeof THREE === 'undefined') return;
-          const container = document.getElementById('three-bg-container');
-          if (!container) return;
+          containerEl = document.getElementById('three-bg-container');
+          if (!containerEl) return;
 
+          disposed = false;
           themePresets = {};
           for (const [k, hex] of Object.entries(THEME_HEX_PRESETS)) {
             themePresets[k] = {
@@ -2852,53 +2892,66 @@
           curEmissive1 = activeTheme.e1.clone();
           curEmissive2 = activeTheme.e2.clone();
           pulse.color = new THREE.Color(0x5eead4);
+          _tmpCol = new THREE.Color();
+          _tmpCol2 = new THREE.Color();
+          _pulseBlendCol = new THREE.Color();
 
           scene = new THREE.Scene();
           scene.fog = new THREE.FogExp2(0x080410, 0.032);
 
-          const w = container.clientWidth || window.innerWidth;
-          const h = container.clientHeight || window.innerHeight;
+          const w = Math.max(1, containerEl.clientWidth || window.innerWidth);
+          const h = Math.max(1, containerEl.clientHeight || window.innerHeight);
+          const isMobile = isMobileViewport();
 
           camera = new THREE.PerspectiveCamera(46, w / h, 0.1, 90);
           camera.position.set(0, 0, 17.5);
 
           renderer = new THREE.WebGLRenderer({
-            antialias: true,
+            antialias: !isMobile,
             alpha: true,
             powerPreference: 'high-performance'
           });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
           renderer.setSize(w, h);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
           renderer.setClearColor(0x080410, 0);
-          container.appendChild(renderer.domElement);
+          if (THREE.ACESFilmicToneMapping) {
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.08;
+          }
+          if (THREE.sRGBEncoding) {
+            renderer.outputEncoding = THREE.sRGBEncoding;
+          }
+          containerEl.appendChild(renderer.domElement);
 
-          renderer.domElement.addEventListener('webglcontextlost', (e) => {
-            e.preventDefault();
-            stopLoop();
-          });
-          renderer.domElement.addEventListener('webglcontextrestored', () => {
-            if (!document.hidden) startLoop();
-          });
+          renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+          renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
-          scene.add(new THREE.AmbientLight(0xd8b4fe, 0.7));
-          scene.add(new THREE.HemisphereLight(0xe879f9, 0x110922, 0.72));
+          scene.add(new THREE.AmbientLight(0xd8b4fe, 0.72));
+          scene.add(new THREE.HemisphereLight(0xe879f9, 0x110922, 0.78));
 
-          const lightA = new THREE.PointLight(0xa855f7, 2.2, 42);
+          const lightA = new THREE.PointLight(0xa855f7, 2.3, 42);
           lightA.position.set(9, 8, 12);
           scene.add(lightA);
 
-          const lightB = new THREE.PointLight(0xe879f9, 1.7, 40);
+          const lightB = new THREE.PointLight(0xe879f9, 1.8, 40);
           lightB.position.set(-9, -6, 10);
           scene.add(lightB);
 
-          const lightC = new THREE.PointLight(0x7c3aed, 1.3, 38);
-          lightC.position.set(0, 11, -9);
-          scene.add(lightC);
+          if (!isMobile) {
+            const lightC = new THREE.PointLight(0x7c3aed, 1.3, 38);
+            lightC.position.set(0, 11, -9);
+            scene.add(lightC);
+          }
 
-          buildHelix();
-          buildParticles();
+          buildHelix(isMobile);
+          buildParticles(isMobile);
 
-          window.addEventListener('resize', onResize);
+          if (typeof ResizeObserver !== 'undefined') {
+            resizeObserver = new ResizeObserver(onResize);
+            resizeObserver.observe(containerEl);
+          } else {
+            window.addEventListener('resize', onResize);
+          }
           window.addEventListener('mousemove', onMouseMove);
           window.addEventListener('mousedown', onMouseDown);
           window.addEventListener('mouseup', onMouseUp);
@@ -2911,13 +2964,15 @@
 
           clock = new THREE.Clock();
           ready = true;
-          startLoop();
+          colorsDirty = true;
+          if (reducedMotion) renderOnce();
+          else startLoop();
         } catch (err) {
           console.warn('Cena 3D desativada (WebGL indisponível):', err);
         }
       }
 
-      function buildHelix() {
+      function buildHelix(isMobile) {
         helixGroup = new THREE.Group();
         helixGroup.rotation.z = 0.24;
         scene.add(helixGroup);
@@ -2926,15 +2981,15 @@
         const height = 20.5;
         const radius = 2.3;
         const twist = 0.43;
+        const grooveOffset = 2.35; // Sulco assimétrico de B-DNA
 
         const pts1 = [];
         const pts2 = [];
 
-        const nodeGeo = new THREE.SphereGeometry(0.16, 10, 10);
-        const halfLen = radius - 0.24;
-        const rodGeo = new THREE.CylinderGeometry(0.09, 0.09, halfLen, 8);
-        rodGeo.rotateZ(Math.PI / 2);
-        const centerGeo = new THREE.SphereGeometry(0.1, 8, 8);
+        const nodeGeo = new THREE.SphereGeometry(0.16, isMobile ? 8 : 10, isMobile ? 8 : 10);
+        const rodGeo = new THREE.CylinderGeometry(0.088, 0.088, 1, isMobile ? 6 : 8);
+        const centerGeo = new THREE.SphereGeometry(0.11, isMobile ? 6 : 8, isMobile ? 6 : 8);
+        disposables.push(nodeGeo, rodGeo, centerGeo);
 
         const strandMat1 = new THREE.MeshStandardMaterial({
           color: curBackbone1.clone(),
@@ -2952,7 +3007,34 @@
           metalness: 0.55
         });
 
+        const nodeSharedMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: 0x2e1065,
+          emissiveIntensity: 0.35,
+          roughness: 0.25,
+          metalness: 0.4
+        });
+
+        const rodSharedMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: 0x1e0b3a,
+          emissiveIntensity: 0.3,
+          roughness: 0.28,
+          metalness: 0.25
+        });
+
+        const bondSharedMat = new THREE.MeshBasicMaterial({
+          color: 0xffffff
+        });
+
         strandMats = [strandMat1, strandMat2];
+        disposables.push(strandMat1, strandMat2, nodeSharedMat, rodSharedMat, bondSharedMat);
+
+        nodesInst = new THREE.InstancedMesh(nodeGeo, nodeSharedMat, numPairs * 2);
+        rodsInst = new THREE.InstancedMesh(rodGeo, rodSharedMat, numPairs * 2);
+        bondsInst = new THREE.InstancedMesh(centerGeo, bondSharedMat, numPairs);
+        helixGroup.add(nodesInst, rodsInst, bondsInst);
+        disposables.push(nodesInst, rodsInst, bondsInst);
 
         const pairPalette = [
           [0xc084fc, 0x7c3aed],
@@ -2961,6 +3043,14 @@
           [0xf0abfc, 0x6d28d9]
         ];
 
+        const UP = new THREE.Vector3(0, 1, 0);
+        const dummy = new THREE.Object3D();
+        const p1 = new THREE.Vector3();
+        const p2 = new THREE.Vector3();
+        const mid = new THREE.Vector3();
+        const dir = new THREE.Vector3();
+        const qRod = new THREE.Quaternion();
+
         rungItems = [];
 
         for (let i = 0; i < numPairs; i++) {
@@ -2968,82 +3058,78 @@
           const y = (t - 0.5) * height;
           const angle = i * twist;
 
-          const x1 = Math.cos(angle) * radius;
-          const z1 = Math.sin(angle) * radius;
-          const x2 = Math.cos(angle + Math.PI) * radius;
-          const z2 = Math.sin(angle + Math.PI) * radius;
+          p1.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+          p2.set(Math.cos(angle + grooveOffset) * radius, y, Math.sin(angle + grooveOffset) * radius);
+          pts1.push(p1.clone());
+          pts2.push(p2.clone());
 
-          pts1.push(new THREE.Vector3(x1, y, z1));
-          pts2.push(new THREE.Vector3(x2, y, z2));
+          const idx1 = i * 2;
+          const idx2 = i * 2 + 1;
 
-          const s1 = new THREE.Mesh(nodeGeo, strandMat1);
-          s1.position.set(x1, y, z1);
-          helixGroup.add(s1);
+          dummy.position.copy(p1);
+          dummy.quaternion.set(0, 0, 0, 1);
+          dummy.scale.set(1, 1, 1);
+          dummy.updateMatrix();
+          nodesInst.setMatrixAt(idx1, dummy.matrix);
+          nodesInst.setColorAt(idx1, curBackbone1);
 
-          const s2 = new THREE.Mesh(nodeGeo, strandMat2);
-          s2.position.set(x2, y, z2);
-          helixGroup.add(s2);
+          dummy.position.copy(p2);
+          dummy.updateMatrix();
+          nodesInst.setMatrixAt(idx2, dummy.matrix);
+          nodesInst.setColorAt(idx2, curBackbone2);
 
-          const rung = new THREE.Group();
-          rung.position.set(0, y, 0);
-          rung.rotation.y = -angle;
+          dir.subVectors(p2, p1);
+          const span = dir.length();
+          dir.normalize();
+          mid.addVectors(p1, p2).multiplyScalar(0.5);
+          const rodLen = Math.max(0.4, span * 0.5 - 0.14);
+          qRod.setFromUnitVectors(UP, dir);
 
           const [hexL, hexR] = pairPalette[i % pairPalette.length];
-          const baseColorL = new THREE.Color(hexL);
-          const baseColorR = new THREE.Color(hexR);
+          const origL = new THREE.Color(hexL);
+          const origR = new THREE.Color(hexR);
 
-          const matL = new THREE.MeshStandardMaterial({
-            color: baseColorL.clone(),
-            emissive: baseColorL.clone(),
-            emissiveIntensity: 0.42,
-            roughness: 0.3,
-            metalness: 0.3
-          });
+          dummy.position.copy(p1).addScaledVector(dir, rodLen * 0.5 + 0.06);
+          dummy.quaternion.copy(qRod);
+          dummy.scale.set(1, rodLen, 1);
+          dummy.updateMatrix();
+          rodsInst.setMatrixAt(idx1, dummy.matrix);
+          rodsInst.setColorAt(idx1, origL);
 
-          const matR = new THREE.MeshStandardMaterial({
-            color: baseColorR.clone(),
-            emissive: baseColorR.clone(),
-            emissiveIntensity: 0.42,
-            roughness: 0.3,
-            metalness: 0.3
-          });
+          dummy.position.copy(p2).addScaledVector(dir, -(rodLen * 0.5 + 0.06));
+          dummy.updateMatrix();
+          rodsInst.setMatrixAt(idx2, dummy.matrix);
+          rodsInst.setColorAt(idx2, origR);
 
-          const rodL = new THREE.Mesh(rodGeo, matL);
-          rodL.position.x = halfLen * 0.5 + 0.12;
-          rung.add(rodL);
+          dummy.position.copy(mid);
+          dummy.quaternion.set(0, 0, 0, 1);
+          dummy.scale.set(1, 1, 1);
+          dummy.updateMatrix();
+          bondsInst.setMatrixAt(i, dummy.matrix);
+          bondsInst.setColorAt(i, curEmissive2);
 
-          const rodR = new THREE.Mesh(rodGeo, matR);
-          rodR.position.x = -(halfLen * 0.5 + 0.12);
-          rung.add(rodR);
-
-          const bondMat = new THREE.MeshStandardMaterial({
-            color: 0xf5f0ff,
-            emissive: 0xe879f9,
-            emissiveIntensity: 0.85,
-            roughness: 0.2
-          });
-          rung.add(new THREE.Mesh(centerGeo, bondMat));
-
-          helixGroup.add(rung);
-
-          rungItems.push({
-            t,
-            matL,
-            matR,
-            bondMat,
-            origL: baseColorL,
-            origR: baseColorR
-          });
+          rungItems.push({ t, idxL: idx1, idxR: idx2, origL, origR });
         }
+
+        nodesInst.instanceMatrix.needsUpdate = true;
+        if (nodesInst.instanceColor) nodesInst.instanceColor.needsUpdate = true;
+        rodsInst.instanceMatrix.needsUpdate = true;
+        if (rodsInst.instanceColor) rodsInst.instanceColor.needsUpdate = true;
+        bondsInst.instanceMatrix.needsUpdate = true;
+        if (bondsInst.instanceColor) bondsInst.instanceColor.needsUpdate = true;
 
         const curve1 = new THREE.CatmullRomCurve3(pts1);
         const curve2 = new THREE.CatmullRomCurve3(pts2);
-        helixGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve1, 88, 0.11, 8, false), strandMat1));
-        helixGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve2, 88, 0.11, 8, false), strandMat2));
+        const tubeSegs = isMobile ? 52 : 88;
+        const tubeGeo1 = new THREE.TubeGeometry(curve1, tubeSegs, 0.11, isMobile ? 6 : 8, false);
+        const tubeGeo2 = new THREE.TubeGeometry(curve2, tubeSegs, 0.11, isMobile ? 6 : 8, false);
+        disposables.push(tubeGeo1, tubeGeo2);
+        helixGroup.add(new THREE.Mesh(tubeGeo1, strandMat1));
+        helixGroup.add(new THREE.Mesh(tubeGeo2, strandMat2));
       }
 
-      function buildParticles() {
-        const count = 120;
+      function buildParticles(isMobile) {
+        const count = isMobile ? 64 : 120;
         const pos = new Float32Array(count * 3);
         const cols = new Float32Array(count * 3);
         const palette = [
@@ -3077,22 +3163,56 @@
           depthWrite: false,
           blending: THREE.AdditiveBlending
         });
+        disposables.push(geo, mat);
 
         particles = new THREE.Points(geo, mat);
         scene.add(particles);
+      }
+
+      function applyThemeImmediateColors() {
+        if (!ready) return;
+        for (let i = 0; i < rungItems.length; i++) {
+          const item = rungItems[i];
+          nodesInst.setColorAt(item.idxL, curBackbone1);
+          nodesInst.setColorAt(item.idxR, curBackbone2);
+          rodsInst.setColorAt(item.idxL, item.origL);
+          rodsInst.setColorAt(item.idxR, item.origR);
+          bondsInst.setColorAt(i, curEmissive2);
+        }
+        if (nodesInst.instanceColor) nodesInst.instanceColor.needsUpdate = true;
+        if (rodsInst.instanceColor) rodsInst.instanceColor.needsUpdate = true;
+        if (bondsInst.instanceColor) bondsInst.instanceColor.needsUpdate = true;
       }
 
       function setCaseTheme(category) {
         activeCategory = THEME_HEX_PRESETS[category] ? category : 'autosomal';
         if (themePresets) {
           activeTheme = themePresets[activeCategory];
+          colorsDirty = true;
+          if (reducedMotion && ready) {
+            curBackbone1.copy(activeTheme.b1);
+            curBackbone2.copy(activeTheme.b2);
+            curEmissive1.copy(activeTheme.e1);
+            curEmissive2.copy(activeTheme.e2);
+            strandMats[0].color.copy(curBackbone1);
+            strandMats[1].color.copy(curBackbone2);
+            strandMats[0].emissive.copy(curEmissive1);
+            strandMats[1].emissive.copy(curEmissive2);
+            applyThemeImmediateColors();
+            renderOnce();
+          }
         }
       }
 
       function setReducedMotion(flag) {
         reducedMotion = Boolean(flag);
-        if (ready && renderer && scene && camera) {
-          renderer.render(scene, camera);
+        if (!ready) return;
+        if (reducedMotion) {
+          stopLoop();
+          renderOnce();
+        } else if (!document.hidden) {
+          if (clock) clock.getDelta();
+          startLoop();
         }
       }
 
@@ -3117,17 +3237,25 @@
           pulse.duration = 1.45;
           pulse.spinBoost = reducedMotion ? 0 : (isCorrect ? 2.1 : 0.65);
         }
+
+        if (reducedMotion) {
+          pulse.progress = 0.65;
+          renderOnce();
+          pulse.active = false;
+        }
       }
 
       function onResize() {
-        if (!renderer || !camera) return;
-        const container = document.getElementById('three-bg-container');
-        const w = container ? container.clientWidth : window.innerWidth;
-        const h = container ? container.clientHeight : window.innerHeight;
+        if (!renderer || !camera || !containerEl || disposed) return;
+        const w = containerEl.clientWidth || window.innerWidth;
+        const h = containerEl.clientHeight || window.innerHeight;
         if (!w || !h) return;
+        const isMobile = isMobileViewport();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        if (reducedMotion) renderOnce();
       }
 
       function onMouseDown(e) {
@@ -3151,6 +3279,11 @@
           manualTiltX = Math.max(-0.42, Math.min(0.42, manualTiltX + dy * 0.004));
           prevX = e.clientX;
           prevY = e.clientY;
+          if (reducedMotion) {
+            helixGroup.rotation.y += dx * 0.008;
+            helixGroup.rotation.x = manualTiltX;
+            renderOnce();
+          }
         }
       }
 
@@ -3175,6 +3308,10 @@
           const dy = y - touchStartY;
           if (Math.abs(dx) > Math.abs(dy) * 0.75) {
             manualSpinY += dx * 0.0065;
+            if (reducedMotion) {
+              helixGroup.rotation.y += dx * 0.0065;
+              renderOnce();
+            }
           }
           touchStartX = x;
           touchStartY = y;
@@ -3188,14 +3325,15 @@
       function onVisibilityChange() {
         if (document.hidden) {
           stopLoop();
-        } else if (ready) {
+        } else if (ready && !disposed) {
           if (clock) clock.getDelta();
-          startLoop();
+          if (reducedMotion) renderOnce();
+          else startLoop();
         }
       }
 
       function startLoop() {
-        if (animFrameId !== null) return;
+        if (animFrameId !== null || reducedMotion || disposed) return;
         animFrameId = requestAnimationFrame(animate);
       }
 
@@ -3206,21 +3344,23 @@
         }
       }
 
-      function animate() {
-        animFrameId = requestAnimationFrame(animate);
-        if (!ready || !renderer || !scene || !camera) return;
+      function stepScene(dt, elapsed) {
+        const lerpRate = 1 - Math.exp(-3.2 * dt);
+        const needThemeLerp =
+          colorsDirty ||
+          Math.abs(curBackbone1.r - activeTheme.b1.r) > 0.002 ||
+          Math.abs(curBackbone2.g - activeTheme.b2.g) > 0.002 ||
+          Math.abs(curEmissive2.b - activeTheme.e2.b) > 0.002;
 
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.getElapsedTime();
-
-        // Transição suave da paleta da hélice conforme o tipo de marcador do caso
-        const lerpRate = Math.min(1, dt * 3.2);
-        curBackbone1.lerp(activeTheme.b1, lerpRate);
-        curBackbone2.lerp(activeTheme.b2, lerpRate);
-        curEmissive1.lerp(activeTheme.e1, lerpRate);
-        curEmissive2.lerp(activeTheme.e2, lerpRate);
-        strandMats[0].color.copy(curBackbone1);
-        strandMats[1].color.copy(curBackbone2);
+        if (needThemeLerp) {
+          curBackbone1.lerp(activeTheme.b1, lerpRate);
+          curBackbone2.lerp(activeTheme.b2, lerpRate);
+          curEmissive1.lerp(activeTheme.e1, lerpRate);
+          curEmissive2.lerp(activeTheme.e2, lerpRate);
+          strandMats[0].color.copy(curBackbone1);
+          strandMats[1].color.copy(curBackbone2);
+          colorsDirty = true;
+        }
 
         if (pulse.spinBoost > 0.01) {
           pulse.spinBoost *= Math.pow(0.26, dt);
@@ -3228,72 +3368,68 @@
           pulse.spinBoost = 0;
         }
 
-        const baseSpin = reducedMotion ? 0.04 : 0.26;
-        const frameStep = dt * 60;
-        helixGroup.rotation.y += (baseSpin + pulse.spinBoost) * dt;
-
-        if (Math.abs(manualSpinY) > 0.0001) {
-          helixGroup.rotation.y += manualSpinY * Math.min(1, 0.16 * frameStep);
-          manualSpinY *= Math.pow(0.88, frameStep);
-        }
-
-        const idleTilt = reducedMotion ? 0 : Math.sin(elapsed * 0.45) * 0.045;
-        const targetTilt = manualTiltX + idleTilt;
-        const tiltAlpha = 1 - Math.pow(1 - 0.06, frameStep);
-        helixGroup.rotation.x += (targetTilt - helixGroup.rotation.x) * tiltAlpha;
-
-        const camAlpha = 1 - Math.pow(1 - (reducedMotion ? 0.06 : 0.04), frameStep);
         if (!reducedMotion) {
+          const baseSpin = 0.26;
+          const frameStep = dt * 60;
+          helixGroup.rotation.y += (baseSpin + pulse.spinBoost) * dt;
+
+          if (Math.abs(manualSpinY) > 0.0001) {
+            helixGroup.rotation.y += manualSpinY * Math.min(1, 0.16 * frameStep);
+            manualSpinY *= Math.pow(0.88, frameStep);
+          }
+
+          const idleTilt = Math.sin(elapsed * 0.45) * 0.045;
+          const targetTilt = manualTiltX + idleTilt;
+          const tiltAlpha = 1 - Math.pow(1 - 0.06, frameStep);
+          helixGroup.rotation.x += (targetTilt - helixGroup.rotation.x) * tiltAlpha;
+
+          const camAlpha = 1 - Math.pow(1 - 0.04, frameStep);
           camera.position.x += (-mouseNormX * 0.85 - camera.position.x) * camAlpha;
           camera.position.y += (mouseNormY * 0.55 - camera.position.y) * camAlpha;
         } else {
-          camera.position.x += (0 - camera.position.x) * camAlpha;
-          camera.position.y += (0 - camera.position.y) * camAlpha;
+          camera.position.x = 0;
+          camera.position.y = 0;
         }
         camera.lookAt(0, 0, 0);
 
         if (pulse.active) {
-          pulse.progress += dt * (1.55 / pulse.duration);
+          if (!reducedMotion) pulse.progress += dt * (1.55 / pulse.duration);
           const waveStrength = Math.max(0, Math.sin(Math.min(pulse.progress, 1.4) * (Math.PI / 1.4)));
           const intensityScale = reducedMotion ? 0.35 : (pulse.tier === 'small' ? 0.45 : 0.72);
 
           strandMats[0].emissive.lerpColors(curEmissive1, pulse.color, waveStrength * intensityScale);
           strandMats[1].emissive.lerpColors(curEmissive2, pulse.color, waveStrength * intensityScale);
 
+          const centerT = pulse.tier === 'small' ? pulse.targetRungT : (pulse.progress - 0.1);
+          const spread = pulse.tier === 'small' ? 4.5 : 3.0;
           for (let i = 0; i < rungItems.length; i++) {
             const item = rungItems[i];
-            const centerT = pulse.tier === 'small' ? pulse.targetRungT : (pulse.progress - 0.1);
             const dist = Math.abs(item.t - centerT);
-            const spread = pulse.tier === 'small' ? 4.5 : 3.0;
             const glow = Math.max(0, 1 - dist * spread) * (reducedMotion ? 0.45 : 1);
-            item.matL.emissive.lerpColors(item.origL, pulse.color, glow);
-            item.matR.emissive.lerpColors(item.origR, pulse.color, glow);
-            item.matL.emissiveIntensity = 0.42 + glow * 1.45;
-            item.matR.emissiveIntensity = 0.42 + glow * 1.45;
-            item.bondMat.emissive.lerpColors(curEmissive2, pulse.color, glow);
-            item.bondMat.emissiveIntensity = 0.85 + glow * 1.4;
-          }
 
-          if (pulse.progress >= 1.55) {
+            _tmpCol.lerpColors(item.origL, pulse.color, glow).multiplyScalar(1 + glow * 0.9);
+            _tmpCol2.lerpColors(item.origR, pulse.color, glow).multiplyScalar(1 + glow * 0.9);
+            rodsInst.setColorAt(item.idxL, _tmpCol);
+            rodsInst.setColorAt(item.idxR, _tmpCol2);
+
+            _pulseBlendCol.lerpColors(curEmissive2, pulse.color, glow).multiplyScalar(1 + glow * 1.05);
+            bondsInst.setColorAt(i, _pulseBlendCol);
+          }
+          if (rodsInst.instanceColor) rodsInst.instanceColor.needsUpdate = true;
+          if (bondsInst.instanceColor) bondsInst.instanceColor.needsUpdate = true;
+
+          if (!reducedMotion && pulse.progress >= 1.55) {
             pulse.active = false;
             strandMats[0].emissive.copy(curEmissive1);
             strandMats[1].emissive.copy(curEmissive2);
-            for (let i = 0; i < rungItems.length; i++) {
-              const item = rungItems[i];
-              item.matL.emissive.copy(item.origL);
-              item.matR.emissive.copy(item.origR);
-              item.matL.emissiveIntensity = 0.42;
-              item.matR.emissiveIntensity = 0.42;
-              item.bondMat.emissive.copy(curEmissive2);
-              item.bondMat.emissiveIntensity = 0.85;
-            }
+            applyThemeImmediateColors();
           }
         } else {
           strandMats[0].emissive.copy(curEmissive1);
           strandMats[1].emissive.copy(curEmissive2);
-          const breath = reducedMotion ? 0.78 : (0.72 + Math.sin(elapsed * 1.8) * 0.18);
-          for (let i = 0; i < rungItems.length; i++) {
-            rungItems[i].bondMat.emissiveIntensity = breath;
+          if (colorsDirty) {
+            applyThemeImmediateColors();
+            colorsDirty = false;
           }
         }
 
@@ -3301,11 +3437,63 @@
           particles.rotation.y = elapsed * 0.025;
           particles.position.y = Math.sin(elapsed * 0.35) * 0.35;
         }
+      }
 
+      function renderOnce() {
+        if (!ready || disposed || !renderer || !scene || !camera) return;
+        stepScene(0.016, clock ? clock.getElapsedTime() : 0);
         renderer.render(scene, camera);
       }
 
-      return { init, setCaseTheme, setReducedMotion, triggerFeedback };
+      function animate() {
+        if (reducedMotion || disposed) {
+          animFrameId = null;
+          return;
+        }
+        animFrameId = requestAnimationFrame(animate);
+        if (!ready || !renderer || !scene || !camera) return;
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.getElapsedTime();
+        stepScene(dt, elapsed);
+        renderer.render(scene, camera);
+      }
+
+      function dispose() {
+        if (disposed) return;
+        disposed = true;
+        ready = false;
+        stopLoop();
+        if (resizeObserver) {
+          resizeObserver.disconnect();
+          resizeObserver = null;
+        } else {
+          window.removeEventListener('resize', onResize);
+        }
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mousedown', onMouseDown);
+        window.removeEventListener('mouseup', onMouseUp);
+        window.removeEventListener('blur', onMouseUp);
+        window.removeEventListener('touchstart', onTouchStart);
+        window.removeEventListener('touchmove', onTouchMove);
+        window.removeEventListener('touchend', onTouchEnd);
+        window.removeEventListener('touchcancel', onTouchEnd);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        if (renderer && renderer.domElement) {
+          renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+          renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
+          if (renderer.domElement.parentNode === containerEl) {
+            containerEl.removeChild(renderer.domElement);
+          }
+        }
+        for (let i = 0; i < disposables.length; i++) {
+          if (disposables[i] && disposables[i].dispose) disposables[i].dispose();
+        }
+        disposables = [];
+        if (renderer && renderer.dispose) renderer.dispose();
+        renderer = null;
+      }
+
+      return { init, setCaseTheme, setReducedMotion, triggerFeedback, dispose };
     })();
 
     /* ============================================================
@@ -3474,7 +3662,7 @@
       dom.hudCounter.textContent = `Caso ${num} de ${total}`;
       dom.hudScore.textContent = `Acertos: ${score}/${total}`;
       dom.hudStreak.textContent = `Seq: ${currentStreak}`;
-      dom.hudBar.style.width = `${Math.round((num / total) * 100)}%`;
+      dom.hudBar.style.transform = `scaleX(${(num / total).toFixed(4)})`;
       dom.hudProgressbar.setAttribute('aria-valuenow', String(num));
       dom.hudCasesBadge.textContent = `(${answeredCount}/${total})`;
     }
@@ -3530,7 +3718,9 @@
         PurpleDNA3D.setCaseTheme('autosomal');
       }
       updateHUD();
-      window.scrollTo({ top: 0, behavior: State.reducedMotion ? 'auto' : 'smooth' });
+      const osPrefers = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduceScroll = State.reducedMotion || osPrefers;
+      window.scrollTo({ top: 0, behavior: reduceScroll ? 'auto' : 'smooth' });
     }
 
     /* ============================================================
@@ -3856,7 +4046,7 @@
         dom.caseOptions.innerHTML = `
           <div class="dna-group">
             <div class="dna-group-heading">
-              <span>DNA de Comparação — Banco de Dados Estadual</span>
+              <span>DNA de Comparação: Banco de Dados Estadual</span>
             </div>
             <div class="options-quad">${cards}</div>
           </div>
@@ -3894,14 +4084,14 @@
         dom.feedbackIcon.classList.add('is-correct');
         dom.feedbackIcon.innerHTML = SvgIcons.check;
         dom.feedbackHeading.classList.add('is-correct');
-        dom.feedbackHeading.textContent = 'Análise Correta — Evidência Confirmada';
-        dom.feedbackSub.textContent = `Você respondeu "${savedEntry.chosenDisplay}" — confira os destaques moleculares acima.`;
+        dom.feedbackHeading.textContent = 'Análise correta: evidência confirmada';
+        dom.feedbackSub.textContent = `Você respondeu "${savedEntry.chosenDisplay}". Confira os destaques moleculares acima.`;
       } else {
         dom.feedbackPanel.classList.add('is-wrong');
         dom.feedbackIcon.classList.add('is-wrong');
         dom.feedbackIcon.innerHTML = SvgIcons.cross;
         dom.feedbackHeading.classList.add('is-wrong');
-        dom.feedbackHeading.textContent = 'Divergência na Leitura — Confira os Destaques';
+        dom.feedbackHeading.textContent = 'Divergência na leitura: confira os destaques';
         dom.feedbackSub.textContent = `Você marcou "${savedEntry.chosenDisplay}", mas a resposta científica é "${correctDisplay}".`;
       }
 
@@ -3947,7 +4137,8 @@
       }
 
       dom.screenCase.classList.remove('panel-enter');
-      if (!State.reducedMotion) {
+      const osPrefers = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!State.reducedMotion && !osPrefers) {
         void dom.screenCase.offsetWidth;
         dom.screenCase.classList.add('panel-enter');
       }
@@ -4008,11 +4199,11 @@
 
       if (score === 9) {
         rank = 'Perito(a) Mestre em Genética Forense';
-        desc = 'Pontuação máxima! Você desvendou todos os 9 casos com leitura molecular impecável.';
+        desc = 'Pontuação máxima: você resolveu todos os 9 casos sem erros.';
         rankColor = 'var(--state-match)';
       } else if (score >= 7) {
         rank = 'Especialista em Análise de DNA';
-        desc = 'Ótimo trabalho! Você dominou quase todas as regras de herança STR, X, Y e mtDNA.';
+        desc = 'Ótimo resultado. Você aplicou bem quase todas as regras de herança STR, X, Y e mtDNA.';
         rankColor = 'var(--accent-bright)';
       } else if (score >= 5) {
         rank = 'Analista Molecular Júnior';
@@ -4020,7 +4211,7 @@
         rankColor = 'var(--text-primary)';
       } else {
         rank = 'Aprendiz de Laboratório Genético';
-        desc = 'Excelente começo! Clique em qualquer caso abaixo para revisar a justificativa e tente novamente.';
+        desc = 'Bom ponto de partida. Abra qualquer caso abaixo para revisar a justificativa e tentar de novo.';
         rankColor = 'var(--state-mismatch)';
       }
 
@@ -4387,8 +4578,13 @@
 
       applySoundUI();
       applyReducedMotionUI();
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (mq.addEventListener) mq.addEventListener('change', applyReducedMotionUI);
+      }
       bindEvents();
       PurpleDNA3D.init();
+      window.addEventListener('pagehide', () => PurpleDNA3D.dispose());
       showScreen('start');
     }
 

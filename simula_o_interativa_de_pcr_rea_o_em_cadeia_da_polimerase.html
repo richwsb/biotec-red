@@ -1,0 +1,4229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050914" />
+  <title>Simulação Interativa de PCR — Reação em Cadeia da Polimerase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       ESTILOS GLOBAIS — LABORATÓRIO MOLECULAR TECNOLÓGICO (TELA CHEIA 100vw x 100vh)
+       ========================================================================= */
+    :root {
+      --bg-deep: #050914;
+      --bg-panel: rgba(8, 13, 26, 0.80);
+      --bg-panel-strong: rgba(7, 12, 24, 0.90);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.48);
+      --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      /* Cores oficiais das bases nitrogenadas */
+      --base-a: #22c55e; /* Adenina - Verde */
+      --base-t: #ef4444; /* Timina  - Vermelho */
+      --base-c: #3b82f6; /* Citosina - Azul */
+      --base-g: #facc15; /* Guanina - Amarelo */
+
+      /* Cores térmicas do termociclador */
+      --temp-cold: #38bdf8;
+      --temp-anneal: #06b6d4;
+      --temp-extend: #10b981;
+      --temp-hot: #f97316;
+      --temp-denat: #ef4444;
+
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-pink: #f472b6;
+      --accent-violet: #a78bfa;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: rgba(34, 211, 238, 0.28);
+      color: #f8fafc;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+    }
+
+    /* =========================================================================
+       CANVAS 3D EM TELA CHEIA
+       ========================================================================= */
+    #simCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: block;
+      z-index: 1;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #simCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* =========================================================================
+       HUD SUPERIOR (IDENTIDADE, LEGENDA DE BASES E TERMOCICLADOR)
+       ========================================================================= */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) 6px calc(14px + env(safe-area-inset-left, 0px));
+      pointer-events: none;
+    }
+
+    .hud-left {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      min-width: 0;
+    }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 40px;
+      padding: 6px 12px;
+      background: var(--bg-panel-strong);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.40), var(--inner-highlight);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.80rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      color: #7dd3fc;
+      letter-spacing: 0.03em;
+      font-weight: 500;
+    }
+
+    /* Selo científico claro (mantido no DOM; integrado ao subtítulo do brand-chip no desktop para limpar o topo) */
+    .invitro-badge {
+      display: none;
+    }
+
+    /* Legenda compacta das 4 bases nitrogenadas */
+    .bases-legend {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 40px;
+      padding: 6px 12px;
+      background: var(--bg-panel-strong);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), var(--inner-highlight);
+    }
+
+    .base-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .base-swatch {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #050811;
+    }
+
+    .swatch-a { background: var(--base-a); color: #052e16; }
+    .swatch-t { background: var(--base-t); color: #fff; }
+    .swatch-c { background: var(--base-c); color: #fff; }
+    .swatch-g { background: var(--base-g); color: #422006; }
+
+    /* Botão para abrir/recolher painel lateral de componentes */
+    .btn-panel-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 6px 13px;
+      background: var(--bg-panel-strong);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: var(--radius-md);
+      color: #e0f2fe;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), var(--inner-highlight);
+    }
+
+    .btn-panel-toggle:hover {
+      background: rgba(14, 116, 144, 0.36);
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-panel-toggle.active {
+      background: rgba(6, 182, 212, 0.22);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.24), var(--inner-highlight);
+    }
+
+    /* =========================================================================
+       HUD DO TERMOCICLADOR (CANTO SUPERIOR DIREITO)
+       ========================================================================= */
+    .thermocycler-hud {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      background: var(--bg-panel-strong);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      min-width: 280px;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .thermo-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 132px;
+    }
+
+    .thermo-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .thermo-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .phase-pill {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+
+    .temp-digital {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.72rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #38bdf8;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      transition: color 0.3s ease;
+    }
+
+    .temp-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .temp-bar-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0.25);
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #06b6d4, #22d3ee);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+      transition: transform 0.12s linear, background-color 0.3s ease;
+    }
+
+    .thermo-spark-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .thermo-spark-title {
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    #thermalGraphCanvas {
+      width: 118px;
+      height: 44px;
+      border-radius: 7px;
+      background: rgba(3, 8, 20, 0.75);
+      border: 1px solid rgba(100, 175, 255, 0.16);
+      display: block;
+    }
+
+    /* =========================================================================
+       PAINEL LATERAL RECOLHÍVEL — COMPONENTES DA PCR
+       ========================================================================= */
+    .side-panel {
+      position: fixed;
+      top: calc(68px + env(safe-area-inset-top, 0px));
+      left: calc(16px + env(safe-area-inset-left, 0px));
+      z-index: 28;
+      width: 308px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100dvh - 210px);
+      background: var(--bg-panel-strong);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), var(--inner-highlight);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(0);
+      opacity: 1;
+      transition: transform 0.3s var(--ease-out-expo), opacity 0.24s ease;
+    }
+
+    .side-panel.collapsed {
+      transform: translateX(-115%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .side-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(15, 23, 42, 0.68);
+      flex-shrink: 0;
+    }
+
+    .side-panel-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .side-panel-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .side-panel-close:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #fff;
+    }
+
+    .panel-bases-mobile {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(6, 11, 22, 0.55);
+      flex-shrink: 0;
+    }
+
+    .side-panel-list {
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+    }
+
+    .side-panel-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .side-panel-list::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 99px;
+    }
+
+    .comp-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .comp-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(22, 35, 62, 0.85);
+    }
+
+    .comp-card.selected {
+      border-color: var(--accent-cyan);
+      background: rgba(14, 116, 144, 0.22);
+      box-shadow: 0 8px 20px rgba(3, 8, 20, 0.4);
+    }
+
+    .comp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .comp-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .comp-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .comp-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-out-expo), color 0.2s ease;
+    }
+
+    .comp-card.selected .comp-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-cyan);
+    }
+
+    .comp-desc {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-top: 0;
+      transition: max-height 0.28s ease, opacity 0.24s ease, margin-top 0.24s ease;
+    }
+
+    .comp-card.selected .comp-desc {
+      max-height: 110px;
+      opacity: 1;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .side-panel-hint {
+      padding: 8px 12px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      background: rgba(6, 11, 22, 0.6);
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    /* =========================================================================
+       OVERLAY DA TELA INICIAL (ETAPA 0) — OCULTADO PARA DEIXAR A CENA 3D LIMPA
+       ========================================================================= */
+    .stage0-overlay {
+      display: none !important;
+    }
+
+    .stage0-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.98);
+    }
+
+    .hero-header {
+      text-align: center;
+      max-width: 820px;
+      background: radial-gradient(ellipse at center, rgba(6, 11, 22, 0.82) 0%, rgba(6, 11, 22, 0) 76%);
+      padding: 8px 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: #f8fafc;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-subtitle {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .hero-cta-wrap {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-hero-start {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 32px;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #03131d;
+      background: linear-gradient(135deg, #22d3ee 0%, #34d399 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(34, 211, 238, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-hero-start:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56), 0 0 24px rgba(52, 211, 153, 0.35);
+    }
+
+    .btn-hero-start:active {
+      transform: scale(0.98);
+    }
+
+    .hero-drag-tip {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(6, 11, 22, 0.72);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    /* =========================================================================
+       BANNER DE DESTAQUE (ETAPA 4 — 1º CICLO / ETAPA 6 — AMPLIFICAÇÃO CONCLUÍDA)
+       ========================================================================= */
+    .stage-banner {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 18;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .stage-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .stage-banner-inner {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.88), rgba(14, 116, 144, 0.88));
+      border: 1px solid rgba(52, 211, 153, 0.65);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.35), 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .stage-banner-title {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.8vw, 1.38rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ecfdf5;
+      text-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+    }
+
+    .stage-banner-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #a7f3d0;
+    }
+
+    /* =========================================================================
+       DASHBOARD DA ETAPA 5 — CONTADOR DE CICLOS + GRÁFICO DE AMPLIFICAÇÃO
+       ========================================================================= */
+    .cycle-dashboard {
+      position: fixed;
+      top: calc(76px + env(safe-area-inset-top, 0px));
+      right: calc(16px + env(safe-area-inset-right, 0px));
+      z-index: 22;
+      width: 345px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100dvh - 216px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+      background: var(--bg-panel-strong);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), var(--inner-highlight);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      opacity: 0;
+      transform: translateX(30px);
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+    }
+
+    .cycle-dashboard.visible {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .cycle-dash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding-bottom: 8px;
+    }
+
+    .cycle-dash-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cycle-collapse-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.2s var(--ease-out-expo);
+    }
+
+    .cycle-collapse-btn:hover {
+      background: rgba(30, 41, 59, 0.95);
+      color: #f8fafc;
+    }
+
+    .cycle-dashboard.mobile-collapsed .cycle-collapse-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .cycle-counter-big {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .cycle-num-badge {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.50rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      line-height: 1;
+    }
+
+    .cycle-mol-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    .cycle-mode-btn {
+      padding: 5px 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cycle-mode-btn.auto-on {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #03151d;
+      border-color: #a7f3d0;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+    }
+
+    .cycle-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .cycle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .cycle-row.reached {
+      color: #e2e8f0;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(14, 116, 144, 0.22);
+    }
+
+    .cycle-row.current {
+      color: #ecfdf5;
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.28);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+      font-weight: 800;
+    }
+
+    .cycle-row-full {
+      grid-column: span 2;
+    }
+
+    .cycle-exact-note {
+      font-size: 0.69rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 8px;
+      padding: 6px 8px;
+      line-height: 1.35;
+    }
+
+    .amp-graph-box {
+      background: rgba(3, 8, 20, 0.82);
+      border: 1px solid rgba(100, 175, 255, 0.2);
+      border-radius: 10px;
+      padding: 7px 8px 5px;
+    }
+
+    .amp-graph-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .amp-graph-title {
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #bae6fd;
+    }
+
+    .amp-graph-legend {
+      display: flex;
+      gap: 8px;
+      font-size: 0.6rem;
+      color: #94a3b8;
+    }
+
+    .amp-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .amp-line-solid {
+      width: 12px;
+      height: 2px;
+      background: #22d3ee;
+    }
+
+    .amp-line-dash {
+      width: 12px;
+      height: 0;
+      border-top: 2px dashed #f59e0b;
+    }
+
+    #ampGraphCanvas {
+      width: 100%;
+      height: 112px;
+      display: block;
+    }
+
+    .plateau-disclaimer {
+      font-size: 0.69rem;
+      line-height: 1.42;
+      color: #cbd5e1;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .plateau-disclaimer strong {
+      color: #fbbf24;
+    }
+
+    /* =========================================================================
+       DOCK INFERIOR UNIFICADO — LEGENDA EXPLICATIVA + PROGRESSO + CONTROLES
+       ========================================================================= */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 calc(304px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(14px + env(safe-area-inset-left, 0px));
+      pointer-events: none;
+    }
+
+    @media (min-width: 1740px) {
+      .bottom-dock {
+        padding: 0 calc(16px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+      }
+    }
+
+    /* Painel unificado inferior */
+    .controls-shell {
+      pointer-events: auto;
+      width: min(1120px, 100%);
+      background: var(--bg-panel-strong);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), var(--inner-highlight);
+      padding: 8px 12px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Área integrada da legenda explicativa */
+    .caption-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 2px 7px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .caption-badge {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(34, 211, 238, 0.14);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.34);
+    }
+
+    .caption-text {
+      font-size: clamp(0.74rem, 1vw, 0.84rem);
+      color: #e2e8f0;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Indicador de progresso clicável (7 etapas) */
+    .stepper-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .step-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 6px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .step-btn:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .step-btn.completed {
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #a7f3d0;
+      background: rgba(6, 78, 59, 0.28);
+    }
+
+    .step-btn.active {
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.62), rgba(16, 185, 129, 0.35));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.3);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.62rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-btn.active .step-num {
+      background: #22d3ee;
+      color: #03151d;
+    }
+
+    /* Linha de botões interativos e velocidade */
+    .buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 8px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(56, 189, 248, 0.65);
+      transform: translateY(-1px);
+      color: #ffffff;
+    }
+
+    .ctrl-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #10b981);
+      color: #03131d;
+      border-color: rgba(167, 243, 208, 0.65);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .ctrl-btn.btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #22d3ee, #34d399);
+      color: #03131d;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.55);
+    }
+
+    .ctrl-btn.btn-cycle {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.36), rgba(34, 211, 238, 0.32));
+      border-color: rgba(167, 139, 250, 0.6);
+      color: #ede9fe;
+    }
+
+    .ctrl-btn.btn-cycle:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.62), rgba(34, 211, 238, 0.52));
+      border-color: #c4b5fd;
+    }
+
+    .ctrl-btn.btn-warn {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .ctrl-btn.btn-danger {
+      border-color: rgba(248, 113, 113, 0.38);
+      color: #fecaca;
+    }
+
+    .ctrl-btn.btn-danger:hover:not(:disabled) {
+      background: rgba(185, 28, 28, 0.45);
+      border-color: #f87171;
+    }
+
+    /* Controle de velocidade */
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 9px;
+    }
+
+    .speed-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-right: 2px;
+    }
+
+    .speed-btn {
+      padding: 4px 5px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .speed-btn:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .speed-btn.active {
+      background: rgba(34, 211, 238, 0.22);
+      border-color: var(--accent-cyan);
+      color: #67e8f9;
+    }
+
+    /* =========================================================================
+       ANIMAÇÕES CSS
+       ========================================================================= */
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% { transform: scale(1); opacity: 0.94; }
+      50% { transform: scale(1.035); opacity: 1; }
+    }
+
+    #simCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* =========================================================================
+       RESPONSIVIDADE PARA TELAS MÉDIAS E PEQUENAS
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .invitro-badge { display: none; }
+      .thermo-spark-wrap { display: none; }
+      .thermocycler-hud { min-width: 170px; }
+      .cycle-dashboard { width: 295px; }
+      .step-label-text { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .top-hud {
+        padding: calc(8px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) 6px calc(10px + env(safe-area-inset-left, 0px));
+        gap: 8px;
+        align-items: center;
+      }
+      .hud-left {
+        max-width: none;
+        flex: 1;
+        min-width: 0;
+        gap: 6px;
+      }
+      .brand-chip {
+        min-height: 40px;
+        padding: 5px 10px;
+        gap: 7px;
+      }
+      .brand-title { font-size: 0.75rem; }
+      .brand-sub { display: none; }
+      .bases-legend { display: none; }
+      .btn-panel-toggle {
+        min-height: 40px;
+        padding: 6px 10px;
+        font-size: 0.71rem;
+      }
+      .thermocycler-hud {
+        min-width: 0;
+        padding: 6px 10px;
+        gap: 6px;
+        border-radius: var(--radius-md);
+      }
+      .thermo-main { min-width: 96px; gap: 3px; }
+      .temp-digital { font-size: 1.25rem; }
+      .phase-pill { font-size: 0.58rem; padding: 2px 6px; }
+
+      /* Drawer em formato bottom sheet no mobile */
+      .side-panel {
+        top: auto;
+        left: calc(10px + env(safe-area-inset-left, 0px));
+        right: calc(10px + env(safe-area-inset-right, 0px));
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        max-width: none;
+        max-height: 58dvh;
+        z-index: 30;
+      }
+      .side-panel.collapsed {
+        transform: translateY(115%);
+        opacity: 0;
+      }
+      .side-panel-close {
+        width: 40px;
+        height: 40px;
+      }
+      .panel-bases-mobile { display: flex; }
+
+      .bottom-dock {
+        padding: 0 calc(10px + env(safe-area-inset-right, 0px)) calc(66px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
+        gap: 5px;
+      }
+      .stage0-overlay {
+        padding: calc(70px + env(safe-area-inset-top, 0px)) 14px calc(225px + env(safe-area-inset-bottom, 0px));
+      }
+      .hero-title { font-size: clamp(1.1rem, 4.8vw, 1.45rem); }
+      .hero-subtitle { font-size: 0.66rem; letter-spacing: 0.06em; }
+      .btn-hero-start { min-height: 48px; padding: 12px 26px; font-size: 0.9rem; }
+      .hero-drag-tip { font-size: 0.68rem; text-align: center; }
+
+      .caption-bar {
+        padding: 2px 2px 6px;
+        max-height: 58px;
+        overflow-y: auto;
+      }
+      .caption-text { font-size: 0.78rem; line-height: 1.36; }
+      .caption-badge { display: none; }
+      .controls-shell, .thermocycler-hud, .side-panel, .cycle-dashboard {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .controls-shell { padding: 7px 8px; gap: 6px; }
+      .stepper-row { gap: 4px; }
+      .step-btn { min-height: 36px; padding: 4px 2px; }
+      .buttons-row { gap: 6px; }
+      .btn-group { width: 100%; gap: 5px; }
+      .ctrl-btn {
+        min-height: 38px;
+        padding: 7px 10px;
+        font-size: 0.68rem;
+        flex: 1 1 auto;
+      }
+      .speed-control {
+        width: 100%;
+        justify-content: space-between;
+        padding: 3px 6px;
+      }
+      .speed-btn {
+        min-height: 34px;
+        flex: 1;
+        text-align: center;
+      }
+
+      .stage-banner { top: calc(64px + env(safe-area-inset-top, 0px)); max-width: calc(100vw - 20px); }
+      .stage-banner-inner { padding: 8px 14px; }
+      .stage-banner-sub { font-size: 0.68rem; }
+
+      .cycle-dashboard {
+        top: auto;
+        bottom: calc(224px + env(safe-area-inset-bottom, 0px));
+        right: calc(10px + env(safe-area-inset-right, 0px));
+        left: calc(10px + env(safe-area-inset-left, 0px));
+        width: auto;
+        max-width: none;
+        max-height: 34dvh;
+        padding: 9px 11px;
+        gap: 6px;
+        transform: translateY(18px);
+      }
+      .cycle-dashboard.visible { transform: translateY(0); }
+      .cycle-collapse-btn { display: inline-flex; }
+      .cycle-dashboard.mobile-collapsed {
+        max-height: none;
+        overflow: hidden;
+      }
+      .cycle-dashboard.mobile-collapsed .cycle-dash-top {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .cycle-dashboard.mobile-collapsed .cycle-list,
+      .cycle-dashboard.mobile-collapsed .cycle-exact-note,
+      .cycle-dashboard.mobile-collapsed .amp-graph-box,
+      .cycle-dashboard.mobile-collapsed .plateau-disclaimer {
+        display: none;
+      }
+      #ampGraphCanvas { height: 78px; }
+    }
+
+    @media (max-width: 420px) {
+      .brand-title { font-size: 0.7rem; letter-spacing: 0.03em; }
+      .btn-panel-toggle { padding: 6px 8px; font-size: 0.66rem; }
+      .thermo-main { min-width: 84px; }
+      .temp-digital { font-size: 1.12rem; }
+      .ctrl-btn { padding: 6px 7px; font-size: 0.64rem; }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      .top-hud { padding: 6px 12px 4px; }
+      .brand-chip, .btn-panel-toggle { min-height: 34px; }
+      .thermocycler-hud { padding: 5px 9px; }
+      .temp-digital { font-size: 1.15rem; }
+      .bottom-dock { padding: 0 calc(16px + env(safe-area-inset-right, 0px)) calc(54px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px)); gap: 4px; }
+      .caption-bar { padding: 5px 10px; max-height: 44px; }
+      .controls-shell { padding: 5px 8px; gap: 4px; }
+      .step-btn { min-height: 30px; }
+      .ctrl-btn { min-height: 32px; padding: 4px 8px; }
+      .speed-btn { min-height: 28px; }
+      .stage0-overlay { padding: 52px 16px 145px; }
+      .hero-drag-tip { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       CANVAS PRINCIPAL 3D EM TELA CHEIA (HiDPI)
+       ========================================================================= -->
+  <canvas id="simCanvas" aria-label="Simulação molecular 3D da Reação em Cadeia da Polimerase (PCR)"></canvas>
+
+  <!-- =========================================================================
+       HUD SUPERIOR — IDENTIDADE + SELO IN VITRO + BASES + TERMOCICLADOR
+       ========================================================================= -->
+  <header class="top-hud">
+    <div class="hud-left">
+      <div class="brand-chip" title="A PCR ocorre in vitro em um termociclador, controlada por ciclos térmicos">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">Laboratório Virtual • PCR</div>
+          <div class="brand-sub">In Vitro • Diagnóstico Molecular &amp; Forense</div>
+        </div>
+      </div>
+
+      <div class="invitro-badge" title="A PCR ocorre em laboratório dentro de um termociclador, controlada por ciclos térmicos — não envolve helicase ou primase celular.">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6" />
+          <path d="M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3" />
+          <path d="M7.5 15h9" />
+        </svg>
+        <span><strong>IN VITRO</strong> • Termociclador (ciclos térmicos)</span>
+      </div>
+
+      <div class="bases-legend" aria-label="Legenda das bases nitrogenadas">
+        <span class="base-pill"><span class="base-swatch swatch-a">A</span>Adenina</span>
+        <span class="base-pill"><span class="base-swatch swatch-t">T</span>Timina</span>
+        <span class="base-pill"><span class="base-swatch swatch-c">C</span>Citosina</span>
+        <span class="base-pill"><span class="base-swatch swatch-g">G</span>Guanina</span>
+      </div>
+
+      <button id="btnTogglePanel" class="btn-panel-toggle" type="button" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 4c4 0 4 16 8 16s4-16 8-16" />
+          <path d="M4 20c4 0 4-16 8-16s4 16 8 16" />
+          <line x1="7" y1="8.5" x2="17" y2="8.5" />
+          <line x1="7" y1="15.5" x2="17" y2="15.5" />
+        </svg>
+        <span>Componentes da PCR</span>
+      </button>
+    </div>
+
+    <!-- HUD Digital do Termociclador -->
+    <div id="thermoHud" class="thermocycler-hud" aria-live="polite">
+      <div class="thermo-main">
+        <div class="thermo-top-row">
+          <span class="thermo-label">Termociclador</span>
+          <span id="phasePill" class="phase-pill">Preparo</span>
+        </div>
+        <div id="tempDigital" class="temp-digital">25,0 °C</div>
+        <div class="temp-bar-track">
+          <div id="tempBarFill" class="temp-bar-fill"></div>
+        </div>
+      </div>
+      <div class="thermo-spark-wrap">
+        <span class="thermo-spark-title">Perfil Térmico (°C)</span>
+        <canvas id="thermalGraphCanvas" width="236" height="88"></canvas>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       PAINEL LATERAL RECOLHÍVEL — COMPONENTES DA PCR
+       ========================================================================= -->
+  <aside id="componentsPanel" class="side-panel collapsed" aria-label="Componentes da PCR">
+    <div class="side-panel-header">
+      <span class="side-panel-title">Componentes da Reação</span>
+      <button id="btnClosePanel" class="side-panel-close" type="button" title="Recolher painel" aria-label="Fechar painel de componentes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="panel-bases-mobile" aria-label="Legenda das bases nitrogenadas">
+      <span class="base-pill"><span class="base-swatch swatch-a">A</span>Adenina</span>
+      <span class="base-pill"><span class="base-swatch swatch-t">T</span>Timina</span>
+      <span class="base-pill"><span class="base-swatch swatch-c">C</span>Citosina</span>
+      <span class="base-pill"><span class="base-swatch swatch-g">G</span>Guanina</span>
+    </div>
+    <div class="side-panel-list" id="componentsList">
+      <!-- DNA molde -->
+      <div class="comp-card" data-comp="template">
+        <div class="comp-header">
+          <div class="comp-left">
+            <span class="comp-dot" style="background:#38bdf8; box-shadow:0 0 8px #38bdf8;"></span>
+            <span class="comp-name">DNA molde</span>
+          </div>
+          <svg class="comp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="comp-desc">Molécula que contém a sequência que será amplificada.</div>
+      </div>
+
+      <!-- Primer forward e reverse -->
+      <div class="comp-card" data-comp="primers">
+        <div class="comp-header">
+          <div class="comp-left">
+            <span class="comp-dot" style="background:#f472b6; box-shadow:0 0 8px #f472b6;"></span>
+            <span class="comp-name">Primer forward e reverse</span>
+          </div>
+          <svg class="comp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="comp-desc">Pequenos fragmentos de DNA que delimitam a região-alvo e permitem o início da síntese.</div>
+      </div>
+
+      <!-- Taq DNA polimerase -->
+      <div class="comp-card" data-comp="taq">
+        <div class="comp-header">
+          <div class="comp-left">
+            <span class="comp-dot" style="background:#10b981; box-shadow:0 0 8px #10b981;"></span>
+            <span class="comp-name">Taq DNA polimerase</span>
+          </div>
+          <svg class="comp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="comp-desc">Enzima termoestável responsável por sintetizar as novas fitas de DNA.</div>
+      </div>
+
+      <!-- dNTPs -->
+      <div class="comp-card" data-comp="dntps">
+        <div class="comp-header">
+          <div class="comp-left">
+            <span class="comp-dot" style="background:#facc15; box-shadow:0 0 8px #facc15;"></span>
+            <span class="comp-name">dNTPs</span>
+          </div>
+          <svg class="comp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="comp-desc">Nucleotídeos utilizados para formar as novas cadeias de DNA.</div>
+      </div>
+
+      <!-- Mg2+ -->
+      <div class="comp-card" data-comp="mg">
+        <div class="comp-header">
+          <div class="comp-left">
+            <span class="comp-dot" style="background:#a78bfa; box-shadow:0 0 8px #a78bfa;"></span>
+            <span class="comp-name">Mg²⁺</span>
+          </div>
+          <svg class="comp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="comp-desc">Cofator necessário para a atividade da DNA polimerase.</div>
+      </div>
+    </div>
+    <div class="side-panel-hint">
+      Clique em um componente para ler a explicação e destacá-lo na animação 3D.
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       TELA INICIAL (ETAPA 0) — TÍTULO + BOTÃO INICIAR PCR
+       ========================================================================= -->
+  <div id="stage0Overlay" class="stage0-overlay">
+    <div class="hero-header">
+      <h1 class="hero-title">PCR — COMO AMPLIFICAR UM FRAGMENTO ESPECÍFICO DE DNA?</h1>
+      <p class="hero-subtitle">Biotecnologia • Amplificação Molecular In Vitro</p>
+    </div>
+    <div class="hero-cta-wrap">
+      <button id="btnHeroStart" class="btn-hero-start" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <span>INICIAR PCR</span>
+      </button>
+      <div class="hero-drag-tip">Arraste a cena 3D com o mouse ou toque para ajustar o ângulo de visão</div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       BANNER DE MARCO (ETAPA 4 E ETAPA 6)
+       ========================================================================= -->
+  <div id="stageBanner" class="stage-banner" aria-live="polite">
+    <div class="stage-banner-inner">
+      <div id="stageBannerTitle" class="stage-banner-title">1º CICLO CONCLUÍDO — 2 MOLÉCULAS DE DNA</div>
+      <div id="stageBannerSub" class="stage-banner-sub">Cada fita original serviu de molde para gerar uma nova dupla fita</div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DASHBOARD DA ETAPA 5 — CONTADOR DE CICLOS + GRÁFICO DE AMPLIFICAÇÃO
+       ========================================================================= -->
+  <section id="cycleDashboard" class="cycle-dashboard" aria-label="Painel de amplificação exponencial">
+    <div class="cycle-dash-top">
+      <div class="cycle-counter-big">
+        <span id="dashCycleNum" class="cycle-num-badge">CICLO 1</span>
+        <span id="dashMolCount" class="cycle-mol-count">2 moléculas</span>
+      </div>
+      <div class="cycle-dash-actions">
+        <button id="btnAutoCycles" class="cycle-mode-btn" type="button">Auto Ciclos: OFF</button>
+        <button id="btnToggleCycleDash" class="cycle-collapse-btn" type="button" aria-expanded="true" aria-label="Recolher painel de ciclos" title="Recolher ou expandir painel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cycle-list" id="cycleList">
+      <div class="cycle-row current" data-cycle="1"><span>CICLO 1</span><span>2 moléculas</span></div>
+      <div class="cycle-row" data-cycle="2"><span>CICLO 2</span><span>4 moléculas</span></div>
+      <div class="cycle-row" data-cycle="3"><span>CICLO 3</span><span>8 moléculas</span></div>
+      <div class="cycle-row" data-cycle="4"><span>CICLO 4</span><span>16 moléculas</span></div>
+      <div class="cycle-row cycle-row-full" data-cycle="5"><span>CICLO 5</span><span>32 moléculas (2⁵)</span></div>
+    </div>
+
+    <div id="cycleExactNote" class="cycle-exact-note">
+      <strong>Ciclo 1:</strong> As fitas recém-sintetizadas iniciam no primer, mas ainda se estendem além da região-alvo.
+    </div>
+
+    <div class="amp-graph-box">
+      <div class="amp-graph-header">
+        <span class="amp-graph-title">Curva de Amplificação</span>
+        <div class="amp-graph-legend">
+          <span class="amp-legend-item"><span class="amp-line-solid"></span>Teórica (2ⁿ)</span>
+          <span class="amp-legend-item"><span class="amp-line-dash"></span>Platô real</span>
+        </div>
+      </div>
+      <canvas id="ampGraphCanvas" width="600" height="224"></canvas>
+    </div>
+
+    <div class="plateau-disclaimer">
+      <strong>Nota científica:</strong> Os valores 2, 4, 8, 16, 32 representam a <strong>amplificação teórica ideal (100% de eficiência)</strong>. Na prática, a eficiência não é de 100% em todos os ciclos e o consumo de primers/dNTPs e perda gradual da enzima levam a reação a uma <strong>fase de platô</strong>.
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       DOCK INFERIOR UNIFICADO — LEGENDA EXPLICATIVA + PROGRESSO + CONTROLES
+       ========================================================================= -->
+  <footer class="bottom-dock">
+    <div class="controls-shell">
+      <div class="caption-bar" aria-live="polite">
+        <span id="captionBadge" class="caption-badge">ETAPA 0 • PREPARO</span>
+        <p id="captionText" class="caption-text">
+          Preparando a mistura de reação da PCR no tubo de microcentrífuga: DNA molde com fragmento-alvo destacado, primers forward e reverse, Taq DNA polimerase, dNTPs, tampão de reação e íons Mg²⁺.
+        </p>
+      </div>
+
+      <!-- Barra de progresso interativa (7 etapas clicáveis) -->
+      <div class="stepper-row" id="stepperRow" role="tablist" aria-label="Etapas da PCR">
+        <button class="step-btn active" data-stage="0" type="button"><span class="step-num">0</span><span class="step-label-text">Preparo</span></button>
+        <button class="step-btn" data-stage="1" type="button"><span class="step-num">1</span><span class="step-label-text">Desnaturação</span></button>
+        <button class="step-btn" data-stage="2" type="button"><span class="step-num">2</span><span class="step-label-text">Anelamento</span></button>
+        <button class="step-btn" data-stage="3" type="button"><span class="step-num">3</span><span class="step-label-text">Extensão</span></button>
+        <button class="step-btn" data-stage="4" type="button"><span class="step-num">4</span><span class="step-label-text">1º Ciclo</span></button>
+        <button class="step-btn" data-stage="5" type="button"><span class="step-num">5</span><span class="step-label-text">Ciclos (2ⁿ)</span></button>
+        <button class="step-btn" data-stage="6" type="button"><span class="step-num">6</span><span class="step-label-text">Resultado</span></button>
+      </div>
+
+      <!-- Botões de controle + Velocidade -->
+      <div class="buttons-row">
+        <div class="btn-group">
+          <button id="btnStart" class="ctrl-btn btn-primary" type="button"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> INICIAR PCR</button>
+          <button id="btnPause" class="ctrl-btn btn-warn" type="button"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg> PAUSAR</button>
+          <button id="btnResume" class="ctrl-btn" type="button" disabled><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> CONTINUAR</button>
+          <button id="btnPrev" class="ctrl-btn" type="button"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> ANTERIOR</button>
+          <button id="btnNext" class="ctrl-btn" type="button">PRÓXIMA <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          <button id="btnNextCycle" class="ctrl-btn btn-cycle" type="button">PRÓXIMO CICLO</button>
+          <button id="btnReset" class="ctrl-btn btn-danger" type="button"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v5h5M5.6 15a8 8 0 102.2-9.2L4 9"/></svg> REINICIAR</button>
+        </div>
+
+        <div class="speed-control" aria-label="Velocidade da animação">
+          <span class="speed-label">Vel:</span>
+          <button class="speed-btn" data-speed="0.5" type="button">0.5x</button>
+          <button class="speed-btn active" data-speed="1" type="button">1x</button>
+          <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
+          <button class="speed-btn" data-speed="2" type="button">2x</button>
+          <button class="speed-btn" data-speed="3" type="button">3x</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MOTOR CIENTÍFICO E RENDERIZADOR 3D EM JAVASCRIPT PURO
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. DADOS MOLECULARES CIENTIFICAMENTE EXATOS (22 PARES DE BASES)
+         =======================================================================
+         - Flanco esquerdo: índices 0..3 (4 pb)
+         - FRAGMENTO-ALVO:  índices 4..17 (14 pb)
+         - Flanco direito:  índices 18..21 (4 pb)
+
+         Fita Superior (Molde Superior, 5' -> 3' da esquerda para a direita):
+           0:G 1:C 2:T 3:A | 4:A 5:T 6:G 7:C 8:G  9:T 10:A 11:C 12:A  13:C 14:G 15:A 16:T 17:G | 18:T 19:A 20:G 21:C
+
+         Fita Inferior (Molde Inferior, 3' -> 5' da esquerda para a direita):
+           0:C 1:G 2:A 3:T | 4:T 5:A 6:C 7:G 8:C  9:A 10:T 11:G 12:T  13:G 14:C 15:T 16:A 17:C | 18:A 19:T 20:C 21:G
+
+         Primer Forward (5 pb, sentido 5' -> 3' da esquerda para a direita):
+           Sequência 5'-ATGCG-3' (índices 4..8)
+           Anela-se na fita molde INFERIOR (3'-TACGC-5').
+           Extremidade 3' no índice 8 apontada para o INTERIOR do fragmento (DIREITA).
+           Taq sintetiza para a DIREITA: índices 9..21 (sentido 5' -> 3').
+
+         Primer Reverse (5 pb, sentido 5' -> 3' da direita para a esquerda):
+           Sequência 5'-CATCG-3' (índices 17..13, visualmente 3'-GCTAC-5' da esq. p/ dir.)
+           Anela-se na fita molde SUPERIOR (5'-CGATG-3').
+           Extremidade 3' no índice 13 apontada para o INTERIOR do fragmento (ESQUERDA).
+           Taq sintetiza para a ESQUERDA: índices 12..0 (sentido 5' -> 3').
+      ======================================================================= */
+      const TOP_SEQ = 'GCTAATGCGTACACGATGTAGC'.split(''); // 5' -> 3' (L -> R), length = 22
+      const COMP = { A: 'T', T: 'A', C: 'G', G: 'C' };
+      const BOT_SEQ = TOP_SEQ.map((b) => COMP[b]);        // 3' -> 5' (L -> R), exact complement
+
+      const TOTAL_BP = TOP_SEQ.length; // 22
+      const TARGET_START = 4;
+      const TARGET_END = 17;           // 14 bp target region (indices 4..17 inclusive)
+      const FWD_START = 4;
+      const FWD_END = 8;               // 5 bp Forward primer on bottom strand (5' at 4, 3' at 8)
+      const REV_START = 13;
+      const REV_END = 17;              // 5 bp Reverse primer on top strand (3' at 13, 5' at 17)
+
+      const BASE_STYLE = {
+        A: { color: '#22c55e', light: '#86efac', dark: '#14532d', text: '#042f14', name: 'Adenina', bonds: 2 },
+        T: { color: '#ef4444', light: '#fca5a5', dark: '#7f1d1d', text: '#ffffff', name: 'Timina',  bonds: 2 },
+        C: { color: '#3b82f6', light: '#93c5fd', dark: '#1e3a8a', text: '#ffffff', name: 'Citosina', bonds: 3 },
+        G: { color: '#facc15', light: '#fef08a', dark: '#713f12', text: '#3b1f04', name: 'Guanina', bonds: 3 }
+      };
+
+      const STAGES_META = [
+        {
+          id: 0,
+          badge: 'ETAPA 0 • PREPARAÇÃO',
+          phase: 'Preparo',
+          targetTemp: 25.0,
+          duration: 14.0,
+          caption: 'Mistura de reação preparada em laboratório (in vitro): DNA molde com o fragmento-alvo destacado, primers forward e reverse, Taq DNA polimerase, dNTPs, tampão de reação e cofator Mg²⁺.'
+        },
+        {
+          id: 1,
+          badge: 'ETAPA 1 • DESNATURAÇÃO (94–95 °C)',
+          phase: 'Desnaturação',
+          targetTemp: 95.0,
+          duration: 7.5,
+          caption: 'Na desnaturação, o aumento da temperatura provoca a separação das duas fitas de DNA, permitindo que cada uma sirva como molde para a amplificação.'
+        },
+        {
+          id: 2,
+          badge: 'ETAPA 2 • ANELAMENTO (50–65 °C)',
+          phase: 'Anelamento',
+          targetTemp: 58.0,
+          duration: 7.5,
+          caption: 'Durante o anelamento, os primers se ligam às regiões complementares do DNA. Eles delimitam o fragmento que será amplificado e fornecem a extremidade necessária para o início da síntese.'
+        },
+        {
+          id: 3,
+          badge: 'ETAPA 3 • EXTENSÃO (72 °C)',
+          phase: 'Extensão',
+          targetTemp: 72.0,
+          duration: 11.0,
+          caption: 'A Taq DNA polimerase utiliza cada fita original como molde e adiciona nucleotídeos complementares, formando novas fitas de DNA.'
+        },
+        {
+          id: 4,
+          badge: 'ETAPA 4 • 1º CICLO CONCLUÍDO',
+          phase: '1º Ciclo',
+          targetTemp: 72.0,
+          duration: 7.5,
+          caption: '1º ciclo concluído! Duas moléculas de DNA de dupla fita foram formadas. A seguir, o termociclador repete novas etapas de desnaturação, anelamento e extensão para amplificar o alvo exponencialmente.'
+        },
+        {
+          id: 5,
+          badge: 'ETAPA 5 • REPETIÇÃO DOS CICLOS (2ⁿ)',
+          phase: 'Ciclagem',
+          targetTemp: 72.0,
+          duration: 999,
+          caption: 'A cada ciclo (95 °C → 58 °C → 72 °C), todas as fitas servem de molde, dobrando teoricamente o número de moléculas (2 → 4 → 8 → 16 → 32). Na prática, a eficiência é <100% e a reação atinge um platô.'
+        },
+        {
+          id: 6,
+          badge: 'ETAPA 6 • RESULTADO DA AMPLIFICAÇÃO',
+          phase: 'Concluída',
+          targetTemp: 4.0,
+          duration: 999,
+          caption: 'A PCR permite produzir milhões de cópias de uma região específica do DNA, facilitando sua detecção e análise.'
+        }
+      ];
+
+      /* =======================================================================
+         2. REFERÊNCIAS DO DOM E CONTEXTOS DE CANVAS
+         ======================================================================= */
+      const canvas = document.getElementById('simCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const thermalCanvas = document.getElementById('thermalGraphCanvas');
+      const thermalCtx = thermalCanvas.getContext('2d');
+
+      const ampCanvas = document.getElementById('ampGraphCanvas');
+      const ampCtx = ampCanvas.getContext('2d');
+
+      const elTempDigital = document.getElementById('tempDigital');
+      const elTempBarFill = document.getElementById('tempBarFill');
+      const elPhasePill = document.getElementById('phasePill');
+      const elThermoHud = document.getElementById('thermoHud');
+
+      const elStage0Overlay = document.getElementById('stage0Overlay');
+      const elStageBanner = document.getElementById('stageBanner');
+      const elStageBannerTitle = document.getElementById('stageBannerTitle');
+      const elStageBannerSub = document.getElementById('stageBannerSub');
+      const elCycleDashboard = document.getElementById('cycleDashboard');
+      const elDashCycleNum = document.getElementById('dashCycleNum');
+      const elDashMolCount = document.getElementById('dashMolCount');
+      const elCycleExactNote = document.getElementById('cycleExactNote');
+
+      const elCaptionBadge = document.getElementById('captionBadge');
+      const elCaptionText = document.getElementById('captionText');
+
+      const elSidePanel = document.getElementById('componentsPanel');
+      const btnTogglePanel = document.getElementById('btnTogglePanel');
+      const btnClosePanel = document.getElementById('btnClosePanel');
+
+      const btnHeroStart = document.getElementById('btnHeroStart');
+      const btnStart = document.getElementById('btnStart');
+      const btnPause = document.getElementById('btnPause');
+      const btnResume = document.getElementById('btnResume');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNextCycle = document.getElementById('btnNextCycle');
+      const btnReset = document.getElementById('btnReset');
+      const btnAutoCycles = document.getElementById('btnAutoCycles');
+      const btnToggleCycleDash = document.getElementById('btnToggleCycleDash');
+
+      const stepButtons = Array.from(document.querySelectorAll('.step-btn'));
+      const speedButtons = Array.from(document.querySelectorAll('.speed-btn'));
+      const compCards = Array.from(document.querySelectorAll('.comp-card'));
+      const cycleRows = Array.from(document.querySelectorAll('.cycle-row'));
+
+      /* =======================================================================
+         3. ESTADO GLOBAL DA SIMULAÇÃO
+         ======================================================================= */
+      const isMobile = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+      const motionMediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let prefersReducedMotion = motionMediaQuery.matches;
+      let rafId = null;
+      let isPageHidden = false;
+      let lastHudKey = '';
+      let frameCosY = 1, frameSinY = 0, frameCosX = 1, frameSinX = 0;
+
+      // Caches Offscreen Canvas 2D (evita createRadialGradient e redesenho estático por frame)
+      const bgCacheCanvas = document.createElement('canvas');
+      const bgCacheCtx = bgCacheCanvas.getContext('2d');
+      let bgCacheW = 0, bgCacheH = 0, bgCacheCx = -1, bgCacheCy = -1;
+      const sphereSpriteCache = new Map();
+
+      function getSphereSprite(mainColor, lightColor, darkColor) {
+        const key = `${mainColor}|${lightColor}|${darkColor}`;
+        let sprite = sphereSpriteCache.get(key);
+        if (sprite) return sprite;
+
+        const size = 64;
+        const half = size * 0.5;
+        const r = half - 2;
+        sprite = document.createElement('canvas');
+        sprite.width = size;
+        sprite.height = size;
+        const sctx = sprite.getContext('2d');
+        const grad = sctx.createRadialGradient(
+          half - r * 0.34, half - r * 0.34, r * 0.08,
+          half, half, r
+        );
+        grad.addColorStop(0, lightColor);
+        grad.addColorStop(0.45, mainColor);
+        grad.addColorStop(1, darkColor);
+
+        sctx.beginPath();
+        sctx.arc(half, half, r, 0, Math.PI * 2);
+        sctx.fillStyle = grad;
+        sctx.fill();
+
+        sctx.beginPath();
+        sctx.arc(half - r * 0.28, half - r * 0.28, r * 0.24, 0, Math.PI * 2);
+        sctx.fillStyle = 'rgba(255,255,255,0.42)';
+        sctx.fill();
+
+        sphereSpriteCache.set(key, sprite);
+        return sprite;
+      }
+
+      const state = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+        dpr: Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2),
+
+        stage: 0,
+        stageTime: 0,
+        stageProgress: 0,     // 0..1 dentro da etapa atual
+        paused: false,
+        speed: 1.0,
+        guidedFlow: false,    // true quando o usuário clicou em "INICIAR PCR" para percorrer etapas em sequência
+        guidedHoldTimer: 0,
+
+        // Telemetria térmica
+        currentTemp: 25.0,
+        targetTemp: 25.0,
+        tempHistory: new Array(90).fill(25.0),
+        tempSampleAccum: 0,
+
+        // Tempo global contínuo para movimentos orgânicos
+        time: 0,
+
+        // Câmera 3D interativa (arraste com mouse/toque)
+        camRotX: 0.08,
+        camRotY: 0.0,
+        targetCamRotX: 0.08,
+        targetCamRotY: 0.0,
+        dragging: false,
+        activePointerId: null,
+        lastPointerX: 0,
+        lastPointerY: 0,
+
+        // Destaque de componente clicado no painel lateral
+        highlightedComp: null, // 'template' | 'primers' | 'taq' | 'dntps' | 'mg' | null
+
+        // Estado específico da Etapa 5 (Ciclos 1..5)
+        cycleNumber: 1,        // 1..5 (2, 4, 8, 16, 32 moléculas)
+        cycleAnimActive: false,
+        cycleAnimPhase: 1.0,   // 0..1: [0..0.33] Desnaturação, [0.33..0.64] Anelamento, [0.64..1.0] Extensão
+        autoCycles: false,
+        autoCycleWait: 0,
+
+        // Partículas ambientais e cópias 3D da Etapa 6
+        ambientParticles: [],
+        stage6Copies: []
+      };
+
+      /* =======================================================================
+         4. UTILITÁRIOS MATEMÁTICOS E EASING
+         ======================================================================= */
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function smoothstep(t) {
+        const c = clamp(t, 0, 1);
+        return c * c * (3 - 2 * c);
+      }
+      function easeOutCubic(t) {
+        const c = clamp(t, 0, 1);
+        return 1 - Math.pow(1 - c, 3);
+      }
+      function easeInOutCubic(t) {
+        const c = clamp(t, 0, 1);
+        return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+      }
+      function easeOutBack(t) {
+        const c = clamp(t, 0, 1);
+        const c1 = 1.5;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+      }
+
+      /* =======================================================================
+         5. INICIALIZAÇÃO DE PARTÍCULAS E CÓPIAS 3D DA ETAPA 6
+         ======================================================================= */
+      function initSceneEntities() {
+        // Partículas de solução tampão e íons Mg²⁺ flutuantes (calibradas para mobile/desktop)
+        state.ambientParticles = [];
+        const particleCount = isMobile ? 32 : 64;
+        for (let i = 0; i < particleCount; i++) {
+          const isMg = i % 3 === 0;
+          state.ambientParticles.push({
+            x: (Math.random() - 0.5) * 1400,
+            y: (Math.random() - 0.5) * 800,
+            z: (Math.random() - 0.5) * 700,
+            vx: (Math.random() - 0.5) * 14,
+            vy: (Math.random() - 0.5) * 10,
+            vz: (Math.random() - 0.5) * 10,
+            radius: isMg ? 4.2 + Math.random() * 2.2 : 2.2 + Math.random() * 2.5,
+            isMg,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        // Cópias 3D do fragmento-alvo específico para a Etapa 6 (Resultado)
+        state.stage6Copies = [];
+        const rings = isMobile
+          ? [
+              { count: 6, rx: 280, ry: 150, zMin: -120, zMax: 80, scale: 0.72 },
+              { count: 8, rx: 450, ry: 225, zMin: -280, zMax: -60, scale: 0.54 },
+              { count: 6, rx: 580, ry: 280, zMin: -420, zMax: -220, scale: 0.40 }
+            ]
+          : [
+              { count: 10, rx: 320, ry: 170, zMin: -120, zMax: 80, scale: 0.72 },
+              { count: 14, rx: 520, ry: 255, zMin: -280, zMax: -60, scale: 0.54 },
+              { count: 12, rx: 660, ry: 310, zMin: -460, zMax: -220, scale: 0.40 }
+            ];
+        rings.forEach((ring, rIdx) => {
+          for (let i = 0; i < ring.count; i++) {
+            const ang = (i / ring.count) * Math.PI * 2 + rIdx * 0.45;
+            const jitterR = 0.85 + Math.random() * 0.3;
+            state.stage6Copies.push({
+              x: Math.cos(ang) * ring.rx * jitterR,
+              y: Math.sin(ang) * ring.ry * jitterR,
+              z: lerp(ring.zMin, ring.zMax, Math.random()),
+              rotZ: (Math.random() - 0.5) * 0.75,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.7 + Math.random() * 0.7,
+              scale: ring.scale,
+              sx: 0,
+              sy: 0,
+              pScale: 1,
+              pz: 0
+            });
+          }
+        });
+      }
+
+      /* =======================================================================
+         6. REDIMENSIONAMENTO RESPONSIVO (HiDPI)
+         ======================================================================= */
+      function resizeCanvas() {
+        state.width = window.innerWidth;
+        state.height = window.innerHeight;
+        state.dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+
+        canvas.width = Math.floor(state.width * state.dpr);
+        canvas.height = Math.floor(state.height * state.dpr);
+        canvas.style.width = state.width + 'px';
+        canvas.style.height = state.height + 'px';
+        bgCacheW = 0;
+
+        if (ampCanvas) {
+          const rect = ampCanvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            ampCanvas.width = Math.round(rect.width * state.dpr);
+            ampCanvas.height = Math.round(rect.height * state.dpr);
+          }
+        }
+
+        drawAmpGraph();
+        drawThermalSparkline();
+      }
+
+      /* =======================================================================
+         7. PROJEÇÃO 3D EM PERSPECTIVA + PRIMITIVAS VOLUMÉTRICAS
+         ======================================================================= */
+      function getViewCenter() {
+        // Centraliza a molécula na área livre entre o HUD superior e o dock inferior
+        const isNarrow = state.width <= 760;
+        const isShortLandscape = state.height <= 520 && state.width > state.height;
+        const topMargin = isShortLandscape ? 54 : (isNarrow ? 64 : 72);
+        let bottomMargin = isShortLandscape ? 136 : (isNarrow ? 216 : 148);
+        let cx = state.width * 0.5;
+
+        // Na Etapa 5, evita colisão com o dashboard no desktop e no mobile
+        if (state.stage === 5) {
+          if (!isNarrow) {
+            cx = (state.width - 365) * 0.5;
+          } else if (!elCycleDashboard.classList.contains('mobile-collapsed')) {
+            bottomMargin = Math.min(state.height * 0.56, bottomMargin + Math.min(180, state.height * 0.25));
+          } else {
+            bottomMargin += 48;
+          }
+        }
+
+        const usableH = Math.max(180, state.height - topMargin - bottomMargin);
+        return {
+          cx,
+          cy: topMargin + usableH * 0.5,
+          usableW: state.stage === 5 && !isNarrow ? state.width - 385 : Math.max(260, state.width - (isNarrow ? 24 : 60)),
+          usableH
+        };
+      }
+
+      function project3D(x, y, z, viewCenter) {
+        // Rotação Y (usa senos/cossenos pré-calculados no quadro)
+        const x1 = x * frameCosY - z * frameSinY;
+        const z1 = x * frameSinY + z * frameCosY;
+        // Rotação X
+        const y2 = y * frameCosX - z1 * frameSinX;
+        const z2 = y * frameSinX + z1 * frameCosX;
+
+        const fov = 1080;
+        const depth = fov + z2;
+        const scale = depth > 80 ? fov / depth : fov / 80;
+
+        return {
+          sx: viewCenter.cx + x1 * scale,
+          sy: viewCenter.cy + y2 * scale,
+          scale,
+          z: z2
+        };
+      }
+
+      function drawSphere3D(sx, sy, r, mainColor, lightColor, darkColor, alpha = 1) {
+        if (r < 0.5 || alpha <= 0.01) return;
+        const sprite = getSphereSprite(mainColor, lightColor, darkColor);
+        const padScale = 32 / 30;
+        const drawR = r * padScale;
+        if (alpha < 0.995) {
+          const prevAlpha = ctx.globalAlpha;
+          ctx.globalAlpha = prevAlpha * alpha;
+          ctx.drawImage(sprite, sx - drawR, sy - drawR, drawR * 2, drawR * 2);
+          ctx.globalAlpha = prevAlpha;
+        } else {
+          ctx.drawImage(sprite, sx - drawR, sy - drawR, drawR * 2, drawR * 2);
+        }
+      }
+
+      function drawCylinder3D(x1, y1, x2, y2, thickness, color, glowColor = null, alpha = 1) {
+        if (alpha <= 0.01) return;
+        ctx.save();
+        ctx.globalAlpha *= alpha;
+        ctx.lineCap = 'round';
+        if (glowColor) {
+          ctx.strokeStyle = glowColor;
+          ctx.lineWidth = thickness * 2.0;
+          ctx.globalAlpha *= 0.24;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.globalAlpha /= 0.24;
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = thickness;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        // Filete especular no centro do cilindro
+        ctx.strokeStyle = 'rgba(255,255,255,0.34)';
+        ctx.lineWidth = Math.max(1, thickness * 0.28);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawTagPill(sx, sy, text, bgColor, borderColor, textColor = '#f8fafc', fontSize = 11.5) {
+        ctx.save();
+        ctx.font = `800 ${fontSize}px "Inter", "Segoe UI", system-ui, sans-serif`;
+        const metrics = ctx.measureText(text);
+        const padX = 9;
+        const w = metrics.width + padX * 2;
+        const h = fontSize + 10;
+        const x = sx - w / 2;
+        const y = sy - h / 2;
+
+        ctx.fillStyle = bgColor;
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, h / 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, sx, sy + 0.5);
+        ctx.restore();
+      }
+
+      function drawPolarityBadge(sx, sy, label, color) {
+        ctx.save();
+        const r = 12;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4.5;
+        ctx.globalAlpha = 0.24;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r + 1.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(6, 11, 22, 0.9)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, sx, sy + 0.5);
+        ctx.restore();
+      }
+
+      function drawDirectionArrow(x1, y1, x2, y2, color, label) {
+        ctx.save();
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 16) { ctx.restore(); return; }
+        const ang = Math.atan2(dy, dx);
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 6;
+        ctx.globalAlpha = 0.22;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 2.6;
+
+        // Linha tracejada animada
+        ctx.setLineDash([8, 5]);
+        ctx.lineDashOffset = -state.time * 42;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Ponta da seta
+        const head = 10;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fill();
+
+        if (label) {
+          const mx = (x1 + x2) * 0.5;
+          const my = (y1 + y2) * 0.5 - 15;
+          drawTagPill(mx, my, label, 'rgba(6, 17, 30, 0.88)', color, '#ecfdf5', 10.5);
+        }
+        ctx.restore();
+      }
+
+      /* =======================================================================
+         8. RENDERIZAÇÃO DO FUNDO TECNOLÓGICO + EFEITOS TÉRMICOS
+         ======================================================================= */
+      function ensureBackgroundCache(vc) {
+        const w = state.width;
+        const h = state.height;
+        const cxRounded = Math.round(vc.cx);
+        const cyRounded = Math.round(vc.cy);
+        if (bgCacheW === w && bgCacheH === h && bgCacheCx === cxRounded && bgCacheCy === cyRounded) return;
+
+        bgCacheW = w;
+        bgCacheH = h;
+        bgCacheCx = cxRounded;
+        bgCacheCy = cyRounded;
+        bgCacheCanvas.width = w;
+        bgCacheCanvas.height = h;
+
+        const bgGrad = bgCacheCtx.createRadialGradient(vc.cx, vc.cy, 40, vc.cx, vc.cy, Math.max(w, h) * 0.8);
+        bgGrad.addColorStop(0, '#0d1930');
+        bgGrad.addColorStop(0.55, '#070e1d');
+        bgGrad.addColorStop(1, '#040811');
+        bgCacheCtx.fillStyle = bgGrad;
+        bgCacheCtx.fillRect(0, 0, w, h);
+
+        bgCacheCtx.strokeStyle = 'rgba(100, 175, 255, 0.045)';
+        bgCacheCtx.lineWidth = 1;
+        const gridStep = 48;
+        const offsetX = vc.cx % gridStep;
+        const offsetY = vc.cy % gridStep;
+        bgCacheCtx.beginPath();
+        for (let x = offsetX; x < w; x += gridStep) {
+          bgCacheCtx.moveTo(x, 0);
+          bgCacheCtx.lineTo(x, h);
+        }
+        for (let y = offsetY; y < h; y += gridStep) {
+          bgCacheCtx.moveTo(0, y);
+          bgCacheCtx.lineTo(w, y);
+        }
+        bgCacheCtx.stroke();
+      }
+
+      function drawLabBackground(vc) {
+        const w = state.width;
+        const h = state.height;
+        ensureBackgroundCache(vc);
+        ctx.drawImage(bgCacheCanvas, 0, 0, w, h);
+
+        // Brilho volumétrico térmico de acordo com a temperatura atual
+        let thermalR = 34, thermalG = 211, thermalB = 238, thermalAlpha = 0.08;
+        if (state.currentTemp >= 82) {
+          const hot = clamp((state.currentTemp - 82) / 13, 0, 1);
+          thermalR = Math.round(lerp(249, 239, hot));
+          thermalG = Math.round(lerp(115, 58, hot));
+          thermalB = Math.round(lerp(22, 58, hot));
+          thermalAlpha = 0.14 + hot * 0.14;
+        } else if (state.currentTemp >= 65) {
+          thermalR = 16; thermalG = 185; thermalB = 129; thermalAlpha = 0.14;
+        } else if (state.currentTemp >= 45) {
+          thermalR = 6; thermalG = 182; thermalB = 212; thermalAlpha = 0.14;
+        } else {
+          thermalR = 56; thermalG = 189; thermalB = 248; thermalAlpha = 0.09;
+        }
+
+        const glowGrad = ctx.createRadialGradient(vc.cx, vc.cy, 10, vc.cx, vc.cy, Math.min(w, h) * 0.62);
+        glowGrad.addColorStop(0, `rgba(${thermalR}, ${thermalG}, ${thermalB}, ${thermalAlpha})`);
+        glowGrad.addColorStop(0.6, `rgba(${thermalR}, ${thermalG}, ${thermalB}, ${thermalAlpha * 0.25})`);
+        glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glowGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ondas térmicas sutis quando acima de 85 °C (Desnaturação)
+        if (state.currentTemp > 84 && !prefersReducedMotion) {
+          ctx.save();
+          const heatIntensity = clamp((state.currentTemp - 84) / 11, 0, 1);
+          ctx.strokeStyle = `rgba(251, 146, 60, ${0.09 * heatIntensity})`;
+          ctx.lineWidth = 1.8;
+          for (let i = 0; i < 6; i++) {
+            const baseY = vc.cy - 170 + i * 68;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 28) {
+              const wy = baseY + Math.sin(x * 0.015 + state.time * 5.2 + i * 1.1) * (10 * heatIntensity);
+              if (x === 0) ctx.moveTo(x, wy);
+              else ctx.lineTo(x, wy);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Partículas de solução tampão e íons Mg²⁺ em perspectiva 3D
+        const highlightMg = state.highlightedComp === 'mg';
+        for (let i = 0; i < state.ambientParticles.length; i++) {
+          const p = state.ambientParticles[i];
+          const p3 = project3D(p.x, p.y, p.z, vc);
+          if (p3.sx < -40 || p3.sx > w + 40 || p3.sy < -40 || p3.sy > h + 40) continue;
+          const r = p.radius * p3.scale * (highlightMg && p.isMg ? 1.85 : 1);
+          const alpha = clamp(0.18 + (p3.scale - 0.5) * 0.4, 0.08, 0.65);
+
+          if (p.isMg) {
+            const pulse = highlightMg ? 0.55 + 0.45 * Math.sin(state.time * 7 + p.phase) : 0;
+            drawSphere3D(p3.sx, p3.sy, r, '#a78bfa', '#ede9fe', '#4c1d95', clamp(alpha + pulse * 0.45, 0.15, 0.95));
+            if (highlightMg && p3.scale > 0.72) {
+              ctx.save();
+              ctx.font = '800 9px "JetBrains Mono", monospace';
+              ctx.fillStyle = '#ddd6fe';
+              ctx.textAlign = 'center';
+              ctx.fillText('Mg²⁺', p3.sx, p3.sy - r - 4);
+              ctx.restore();
+            }
+          } else {
+            ctx.save();
+            ctx.fillStyle = `rgba(125, 211, 252, ${alpha * 0.45})`;
+            ctx.beginPath();
+            ctx.arc(p3.sx, p3.sy, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+
+      /* =======================================================================
+         9. RENDERIZADOR DA ENZIMA 3D TAQ DNA POLIMERASE
+         ======================================================================= */
+      const TAQ_LOBES = [
+        { dx: -16, dy: -12, dz: -10, r: 21, c: '#059669', l: '#6ee7b7', d: '#064e3b' },
+        { dx: 15,  dy: -10, dz: -6,  r: 18, c: '#0d9488', l: '#5eead4', d: '#134e4a' },
+        { dx: 0,   dy: 12,  dz: 6,   r: 22, c: '#10b981', l: '#a7f3d0', d: '#065f46' },
+        { dx: -14, dy: 8,   dz: 12,  r: 15, c: '#14b8a6', l: '#99f6e4', d: '#115e59' },
+        { dx: 16,  dy: 9,   dz: 10,  r: 16, c: '#34d399', l: '#d1fae5', d: '#065f46' }
+      ];
+      const _taqProjPool = TAQ_LOBES.map((lb) => ({ def: lb, sx: 0, sy: 0, z: 0, sr: 0 }));
+
+      function drawTaqPolymerase3D(x, y, z, vc, alpha = 1, scaleFactor = 1, labelAbove = true, flipDir = 1) {
+        if (alpha <= 0.02) return;
+        const center = project3D(x, y, z, vc);
+        const s = center.scale * scaleFactor;
+        const highlight = state.highlightedComp === 'taq';
+        const pulse = highlight ? 1 + 0.1 * Math.sin(state.time * 8) : 1;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Aura externa translúcida da enzima termoestável
+        const auraR = 54 * s * pulse;
+        const aura = ctx.createRadialGradient(center.sx, center.sy, auraR * 0.15, center.sx, center.sy, auraR);
+        aura.addColorStop(0, highlight ? 'rgba(52, 211, 153, 0.52)' : 'rgba(16, 185, 129, 0.34)');
+        aura.addColorStop(0.65, 'rgba(6, 182, 212, 0.14)');
+        aura.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(center.sx, center.sy, auraR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Estrutura 3D multilobada (domínios palma, dedos e polegar da Taq polimerase)
+        for (let i = 0; i < TAQ_LOBES.length; i++) {
+          const lb = TAQ_LOBES[i];
+          const p = project3D(x + lb.dx * flipDir * scaleFactor, y + lb.dy * scaleFactor, z + lb.dz * scaleFactor, vc);
+          const item = _taqProjPool[i];
+          item.def = lb;
+          item.sx = p.sx;
+          item.sy = p.sy;
+          item.z = p.z;
+          item.sr = lb.r * p.scale * scaleFactor * pulse;
+        }
+        _taqProjPool.sort((a, b) => a.z - b.z);
+
+        for (let i = 0; i < _taqProjPool.length; i++) {
+          const lb = _taqProjPool[i];
+          drawSphere3D(lb.sx, lb.sy, lb.sr, lb.def.c, lb.def.l, lb.def.d, 0.92);
+        }
+
+        // Dois íons Mg²⁺ catalíticos no sítio ativo da Taq
+        const mg1 = project3D(x - 5 * scaleFactor, y, z + 18 * scaleFactor, vc);
+        const mg2 = project3D(x + 6 * scaleFactor, y + 3 * scaleFactor, z + 18 * scaleFactor, vc);
+        drawSphere3D(mg1.sx, mg1.sy, 4.5 * mg1.scale * scaleFactor, '#c084fc', '#f3e8ff', '#581c87', alpha);
+        drawSphere3D(mg2.sx, mg2.sy, 4.5 * mg2.scale * scaleFactor, '#c084fc', '#f3e8ff', '#581c87', alpha);
+
+        // Etiqueta com o nome da enzima acima (ou abaixo) da estrutura molecular
+        const labelOffsetY = labelAbove ? -(46 * s) : (48 * s);
+        drawTagPill(
+          center.sx,
+          center.sy + labelOffsetY,
+          'Taq DNA Polimerase',
+          'rgba(4, 47, 46, 0.92)',
+          highlight ? '#6ee7b7' : '#10b981',
+          '#ecfdf5',
+          11.5
+        );
+        ctx.restore();
+      }
+
+      /* =======================================================================
+         10. RENDERIZADOR DE NUCLEOTÍDEO LIVRE (dNTP) COM TRIFOSFATO
+         ======================================================================= */
+      function drawFreeDNTP(x, y, z, baseChar, vc, alpha = 1, scaleFactor = 1) {
+        const st = BASE_STYLE[baseChar];
+        const p = project3D(x, y, z, vc);
+        const s = p.scale * scaleFactor;
+        const highlight = state.highlightedComp === 'dntps';
+        const r = 10.5 * s * (highlight ? 1.25 : 1);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        // Cadeia de 3 fosfatos (α, β, γ)
+        for (let k = 1; k <= 3; k++) {
+          const px = p.sx - k * 7.2 * s;
+          const py = p.sy - k * 2.2 * s;
+          drawSphere3D(px, py, 3.6 * s, '#fb923c', '#ffedd5', '#9a3412', alpha * 0.95);
+        }
+        // Base nitrogenada colorida com letra
+        drawSphere3D(p.sx, p.sy, r, st.color, st.light, st.dark, alpha);
+        ctx.fillStyle = st.text;
+        ctx.font = `900 ${Math.max(8, Math.round(10.5 * s))}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(baseChar, p.sx, p.sy + 0.5);
+        ctx.restore();
+      }
+
+      /* =======================================================================
+         11. RENDERIZADOR DO DNA 3D PRINCIPAL (ETAPAS 0, 1, 2, 3)
+         =======================================================================
+         Unifica geometricamente o DNA para transições contínuas e cientificamente
+         exatas entre Preparo -> Desnaturação -> Anelamento -> Extensão.
+      ======================================================================= */
+      function drawPrimaryMolecularScene(vc) {
+        const bpSpanW = Math.min(vc.usableW * 0.84, 960);
+        const bpStep = bpSpanW / (TOTAL_BP - 1);
+        const startX = -bpSpanW * 0.5;
+        const baseScale = clamp(bpStep / 42, 0.65, 1.12);
+
+        // Parâmetros interpolados por etapa
+        let helixTwist = 0;         // 1 = dupla hélice 3D completa, 0 = fita paralela alinhada para visualização didática
+        let helixSpin = state.time * 0.85;
+        let strandSep = 36;         // meia-distância vertical entre fita superior e inferior
+        let hBondAlpha = 1.0;
+        let hBondStretchColor = null;
+        let heatJitter = 0;
+
+        // Parâmetros de primers e extensão
+        let fwdPrimerProgress = 0;  // 0 = ausente, 1 = anelado na fita inferior (índices 4..8)
+        let revPrimerProgress = 0;  // 0 = ausente, 1 = anelado na fita superior (índices 13..17)
+        let extCountFwd = 0;        // 0..13 bases sintetizadas a partir do índice 9 até 21 (para a DIREITA)
+        let extCountRev = 0;        // 0..13 bases sintetizadas a partir do índice 12 até 0 (para a ESQUERDA)
+        let taqEnter = 0;           // 0..1 entrada das duas Taq DNA polimerases
+
+        if (state.stage === 0) {
+          helixTwist = 1.0;
+          strandSep = 48;
+          hBondAlpha = 0.92;
+        } else if (state.stage === 1) {
+          const p = state.stageProgress;
+          // 0..0.32: desenrola e vibra com o calor; 0.25..0.88: rompe ligações H e separa as fitas
+          helixTwist = 1 - smoothstep(p / 0.38);
+          const sepT = easeInOutCubic((p - 0.24) / 0.66);
+          strandSep = lerp(46, 128, sepT);
+          hBondAlpha = 1 - smoothstep((p - 0.22) / 0.36);
+          hBondStretchColor = p > 0.12 ? '#fb923c' : null;
+          heatJitter = Math.sin(clamp(p / 0.85, 0, 1) * Math.PI) * 3.8;
+        } else if (state.stage === 2) {
+          const p = state.stageProgress;
+          helixTwist = 0;
+          strandSep = 128;
+          hBondAlpha = 0;
+          fwdPrimerProgress = easeOutCubic(clamp((p - 0.08) / 0.68, 0, 1));
+          revPrimerProgress = easeOutCubic(clamp((p - 0.14) / 0.68, 0, 1));
+        } else if (state.stage === 3) {
+          const p = state.stageProgress;
+          helixTwist = 0;
+          strandSep = 128;
+          hBondAlpha = 0;
+          fwdPrimerProgress = 1;
+          revPrimerProgress = 1;
+          taqEnter = easeOutBack(clamp(p / 0.16, 0, 1));
+          const extT = clamp((p - 0.16) / 0.78, 0, 1);
+          extCountFwd = extT * (TOTAL_BP - 1 - FWD_END); // 0..13 (indices 9..21)
+          extCountRev = extT * REV_START;                // 0..13 (indices 12..0)
+        }
+
+        const highlightTemplate = state.highlightedComp === 'template';
+        const highlightPrimers = state.highlightedComp === 'primers';
+
+        // Destaque holográfico do FRAGMENTO-ALVO (índices 4..17)
+        const targetLeftX = startX + TARGET_START * bpStep - bpStep * 0.42;
+        const targetRightX = startX + TARGET_END * bpStep + bpStep * 0.42;
+        const tlProj = project3D(targetLeftX, -(strandSep + 56), 0, vc);
+        const trProj = project3D(targetRightX, -(strandSep + 56), 0, vc);
+        const blProj = project3D(targetLeftX, (strandSep + 56), 0, vc);
+        const brProj = project3D(targetRightX, (strandSep + 56), 0, vc);
+
+        ctx.save();
+        const boxX = Math.min(tlProj.sx, blProj.sx);
+        const boxW = Math.max(trProj.sx, brProj.sx) - boxX;
+        const boxY = Math.min(tlProj.sy, trProj.sy);
+        const boxH = Math.max(blProj.sy, brProj.sy) - boxY;
+
+        const targetGrad = ctx.createLinearGradient(boxX, boxY, boxX, boxY + boxH);
+        targetGrad.addColorStop(0, 'rgba(34, 211, 238, 0.08)');
+        targetGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.04)');
+        targetGrad.addColorStop(1, 'rgba(34, 211, 238, 0.08)');
+        ctx.fillStyle = targetGrad;
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.34)';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 16);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Etiqueta superior do Fragmento-Alvo
+        drawTagPill(
+          boxX + boxW * 0.5,
+          boxY - 2,
+          'FRAGMENTO-ALVO (14 pb • Região Delimitada pelos Primers)',
+          'rgba(8, 30, 48, 0.92)',
+          '#22d3ee',
+          '#a5f3fc',
+          10.8
+        );
+        ctx.restore();
+
+        // Calcula coordenadas 3D das duas fitas molde
+        const topNodes = [];
+        const botNodes = [];
+
+        for (let i = 0; i < TOTAL_BP; i++) {
+          const x = startX + i * bpStep;
+          const phase = i * 0.44 + helixSpin;
+          const jx = heatJitter ? Math.sin(state.time * 36 + i * 2.1) * heatJitter : 0;
+          const jy = heatJitter ? Math.cos(state.time * 31 + i * 1.7) * heatJitter : 0;
+
+          // Em modo hélice (helixTwist = 1), usa seno/cosseno 3D; em modo aberto (helixTwist = 0), alinha superior e inferior
+          const topY = lerp(-strandSep, -Math.cos(phase) * strandSep, helixTwist) + jy;
+          const topZ = lerp(0, Math.sin(phase) * strandSep * 0.95, helixTwist);
+
+          const botY = lerp(strandSep, Math.cos(phase) * strandSep, helixTwist) - jy;
+          const botZ = lerp(0, -Math.sin(phase) * strandSep * 0.95, helixTwist);
+
+          topNodes.push({ i, x: x + jx, y: topY, z: topZ, base: TOP_SEQ[i] });
+          botNodes.push({ i, x: x - jx, y: botY, z: botZ, base: BOT_SEQ[i] });
+        }
+
+        // Constrói lista de desenho com z-buffer (ordenação por profundidade)
+        const drawQueue = [];
+
+        // 1) Ligações de hidrogênio originais (Etapas 0 e 1)
+        if (hBondAlpha > 0.02) {
+          for (let i = 0; i < TOTAL_BP; i++) {
+            const t = topNodes[i];
+            const b = botNodes[i];
+            const midZ = (t.z + b.z) * 0.5;
+            const bonds = BASE_STYLE[t.base].bonds;
+            drawQueue.push({
+              z: midZ - 2,
+              draw: () => {
+                const pt = project3D(t.x, t.y, t.z, vc);
+                const pb = project3D(b.x, b.y, b.z, vc);
+                // Pontos internos próximos às bases
+                const ax = lerp(pt.sx, pb.sx, 0.36);
+                const ay = lerp(pt.sy, pb.sy, 0.36);
+                const bx = lerp(pt.sx, pb.sx, 0.64);
+                const by = lerp(pt.sy, pb.sy, 0.64);
+
+                ctx.save();
+                ctx.globalAlpha = hBondAlpha;
+                ctx.strokeStyle = hBondStretchColor || 'rgba(186, 230, 253, 0.72)';
+                ctx.lineWidth = 1.6;
+                ctx.setLineDash([3, 3]);
+                for (let k = 0; k < bonds; k++) {
+                  const off = (k - (bonds - 1) / 2) * 4.5 * baseScale;
+                  ctx.beginPath();
+                  ctx.moveTo(ax + off, ay);
+                  ctx.lineTo(bx + off, by);
+                  ctx.stroke();
+                }
+                ctx.restore();
+              }
+            });
+          }
+        }
+
+        // 2) Esqueletos açúcar-fosfato das duas fitas molde + hastes das bases
+        function enqueueTemplateStrand(nodes, isTop) {
+          const isTargetHighlight = highlightTemplate;
+          const backboneMain = isTop ? '#38bdf8' : '#60a5fa';
+          const backboneGlow = isTargetHighlight ? '#7dd3fc' : (isTop ? '#0284c7' : '#2563eb');
+
+          for (let i = 0; i < nodes.length; i++) {
+            const cur = nodes[i];
+            const inTarget = i >= TARGET_START && i <= TARGET_END;
+
+            // Segmento do esqueleto até o próximo nucleotídeo
+            if (i < nodes.length - 1) {
+              const nxt = nodes[i + 1];
+              const segZ = (cur.z + nxt.z) * 0.5;
+              drawQueue.push({
+                z: segZ,
+                draw: () => {
+                  const p1 = project3D(cur.x, cur.y, cur.z, vc);
+                  const p2 = project3D(nxt.x, nxt.y, nxt.z, vc);
+                  const thick = (inTarget ? 7.2 : 5.4) * ((p1.scale + p2.scale) * 0.5) * baseScale * (isTargetHighlight ? 1.25 : 1);
+                  drawCylinder3D(p1.sx, p1.sy, p2.sx, p2.sy, thick, inTarget ? '#38bdf8' : '#475569', inTarget ? backboneGlow : null, 0.95);
+                }
+              });
+            }
+
+            // Haste da base apontando para o interior da dupla fita + bloco da base + letra
+            const dirY = isTop ? 1 : -1;
+            const opp = isTop ? botNodes[i] : topNodes[i];
+            const baseX = lerp(cur.x, opp.x, helixTwist ? 0.34 : 0);
+            const baseY = helixTwist ? lerp(cur.y, opp.y, 0.34) : cur.y + dirY * 26;
+            const baseZ = helixTwist ? lerp(cur.z, opp.z, 0.34) : cur.z;
+
+            drawQueue.push({
+              z: baseZ + 0.5,
+              draw: () => {
+                const pBack = project3D(cur.x, cur.y, cur.z, vc);
+                const pBase = project3D(baseX, baseY, baseZ, vc);
+                const st = BASE_STYLE[cur.base];
+                const s = pBase.scale * baseScale;
+
+                // Haste ligando açúcar-fosfato à base
+                drawCylinder3D(pBack.sx, pBack.sy, pBase.sx, pBase.sy, 4.4 * s, st.color, null, 0.9);
+
+                // Esfera do fosfato no esqueleto
+                drawSphere3D(
+                  pBack.sx, pBack.sy,
+                  (inTarget ? 6.8 : 5.5) * pBack.scale * baseScale,
+                  inTarget ? backboneMain : '#64748b',
+                  inTarget ? '#e0f2fe' : '#cbd5e1',
+                  inTarget ? '#075985' : '#1e293b'
+                );
+
+                // Bloco 3D da base nitrogenada com letra nítida
+                const br = (inTarget ? 11.2 : 9.4) * s;
+                drawSphere3D(pBase.sx, pBase.sy, br, st.color, st.light, st.dark, inTarget ? 1 : 0.78);
+
+                ctx.save();
+                ctx.fillStyle = st.text;
+                ctx.font = `900 ${Math.max(8, Math.round(11 * s))}px "JetBrains Mono", monospace`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(cur.base, pBase.sx, pBase.sy + 0.5);
+                ctx.restore();
+              }
+            });
+          }
+        }
+
+        enqueueTemplateStrand(topNodes, true);
+        enqueueTemplateStrand(botNodes, false);
+
+        // 3) PRIMERS (Etapas 2 e 3) — Orientação e complementaridade 100% corretas
+        //    - Primer Forward (5' -> 3', L -> R) na fita INFERIOR, índices 4..8
+        //    - Primer Reverse (3' <- 5', R -> L) na fita SUPERIOR, índices 13..17
+        const primerGap = 56; // distância do esqueleto do primer em relação ao esqueleto da fita molde
+
+        if (fwdPrimerProgress > 0.01) {
+          const flyOffX = (1 - fwdPrimerProgress) * -220;
+          const flyOffY = (1 - fwdPrimerProgress) * -75;
+          const flyOffZ = (1 - fwdPrimerProgress) * 140;
+          const pNodes = [];
+
+          for (let i = FWD_START; i <= FWD_END; i++) {
+            const tmpl = botNodes[i];
+            pNodes.push({
+              i,
+              x: tmpl.x + flyOffX,
+              y: tmpl.y - primerGap + flyOffY,
+              z: tmpl.z + flyOffZ,
+              base: COMP[tmpl.base] // Exato complemento da fita inferior -> 5'-A T G C G-3'
+            });
+          }
+
+          drawQueue.push({
+            z: 20 + flyOffZ,
+            draw: () => {
+              drawPrimerChain(pNodes, true, fwdPrimerProgress, botNodes, vc, baseScale, highlightPrimers);
+            }
+          });
+        }
+
+        if (revPrimerProgress > 0.01) {
+          const flyOffX = (1 - revPrimerProgress) * 220;
+          const flyOffY = (1 - revPrimerProgress) * 75;
+          const flyOffZ = (1 - revPrimerProgress) * 140;
+          const pNodes = [];
+
+          for (let i = REV_START; i <= REV_END; i++) {
+            const tmpl = topNodes[i];
+            pNodes.push({
+              i,
+              x: tmpl.x + flyOffX,
+              y: tmpl.y + primerGap + flyOffY,
+              z: tmpl.z + flyOffZ,
+              base: COMP[tmpl.base] // Exato complemento da fita superior -> 3'-G C T A C-5' (5'-CATCG-3')
+            });
+          }
+
+          drawQueue.push({
+            z: 20 + flyOffZ,
+            draw: () => {
+              drawPrimerChain(pNodes, false, revPrimerProgress, topNodes, vc, baseScale, highlightPrimers);
+            }
+          });
+        }
+
+        // 4) EXTENSÃO PELA TAQ DNA POLIMERASE (Etapa 3)
+        if (state.stage === 3) {
+          // 4A) Nova fita estendida a partir do Primer Forward (para a DIREITA: índices 9..21)
+          const doneFwd = Math.floor(extCountFwd);
+          const fracFwd = extCountFwd - doneFwd;
+          const newFwdNodes = [];
+          for (let k = 0; k < doneFwd; k++) {
+            const idx = FWD_END + 1 + k;
+            if (idx >= TOTAL_BP) break;
+            const tmpl = botNodes[idx];
+            newFwdNodes.push({ i: idx, x: tmpl.x, y: tmpl.y - primerGap, z: tmpl.z, base: COMP[tmpl.base] });
+          }
+
+          // 4B) Nova fita estendida a partir do Primer Reverse (para a ESQUERDA: índices 12..0)
+          const doneRev = Math.floor(extCountRev);
+          const fracRev = extCountRev - doneRev;
+          const newRevNodes = [];
+          for (let k = 0; k < doneRev; k++) {
+            const idx = REV_START - 1 - k;
+            if (idx < 0) break;
+            const tmpl = topNodes[idx];
+            newRevNodes.push({ i: idx, x: tmpl.x, y: tmpl.y + primerGap, z: tmpl.z, base: COMP[tmpl.base] });
+          }
+
+          drawQueue.push({
+            z: 24,
+            draw: () => {
+              // Desenha os segmentos recém-sintetizados (em verde-esmeralda neon)
+              if (newFwdNodes.length > 0) {
+                const anchor = { x: botNodes[FWD_END].x, y: botNodes[FWD_END].y - primerGap, z: botNodes[FWD_END].z };
+                drawSynthesizedChain(anchor, newFwdNodes, true, botNodes, vc, baseScale);
+              }
+              if (newRevNodes.length > 0) {
+                const anchor = { x: topNodes[REV_START].x, y: topNodes[REV_START].y + primerGap, z: topNodes[REV_START].z };
+                drawSynthesizedChain(anchor, newRevNodes, false, topNodes, vc, baseScale);
+              }
+
+              // Setas animadas indicando o sentido 5' -> 3' da síntese
+              if (taqEnter > 0.4) {
+                const fStart = project3D(botNodes[FWD_START].x, botNodes[FWD_START].y - primerGap - 30, 0, vc);
+                const fEndIdx = clamp(FWD_END + Math.max(2, doneFwd), FWD_END + 2, TOTAL_BP - 1);
+                const fEnd = project3D(botNodes[fEndIdx].x, botNodes[fEndIdx].y - primerGap - 30, 0, vc);
+                drawDirectionArrow(fStart.sx, fStart.sy, fEnd.sx, fEnd.sy, '#34d399', "Síntese 5' → 3'");
+
+                const rStart = project3D(topNodes[REV_END].x, topNodes[REV_END].y + primerGap + 30, 0, vc);
+                const rEndIdx = clamp(REV_START - Math.max(2, doneRev), 0, REV_START - 2);
+                const rEnd = project3D(topNodes[rEndIdx].x, topNodes[rEndIdx].y + primerGap + 30, 0, vc);
+                drawDirectionArrow(rStart.sx, rStart.sy, rEnd.sx, rEnd.sy, '#34d399', "Síntese 5' → 3'");
+              }
+            }
+          });
+
+          // dNTPs individuais voando até o sítio ativo de cada Taq DNA Polimerase
+          const activeFwdIdx = FWD_END + 1 + doneFwd;
+          if (taqEnter > 0.75 && activeFwdIdx < TOTAL_BP) {
+            const tmpl = botNodes[activeFwdIdx];
+            const destX = tmpl.x;
+            const destY = tmpl.y - primerGap + 24;
+            const startFlyX = destX + 95;
+            const startFlyY = destY - 95;
+            const flyT = easeInOutCubic(fracFwd);
+            const curX = lerp(startFlyX, destX, flyT);
+            const curY = lerp(startFlyY, destY, flyT) - Math.sin(flyT * Math.PI) * 28;
+            const curZ = lerp(110, 12, flyT);
+            drawQueue.push({
+              z: curZ + 30,
+              draw: () => drawFreeDNTP(curX, curY, curZ, COMP[tmpl.base], vc, 1, baseScale * 1.05)
+            });
+          }
+
+          const activeRevIdx = REV_START - 1 - doneRev;
+          if (taqEnter > 0.75 && activeRevIdx >= 0) {
+            const tmpl = topNodes[activeRevIdx];
+            const destX = tmpl.x;
+            const destY = tmpl.y + primerGap - 24;
+            const startFlyX = destX - 95;
+            const startFlyY = destY + 95;
+            const flyT = easeInOutCubic(fracRev);
+            const curX = lerp(startFlyX, destX, flyT);
+            const curY = lerp(startFlyY, destY, flyT) + Math.sin(flyT * Math.PI) * 28;
+            const curZ = lerp(110, 12, flyT);
+            drawQueue.push({
+              z: curZ + 30,
+              draw: () => drawFreeDNTP(curX, curY, curZ, COMP[tmpl.base], vc, 1, baseScale * 1.05)
+            });
+          }
+
+          // Duas enzimas Taq DNA Polimerase posicionadas nos sítios de síntese
+          const fwdTaqIdxFloat = clamp(FWD_END + 0.5 + extCountFwd, FWD_END + 0.5, TOTAL_BP - 0.5);
+          const fwdTaqX = startX + fwdTaqIdxFloat * bpStep;
+          const fwdTaqY = lerp(botNodes[FWD_END].y - primerGap - 115, botNodes[FWD_END].y - primerGap * 0.5, taqEnter);
+
+          const revTaqIdxFloat = clamp(REV_START - 0.5 - extCountRev, -0.5, REV_START - 0.5);
+          const revTaqX = startX + revTaqIdxFloat * bpStep;
+          const revTaqY = lerp(topNodes[REV_START].y + primerGap + 115, topNodes[REV_START].y + primerGap * 0.5, taqEnter);
+
+          drawQueue.push({
+            z: 42,
+            draw: () => {
+              drawTaqPolymerase3D(fwdTaqX, fwdTaqY, 24, vc, clamp(taqEnter, 0, 1), baseScale * 0.92, true, 1);
+              drawTaqPolymerase3D(revTaqX, revTaqY, 24, vc, clamp(taqEnter, 0, 1), baseScale * 0.92, false, -1);
+            }
+          });
+        }
+
+        // 5) COMPONENTES CHEGANDO À MISTURA DE REAÇÃO NA ETAPA 0 (TELA INICIAL)
+        if (state.stage === 0) {
+          drawQueue.push({
+            z: 55,
+            draw: () => drawStage0Reagents(vc, baseScale)
+          });
+        }
+
+        // Ordena e renderiza tudo respeitando profundidade Z
+        drawQueue.sort((a, b) => a.z - b.z);
+        for (const item of drawQueue) item.draw();
+
+        // 6) RÓTULOS DE POLARIDADE (5' e 3') E IDENTIFICAÇÃO DAS FITAS MOLDE
+        const topL = project3D(topNodes[0].x - 28, topNodes[0].y, topNodes[0].z, vc);
+        const topR = project3D(topNodes[TOTAL_BP - 1].x + 28, topNodes[TOTAL_BP - 1].y, topNodes[TOTAL_BP - 1].z, vc);
+        const botL = project3D(botNodes[0].x - 28, botNodes[0].y, botNodes[0].z, vc);
+        const botR = project3D(botNodes[TOTAL_BP - 1].x + 28, botNodes[TOTAL_BP - 1].y, botNodes[TOTAL_BP - 1].z, vc);
+
+        drawPolarityBadge(topL.sx, topL.sy, "5'", '#38bdf8');
+        drawPolarityBadge(topR.sx, topR.sy, "3'", '#38bdf8');
+        drawPolarityBadge(botL.sx, botL.sy, "3'", '#60a5fa');
+        drawPolarityBadge(botR.sx, botR.sy, "5'", '#60a5fa');
+
+        if (state.stage >= 1 && state.stage <= 3) {
+          const topMid = project3D(startX + bpSpanW * 0.14, topNodes[2].y - 30, 0, vc);
+          const botMid = project3D(startX + bpSpanW * 0.86, botNodes[19].y + 30, 0, vc);
+          drawTagPill(topMid.sx, topMid.sy, "DNA Molde (5' → 3')", 'rgba(7, 24, 46, 0.88)', '#38bdf8', '#bae6fd', 11);
+          drawTagPill(botMid.sx, botMid.sy, "DNA Molde (3' → 5')", 'rgba(7, 24, 46, 0.88)', '#60a5fa', '#bfdbfe', 11);
+        }
+      }
+
+      /* Sub-rotina para desenhar um Primer (Forward ou Reverse) com ligações H e etiquetas */
+      function drawPrimerChain(pNodes, isForward, progress, templateNodes, vc, baseScale, highlight) {
+        const backboneColor = isForward ? '#f472b6' : '#fb923c';
+        const backboneLight = isForward ? '#fbcfe8' : '#fed7aa';
+        const backboneDark = isForward ? '#831843' : '#7c2d12';
+        const dirY = isForward ? 1 : -1;
+        const bondAlpha = smoothstep((progress - 0.72) / 0.28);
+
+        // Ligações de hidrogênio quando o primer se anela
+        if (bondAlpha > 0.02) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(110, 231, 183, 0.85)';
+          ctx.lineWidth = 4.2;
+          ctx.globalAlpha = bondAlpha * 0.24;
+          for (const pn of pNodes) {
+            const tmpl = templateNodes[pn.i];
+            const pBase = project3D(pn.x, pn.y + dirY * 22, pn.z, vc);
+            const tBase = project3D(tmpl.x, tmpl.y - dirY * 26, tmpl.z, vc);
+            const bonds = BASE_STYLE[pn.base].bonds;
+            for (let k = 0; k < bonds; k++) {
+              const off = (k - (bonds - 1) / 2) * 4.2 * baseScale;
+              ctx.beginPath();
+              ctx.moveTo(pBase.sx + off, pBase.sy);
+              ctx.lineTo(tBase.sx + off, tBase.sy);
+              ctx.stroke();
+            }
+          }
+          ctx.globalAlpha = bondAlpha;
+          ctx.strokeStyle = '#67e8f9';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([3, 3]);
+          for (const pn of pNodes) {
+            const tmpl = templateNodes[pn.i];
+            const pBase = project3D(pn.x, pn.y + dirY * 22, pn.z, vc);
+            const tBase = project3D(tmpl.x, tmpl.y - dirY * 26, tmpl.z, vc);
+            const bonds = BASE_STYLE[pn.base].bonds;
+            for (let k = 0; k < bonds; k++) {
+              const off = (k - (bonds - 1) / 2) * 4.2 * baseScale;
+              ctx.beginPath();
+              ctx.moveTo(pBase.sx + off, pBase.sy);
+              ctx.lineTo(tBase.sx + off, tBase.sy);
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        // Esqueleto do primer
+        for (let k = 0; k < pNodes.length - 1; k++) {
+          const p1 = project3D(pNodes[k].x, pNodes[k].y, pNodes[k].z, vc);
+          const p2 = project3D(pNodes[k + 1].x, pNodes[k + 1].y, pNodes[k + 1].z, vc);
+          drawCylinder3D(p1.sx, p1.sy, p2.sx, p2.sy, (highlight ? 8.5 : 6.6) * baseScale, backboneColor, backboneColor, 0.98);
+        }
+
+        // Bases e esferas do primer
+        for (const pn of pNodes) {
+          const pBack = project3D(pn.x, pn.y, pn.z, vc);
+          const pBase = project3D(pn.x, pn.y + dirY * 22, pn.z, vc);
+          const st = BASE_STYLE[pn.base];
+          const s = pBase.scale * baseScale;
+
+          drawCylinder3D(pBack.sx, pBack.sy, pBase.sx, pBase.sy, 4.2 * s, st.color, null, 0.95);
+          drawSphere3D(pBack.sx, pBack.sy, 6.2 * s, backboneColor, backboneLight, backboneDark);
+          drawSphere3D(pBase.sx, pBase.sy, 10.2 * s, st.color, st.light, st.dark);
+
+          ctx.save();
+          ctx.fillStyle = st.text;
+          ctx.font = `900 ${Math.max(8, Math.round(10.5 * s))}px "JetBrains Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pn.base, pBase.sx, pBase.sy + 0.5);
+          ctx.restore();
+        }
+
+        // Polaridades 5' e 3' do Primer (extremidade 3' sempre voltada para o INTERIOR do fragmento!)
+        const firstP = project3D(pNodes[0].x - 18, pNodes[0].y, pNodes[0].z, vc);
+        const lastP = project3D(pNodes[pNodes.length - 1].x + 18, pNodes[pNodes.length - 1].y, pNodes[pNodes.length - 1].z, vc);
+        if (isForward) {
+          drawPolarityBadge(firstP.sx, firstP.sy, "5'", backboneColor);
+          drawPolarityBadge(lastP.sx, lastP.sy, "3'", '#34d399'); // 3' aponta para a direita (interior)
+        } else {
+          drawPolarityBadge(firstP.sx, firstP.sy, "3'", '#34d399'); // 3' aponta para a esquerda (interior)
+          drawPolarityBadge(lastP.sx, lastP.sy, "5'", backboneColor);
+        }
+
+        // Etiqueta com nome do Primer
+        const midNode = pNodes[Math.floor(pNodes.length / 2)];
+        const labelP = project3D(midNode.x, midNode.y + (isForward ? -26 : 26), midNode.z, vc);
+        drawTagPill(
+          labelP.sx,
+          labelP.sy,
+          isForward ? "Primer Forward (5' → 3')" : "Primer Reverse (3' ← 5')",
+          isForward ? 'rgba(80, 12, 48, 0.92)' : 'rgba(75, 28, 10, 0.92)',
+          backboneColor,
+          '#ffffff',
+          10.8
+        );
+
+        // Na etapa 2, mostrar seta curta indicando a orientação 3' para o interior do fragmento
+        if (state.stage === 2 && bondAlpha > 0.5) {
+          if (isForward) {
+            const a1 = project3D(pNodes[pNodes.length - 1].x + 28, pNodes[0].y, 0, vc);
+            const a2 = project3D(pNodes[pNodes.length - 1].x + 76, pNodes[0].y, 0, vc);
+            drawDirectionArrow(a1.sx, a1.sy, a2.sx, a2.sy, '#f472b6', "3' para o interior →");
+          } else {
+            const a1 = project3D(pNodes[0].x - 28, pNodes[0].y, 0, vc);
+            const a2 = project3D(pNodes[0].x - 76, pNodes[0].y, 0, vc);
+            drawDirectionArrow(a1.sx, a1.sy, a2.sx, a2.sy, '#fb923c', "← 3' para o interior");
+          }
+        }
+      }
+
+      /* Sub-rotina para desenhar a nova fita sintetizada a partir da extremidade 3' do primer */
+      function drawSynthesizedChain(anchor, newNodes, isForward, templateNodes, vc, baseScale) {
+        const dirY = isForward ? 1 : -1;
+        let prev = anchor;
+
+        for (let k = 0; k < newNodes.length; k++) {
+          const nn = newNodes[k];
+          const tmpl = templateNodes[nn.i];
+
+          // Ligações de hidrogênio com a fita molde
+          const pBase = project3D(nn.x, nn.y + dirY * 22, nn.z, vc);
+          const tBase = project3D(tmpl.x, tmpl.y - dirY * 26, tmpl.z, vc);
+          const bonds = BASE_STYLE[nn.base].bonds;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(110, 231, 183, 0.78)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([3, 3]);
+          for (let b = 0; b < bonds; b++) {
+            const off = (b - (bonds - 1) / 2) * 4.2 * baseScale;
+            ctx.beginPath();
+            ctx.moveTo(pBase.sx + off, pBase.sy);
+            ctx.lineTo(tBase.sx + off, tBase.sy);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Ligação fosfodiéster do novo esqueleto
+          const p1 = project3D(prev.x, prev.y, prev.z, vc);
+          const p2 = project3D(nn.x, nn.y, nn.z, vc);
+          drawCylinder3D(p1.sx, p1.sy, p2.sx, p2.sy, 6.2 * baseScale, '#10b981', '#34d399', 0.96);
+
+          // Base adicionada
+          const st = BASE_STYLE[nn.base];
+          const s = pBase.scale * baseScale;
+          drawCylinder3D(p2.sx, p2.sy, pBase.sx, pBase.sy, 4.0 * s, st.color, null, 0.95);
+          drawSphere3D(p2.sx, p2.sy, 5.8 * s, '#10b981', '#a7f3d0', '#064e3b');
+          drawSphere3D(pBase.sx, pBase.sy, 10.0 * s, st.color, st.light, st.dark);
+
+          ctx.save();
+          ctx.fillStyle = st.text;
+          ctx.font = `900 ${Math.max(8, Math.round(10.5 * s))}px "JetBrains Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(nn.base, pBase.sx, pBase.sy + 0.5);
+          ctx.restore();
+
+          prev = nn;
+        }
+      }
+
+      /* =======================================================================
+         12. ETAPA 0 — ANIMAÇÃO DOS 5 COMPONENTES CHEGANDO À MISTURA DE REAÇÃO
+         ======================================================================= */
+      function drawStage0Reagents(vc, baseScale) {
+        const t = state.stageTime;
+        const spreadX = Math.min(vc.usableW * 0.37, 420);
+        const topY = -Math.min(vc.usableH * 0.29, 155);
+        const botY = Math.min(vc.usableH * 0.27, 145);
+
+        // 1) Etiqueta do DNA molde no centro-baixo do DNA
+        const tDna = easeOutCubic(clamp((t - 0.15) / 1.0, 0, 1));
+        if (tDna > 0.02) {
+          const pDna = project3D(0, 96, 20, vc);
+          ctx.save();
+          ctx.globalAlpha = tDna;
+          drawTagPill(
+            pDna.sx, pDna.sy,
+            'DNA molde (contém a sequência-alvo)',
+            'rgba(7, 28, 52, 0.92)',
+            state.highlightedComp === 'template' ? '#7dd3fc' : '#38bdf8',
+            '#e0f2fe',
+            11.2
+          );
+          ctx.restore();
+        }
+
+        // 2) Primers chegando da esquerda superior (como pipetagem)
+        const tPrim = easeOutBack(clamp((t - 0.45) / 1.15, 0, 1));
+        if (tPrim > 0.02) {
+          const px = lerp(-spreadX - 180, -spreadX * 0.86, tPrim);
+          const py = lerp(topY - 90, topY + Math.sin(state.time * 2.1) * 6, tPrim);
+          const p = project3D(px, py, 30, vc);
+          ctx.save();
+          ctx.globalAlpha = clamp(tPrim, 0, 1);
+          // Dois mini-oligonucleotídeos coloridos
+          drawCylinder3D(p.sx - 34, p.sy - 8, p.sx + 26, p.sy - 8, 5.5, '#f472b6', '#f472b6', 0.95);
+          drawCylinder3D(p.sx - 22, p.sy + 8, p.sx + 36, p.sy + 8, 5.5, '#fb923c', '#fb923c', 0.95);
+          for (let b = 0; b < 5; b++) {
+            const c1 = BASE_STYLE['ATGCG'[b]].color;
+            const c2 = BASE_STYLE['GCTAC'[b]].color;
+            drawSphere3D(p.sx - 28 + b * 12, p.sy - 2, 4, c1, '#fff', '#111', 0.95);
+            drawSphere3D(p.sx - 16 + b * 12, p.sy + 2, 4, c2, '#fff', '#111', 0.95);
+          }
+          drawTagPill(
+            p.sx, p.sy - 27,
+            'Primers (iniciadores)',
+            'rgba(66, 12, 44, 0.92)',
+            state.highlightedComp === 'primers' ? '#fbcfe8' : '#f472b6',
+            '#fdf2f8',
+            10.8
+          );
+          ctx.restore();
+        }
+
+        // 3) Taq DNA Polimerase chegando da direita superior
+        const tTaq = easeOutBack(clamp((t - 0.9) / 1.15, 0, 1));
+        if (tTaq > 0.02) {
+          const tx = lerp(spreadX + 180, spreadX * 0.85, tTaq);
+          const ty = lerp(topY - 90, topY + 12 + Math.cos(state.time * 1.9) * 6, tTaq);
+          drawTaqPolymerase3D(tx, ty, 35, vc, clamp(tTaq, 0, 1), baseScale * 0.78, true, -1);
+        }
+
+        // 4) dNTPs chegando da esquerda inferior
+        const tDntp = easeOutBack(clamp((t - 1.35) / 1.15, 0, 1));
+        if (tDntp > 0.02) {
+          const dx = lerp(-spreadX - 180, -spreadX * 0.82, tDntp);
+          const dy = lerp(botY + 80, botY - 8 + Math.sin(state.time * 2.4 + 1) * 5, tDntp);
+          const bases = ['A', 'T', 'C', 'G'];
+          bases.forEach((b, idx) => {
+            const ang = idx * (Math.PI / 2) + state.time * 0.65;
+            drawFreeDNTP(dx + Math.cos(ang) * 28, dy + Math.sin(ang) * 16, 30, b, vc, clamp(tDntp, 0, 1), baseScale * 0.86);
+          });
+          const p = project3D(dx, dy + 38, 30, vc);
+          drawTagPill(
+            p.sx, p.sy,
+            'dNTPs (A, T, C, G)',
+            'rgba(48, 36, 8, 0.92)',
+            state.highlightedComp === 'dntps' ? '#fef08a' : '#facc15',
+            '#fef9c3',
+            10.8
+          );
+        }
+
+        // 5) Tampão de reação e Mg²⁺ chegando da direita inferior
+        const tBuf = easeOutBack(clamp((t - 1.8) / 1.15, 0, 1));
+        if (tBuf > 0.02) {
+          const bx = lerp(spreadX + 180, spreadX * 0.82, tBuf);
+          const by = lerp(botY + 80, botY - 8 + Math.cos(state.time * 2.2 + 2) * 5, tBuf);
+          const p = project3D(bx, by, 30, vc);
+          ctx.save();
+          ctx.globalAlpha = clamp(tBuf, 0, 1);
+          // Halo de solução tampão + íons Mg²⁺
+          const halo = ctx.createRadialGradient(p.sx, p.sy, 4, p.sx, p.sy, 38);
+          halo.addColorStop(0, 'rgba(167, 139, 250, 0.34)');
+          halo.addColorStop(1, 'rgba(167, 139, 250, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 38, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (let k = 0; k < 5; k++) {
+            const ang = (k / 5) * Math.PI * 2 + state.time * 1.1;
+            const mx = p.sx + Math.cos(ang) * 20;
+            const my = p.sy + Math.sin(ang) * 13;
+            drawSphere3D(mx, my, 6.2, '#a78bfa', '#f5f3ff', '#4c1d95', clamp(tBuf, 0, 1));
+          }
+          drawTagPill(
+            p.sx, p.sy + 38,
+            'Tampão de reação e Mg²⁺',
+            'rgba(38, 18, 72, 0.92)',
+            state.highlightedComp === 'mg' ? '#ddd6fe' : '#a78bfa',
+            '#ede9fe',
+            10.8
+          );
+          ctx.restore();
+        }
+      }
+
+      /* =======================================================================
+         13. ETAPA 4 — PRIMEIRO CICLO CONCLUÍDO (2 MOLÉCULAS DE DNA DUPLA FITA)
+         ======================================================================= */
+      function drawStage4CompletedDuplexes(vc) {
+        const bpSpanW = Math.min(vc.usableW * 0.80, 880);
+        const bpStep = bpSpanW / (TOTAL_BP - 1);
+        const startX = -bpSpanW * 0.5;
+        const baseScale = clamp(bpStep / 44, 0.60, 1.0);
+        const enterT = easeOutCubic(clamp(state.stageProgress / 0.32, 0, 1));
+        const duplexOffsetY = lerp(75, 112, enterT);
+
+        // Desenha uma dupla fita completa (molde original + nova fita sintetizada)
+        function drawDuplex(centerY, isUpperDuplex) {
+          const halfGap = 24;
+          const twist = 0.25 + 0.1 * Math.sin(state.time * 1.4);
+
+          // Colchete do Fragmento-Alvo em cada molécula
+          const tl = project3D(startX + TARGET_START * bpStep - 14, centerY - halfGap - 22, 0, vc);
+          const tr = project3D(startX + TARGET_END * bpStep + 14, centerY - halfGap - 22, 0, vc);
+          const bl = project3D(startX + TARGET_START * bpStep - 14, centerY + halfGap + 22, 0, vc);
+          ctx.save();
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.07)';
+          ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.roundRect(tl.sx, tl.sy, tr.sx - tl.sx, bl.sy - tl.sy, 12);
+          ctx.fill();
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+
+          // Na molécula superior: fita superior = Molde Original (0..21), fita inferior = Nova Fita (0..17, iniciada pelo Primer Reverse em 13..17)
+          // Na molécula inferior: fita inferior = Molde Original (0..21), fita superior = Nova Fita (4..21, iniciada pelo Primer Forward em 4..8)
+          const newStart = isUpperDuplex ? 0 : FWD_START;
+          const newEnd = isUpperDuplex ? REV_END : TOTAL_BP - 1;
+
+          // Ligações H entre os pares formados
+          for (let i = newStart; i <= newEnd; i++) {
+            const x = startX + i * bpStep;
+            const zOsc = Math.sin(i * 0.4 + state.time * 1.6) * 14 * twist;
+            const p1 = project3D(x, centerY - halfGap, zOsc, vc);
+            const p2 = project3D(x, centerY + halfGap, -zOsc, vc);
+            ctx.save();
+            ctx.strokeStyle = 'rgba(167, 243, 208, 0.55)';
+            ctx.lineWidth = 1.3;
+            ctx.setLineDash([2.5, 2.5]);
+            ctx.beginPath();
+            ctx.moveTo(p1.sx, p1.sy);
+            ctx.lineTo(p2.sx, p2.sy);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Desenha ambas as fitas
+          for (let strandIdx = 0; strandIdx < 2; strandIdx++) {
+            const isTopStrand = strandIdx === 0;
+            const isOriginal = isUpperDuplex ? isTopStrand : !isTopStrand;
+            const iMin = isOriginal ? 0 : newStart;
+            const iMax = isOriginal ? TOTAL_BP - 1 : newEnd;
+            const yPos = isTopStrand ? centerY - halfGap : centerY + halfGap;
+
+            for (let i = iMin; i <= iMax; i++) {
+              const x = startX + i * bpStep;
+              const zOsc = Math.sin(i * 0.4 + state.time * 1.6) * 14 * twist * (isTopStrand ? 1 : -1);
+              const isPrimerBase = !isOriginal && (isUpperDuplex ? (i >= REV_START && i <= REV_END) : (i >= FWD_START && i <= FWD_END));
+              const backColor = isOriginal ? '#38bdf8' : (isPrimerBase ? (isUpperDuplex ? '#fb923c' : '#f472b6') : '#10b981');
+
+              if (i < iMax) {
+                const nx = startX + (i + 1) * bpStep;
+                const nz = Math.sin((i + 1) * 0.4 + state.time * 1.6) * 14 * twist * (isTopStrand ? 1 : -1);
+                const p1 = project3D(x, yPos, zOsc, vc);
+                const p2 = project3D(nx, yPos, nz, vc);
+                drawCylinder3D(p1.sx, p1.sy, p2.sx, p2.sy, 5.4 * baseScale, backColor, isOriginal ? '#0284c7' : '#10b981', 0.95);
+              }
+
+              const baseChar = isTopStrand ? TOP_SEQ[i] : BOT_SEQ[i];
+              const st = BASE_STYLE[baseChar];
+              const pb = project3D(x, yPos + (isTopStrand ? 12 : -12), zOsc * 0.5, vc);
+              const s = pb.scale * baseScale;
+              drawSphere3D(pb.sx, pb.sy, 7.6 * s, st.color, st.light, st.dark);
+              ctx.save();
+              ctx.fillStyle = st.text;
+              ctx.font = `900 ${Math.max(7, Math.round(8.5 * s))}px "JetBrains Mono", monospace`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(baseChar, pb.sx, pb.sy + 0.5);
+              ctx.restore();
+            }
+          }
+
+          // Etiquetas identificadoras de cada molécula
+          const pLeft = project3D(startX - 24, centerY, 0, vc);
+          drawTagPill(
+            pLeft.sx - 38, pLeft.sy,
+            isUpperDuplex ? 'Molécula 1' : 'Molécula 2',
+            'rgba(15, 23, 42, 0.92)',
+            '#22d3ee',
+            '#ecfeff',
+            10.5
+          );
+
+          const pOrig = project3D(startX + bpSpanW * 0.12, centerY + (isUpperDuplex ? -halfGap - 26 : halfGap + 26), 0, vc);
+          drawTagPill(pOrig.sx, pOrig.sy, 'Molécula Original (Fita Molde)', 'rgba(7, 28, 52, 0.9)', '#38bdf8', '#bae6fd', 10);
+
+          const pNew = project3D(startX + bpSpanW * 0.84, centerY + (isUpperDuplex ? halfGap + 26 : -halfGap - 26), 0, vc);
+          drawTagPill(pNew.sx, pNew.sy, 'Nova Fita Sintetizada', 'rgba(6, 48, 38, 0.9)', '#10b981', '#a7f3d0', 10);
+
+          const pTarget = project3D(startX + ((TARGET_START + TARGET_END) * 0.5) * bpStep, centerY + (isUpperDuplex ? -halfGap - 26 : halfGap + 26), 0, vc);
+          drawTagPill(pTarget.sx, pTarget.sy, 'Fragmento-Alvo', 'rgba(8, 38, 54, 0.9)', '#22d3ee', '#67e8f9', 10);
+        }
+
+        drawDuplex(-duplexOffsetY + 12, true);
+        drawDuplex(duplexOffsetY + 12, false);
+      }
+
+      /* =======================================================================
+         14. ETAPA 5 — REPETIÇÃO DOS CICLOS (2 -> 4 -> 8 -> 16 -> 32 MOLÉCULAS)
+         ======================================================================= */
+      function drawStage5Cycles(vc) {
+        const curCycle = state.cycleNumber; // 1..5
+        const prevMols = Math.max(1, Math.pow(2, curCycle - 1));
+        const targetMols = Math.pow(2, curCycle); // 2, 4, 8, 16, 32
+
+        // Fase da animação do ciclo atual:
+        // [0.00..0.33] Desnaturação (95 °C — fitas se separam)
+        // [0.33..0.65] Anelamento   (58 °C — primers se acoplam)
+        // [0.65..1.00] Extensão     (72 °C — Taq sintetiza novas fitas, dobrando o total!)
+        const cp = state.cycleAnimActive ? state.cycleAnimPhase : 1.0;
+
+        let displayCount = targetMols;
+        let splitSep = 0;
+        let primerAlpha = 0;
+        let extFrac = 1;
+        let phaseBanner = `CICLO ${curCycle} CONCLUÍDO — ${targetMols} MOLÉCULAS`;
+        let phaseColor = '#34d399';
+
+        if (state.cycleAnimActive) {
+          if (cp < 0.33) {
+            const t = smoothstep(cp / 0.33);
+            displayCount = prevMols;
+            splitSep = t;
+            primerAlpha = 0;
+            extFrac = 0;
+            phaseBanner = `CICLO ${curCycle} • 1. DESNATURAÇÃO (95 °C) — Separando fitas`;
+            phaseColor = '#ef4444';
+          } else if (cp < 0.65) {
+            const t = smoothstep((cp - 0.33) / 0.32);
+            displayCount = prevMols;
+            splitSep = 1;
+            primerAlpha = t;
+            extFrac = 0;
+            phaseBanner = `CICLO ${curCycle} • 2. ANELAMENTO (58 °C) — Ligação dos primers`;
+            phaseColor = '#22d3ee';
+          } else {
+            const t = smoothstep((cp - 0.65) / 0.35);
+            displayCount = targetMols;
+            splitSep = 1 - t * 0.72;
+            primerAlpha = 1;
+            extFrac = t;
+            phaseBanner = `CICLO ${curCycle} • 3. EXTENSÃO (72 °C) — Taq sintetizando (${targetMols} moléculas)`;
+            phaseColor = '#10b981';
+          }
+        }
+
+        // Banner central superior da fase atual do ciclo
+        drawTagPill(vc.cx, 94, phaseBanner, 'rgba(6, 15, 32, 0.92)', phaseColor, '#f8fafc', 12);
+
+        // Calcula grade organizada na área livre
+        const cols = displayCount <= 2 ? 1 : (displayCount <= 4 ? 2 : (displayCount <= 8 ? 2 : (displayCount <= 16 ? 4 : 4)));
+        const rows = Math.ceil(displayCount / cols);
+
+        const areaW = Math.min(vc.usableW * 0.90, 820);
+        const areaH = Math.min(vc.usableH * 0.76, 440);
+        const cellW = areaW / cols;
+        const cellH = areaH / rows;
+        const molW = Math.min(cellW * 0.78, displayCount <= 4 ? 320 : (displayCount <= 8 ? 260 : 158));
+
+        // Número de fragmentos de tamanho exato (delimitados pelos primers) em cada ciclo:
+        // Fórmula exata da PCR: max(0, 2^n - 2n)
+        // Ciclo 1: 0 de 2 | Ciclo 2: 0 de 4 | Ciclo 3: 2 de 8 | Ciclo 4: 8 de 16 | Ciclo 5: 22 de 32
+        const exactCount = Math.max(0, targetMols - 2 * curCycle);
+
+        for (let idx = 0; idx < displayCount; idx++) {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const x = (col - (cols - 1) / 2) * cellW;
+          const y = (row - (rows - 1) / 2) * cellH + 14;
+          const z = Math.sin(state.time * 1.4 + idx * 0.7) * 18;
+
+          const pCenter = project3D(x, y, z, vc);
+          const isExactTarget = (displayCount === targetMols) && (idx >= targetMols - exactCount);
+          const isOriginalMol = idx < 2;
+
+          drawMiniDuplex(
+            pCenter.sx,
+            pCenter.sy,
+            molW * pCenter.scale,
+            displayCount <= 8 ? 14 : 9,
+            splitSep,
+            primerAlpha,
+            extFrac,
+            isExactTarget,
+            isOriginalMol,
+            idx
+          );
+        }
+
+        // Legenda inferior da área das moléculas (tipos de fragmentos)
+        const legY = vc.cy + areaH * 0.5 + 34;
+        if (legY < state.height - 155) {
+          drawTagPill(vc.cx - 175, legY, '■ Molde original + flancos', 'rgba(7, 24, 46, 0.85)', '#38bdf8', '#bae6fd', 10);
+          drawTagPill(vc.cx + 25,  legY, '■ Fitas intermediárias', 'rgba(6, 44, 36, 0.85)', '#10b981', '#a7f3d0', 10);
+          drawTagPill(vc.cx + 215, legY, `★ Fragmento-alvo exato (${exactCount})`, 'rgba(54, 18, 66, 0.9)', '#22d3ee', '#fef08a', 10);
+        }
+      }
+
+      /* Mini-molécula 3D para a Etapa 5 (mostra separação, anelamento e síntese pela Taq) */
+      function drawMiniDuplex(cx, cy, w, baseGap, splitSep, primerAlpha, extFrac, isExactTarget, isOriginal, seed) {
+        const halfW = w * 0.5;
+        const sep = baseGap * (0.55 + splitSep * 1.15);
+        const topColor = isExactTarget ? '#22d3ee' : (isOriginal ? '#38bdf8' : '#10b981');
+        const botColor = isExactTarget ? '#34d399' : '#10b981';
+
+        ctx.save();
+        // Brilho especial para fragmentos-alvo de tamanho exato (a partir do Ciclo 3)
+        if (isExactTarget) {
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.11)';
+          ctx.strokeStyle = 'rgba(34, 211, 238, 0.55)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(cx - halfW - 6, cy - sep - 7, w + 12, (sep + 7) * 2, 8);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Fita superior
+        const drawW = isExactTarget ? w * 0.78 : w;
+        const hw = drawW * 0.5;
+        drawCylinder3D(cx - hw, cy - sep, cx + hw, cy - sep, isExactTarget ? 3.8 : 3.2, topColor, isExactTarget ? '#22d3ee' : null, 0.95);
+        // Fita inferior
+        drawCylinder3D(cx - hw, cy + sep, cx + hw, cy + sep, isExactTarget ? 3.8 : 3.2, botColor, isExactTarget ? '#10b981' : null, 0.95);
+
+        // Degraus de bases coloridas quando pareado
+        const numRungs = Math.max(6, Math.min(12, Math.floor(drawW / 14)));
+        if (extFrac > 0.15) {
+          for (let r = 0; r < numRungs; r++) {
+            const frac = (r + 0.5) / numRungs;
+            if (frac > extFrac) continue;
+            const rx = cx - hw + frac * drawW;
+            const bChar = TOP_SEQ[(r + 4) % TOTAL_BP];
+            ctx.strokeStyle = BASE_STYLE[bChar].color;
+            ctx.globalAlpha = 0.72 * extFrac;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(rx, cy - sep + 2);
+            ctx.lineTo(rx, cy + sep - 2);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Primers visíveis durante anelamento/extensão
+        if (primerAlpha > 0.05 && state.cycleAnimActive) {
+          const pw = hw * 0.42;
+          drawCylinder3D(cx - hw * 0.72, cy + sep - 4, cx - hw * 0.72 + pw, cy + sep - 4, 3.4, '#f472b6', '#f472b6', primerAlpha);
+          drawCylinder3D(cx + hw * 0.72 - pw, cy - sep + 4, cx + hw * 0.72, cy - sep + 4, 3.4, '#fb923c', '#fb923c', primerAlpha);
+        }
+
+        // Pontos luminosos da Taq deslizando durante a fase de extensão
+        if (state.cycleAnimActive && extFrac > 0.02 && extFrac < 0.98) {
+          const taqX1 = cx - hw * 0.6 + extFrac * (drawW * 0.8);
+          const taqX2 = cx + hw * 0.6 - extFrac * (drawW * 0.8);
+          drawSphere3D(taqX1, cy + sep - 4, 5.2, '#10b981', '#d1fae5', '#064e3b', 0.95);
+          drawSphere3D(taqX2, cy - sep + 4, 5.2, '#10b981', '#d1fae5', '#064e3b', 0.95);
+        }
+
+        ctx.restore();
+      }
+
+      /* =======================================================================
+         15. ETAPA 6 — RESULTADO DA AMPLIFICAÇÃO (MÚLTIPLAS CÓPIAS 3D DO ALVO)
+         ======================================================================= */
+      function drawStage6AmplifiedField(vc) {
+          for (let i = 0; i < state.stage6Copies.length; i++) {
+            const c = state.stage6Copies[i];
+            const yBob = prefersReducedMotion ? 0 : Math.sin(state.time * c.speed + c.phase) * 12;
+            const p = project3D(c.x, c.y + yBob, c.z, vc);
+            c.sx = p.sx;
+            c.sy = p.sy;
+            c.pScale = p.scale;
+            c.pz = p.z;
+          }
+          state.stage6Copies.sort((a, b) => a.pz - b.pz);
+
+          // Renderiza cópias de fundo/entorno
+          for (let i = 0; i < state.stage6Copies.length; i++) {
+            const c = state.stage6Copies[i];
+            drawTargetHelixCopy(c.sx, c.sy, 118 * c.scale * c.pScale, 15 * c.scale * c.pScale, c.rotZ, state.time * c.speed + c.phase, clamp(0.32 + c.pScale * 0.55, 0.25, 0.92), false);
+          }
+
+        // Fragmento-alvo principal em destaque no centro, provando especificidade pelos primers
+        const heroBob = prefersReducedMotion ? 0 : Math.sin(state.time * 1.6) * 6;
+        const heroP = project3D(0, 14 + heroBob, 130, vc);
+        const heroW = Math.min(vc.usableW * 0.54, 440);
+        const heroAmp = 34;
+
+        // Halo luminoso central
+        ctx.save();
+        const halo = ctx.createRadialGradient(heroP.sx, heroP.sy, 20, heroP.sx, heroP.sy, heroW * 0.65);
+        halo.addColorStop(0, 'rgba(34, 211, 238, 0.22)');
+        halo.addColorStop(0.55, 'rgba(16, 185, 129, 0.08)');
+        halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(heroP.sx, heroP.sy, heroW * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        drawTargetHelixCopy(heroP.sx, heroP.sy, heroW, heroAmp, 0, state.time * 1.4, 1.0, true);
+
+        // Etiquetas de especificidade do fragmento-alvo
+        drawTagPill(heroP.sx - heroW * 0.34, heroP.sy - heroAmp - 26, 'Início: Primer Forward', 'rgba(80, 12, 48, 0.92)', '#f472b6', '#fdf2f8', 10.5);
+        drawTagPill(heroP.sx + heroW * 0.34, heroP.sy - heroAmp - 26, 'Fim: Primer Reverse', 'rgba(75, 28, 10, 0.92)', '#fb923c', '#fff7ed', 10.5);
+        drawTagPill(
+          heroP.sx,
+          heroP.sy + heroAmp + 30,
+          'Milhões de cópias idênticas do FRAGMENTO-ALVO (ex.: 30 ciclos ≈ 1 bilhão teóricas)',
+          'rgba(6, 40, 56, 0.94)',
+          '#22d3ee',
+          '#ecfeff',
+          11.2
+        );
+      }
+
+      /* Desenha uma cópia 3D em dupla hélice do fragmento-alvo específico (14 pb) */
+      function drawTargetHelixCopy(cx, cy, width, amp, rotZ, phase, alpha, detailed) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(cx, cy);
+        ctx.rotate(rotZ);
+
+        const count = TARGET_END - TARGET_START + 1; // 14 pb
+        const step = width / (count - 1);
+        const startX = -width * 0.5;
+
+        const ptsTop = [];
+        const ptsBot = [];
+        for (let i = 0; i < count; i++) {
+          const x = startX + i * step;
+          const a = i * 0.55 + phase;
+          const y1 = Math.sin(a) * amp;
+          const y2 = -Math.sin(a) * amp;
+          const depth = Math.cos(a);
+          ptsTop.push({ x, y: y1, depth, base: TOP_SEQ[TARGET_START + i], idx: TARGET_START + i });
+          ptsBot.push({ x, y: y2, depth: -depth, base: BOT_SEQ[TARGET_START + i], idx: TARGET_START + i });
+        }
+
+        // Degraus de pares de bases coloridos (A verde, T vermelho, C azul, G amarelo)
+        for (let i = 0; i < count; i++) {
+          const t = ptsTop[i];
+          const b = ptsBot[i];
+          const midY = (t.y + b.y) * 0.5;
+
+          ctx.lineWidth = detailed ? 4.4 : 2.3;
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = BASE_STYLE[t.base].color;
+          ctx.beginPath();
+          ctx.moveTo(t.x, t.y);
+          ctx.lineTo(t.x, midY);
+          ctx.stroke();
+
+          ctx.strokeStyle = BASE_STYLE[b.base].color;
+          ctx.beginPath();
+          ctx.moveTo(b.x, b.y);
+          ctx.lineTo(b.x, midY);
+          ctx.stroke();
+        }
+
+        // Esqueletos da hélice: fita superior 5'→3' contém Primer Forward (#f472b6) à esquerda;
+        // fita inferior 3'←5' contém Primer Reverse (#fb923c) à direita.
+        for (let i = 0; i < count - 1; i++) {
+          const isFwd = i < 4;
+          const isRev = i >= count - 5;
+          const cTop = isFwd ? '#f472b6' : '#22d3ee';
+          const cBot = isRev ? '#fb923c' : '#34d399';
+          drawCylinder3D(ptsTop[i].x, ptsTop[i].y, ptsTop[i + 1].x, ptsTop[i + 1].y, detailed ? 5.6 : 2.8, cTop, detailed ? cTop : null, alpha);
+          drawCylinder3D(ptsBot[i].x, ptsBot[i].y, ptsBot[i + 1].x, ptsBot[i + 1].y, detailed ? 5.6 : 2.8, cBot, detailed ? cBot : null, alpha);
+        }
+
+        // Na cópia hero central, mostra esferas das bases e marcadores de polaridade 5'/3'
+        if (detailed) {
+          for (let i = 0; i < count; i++) {
+            const t = ptsTop[i];
+            const b = ptsBot[i];
+            const stT = BASE_STYLE[t.base];
+            const stB = BASE_STYLE[b.base];
+            drawSphere3D(t.x, t.y, 6.2, stT.color, stT.light, stT.dark, 1);
+            drawSphere3D(b.x, b.y, 6.2, stB.color, stB.light, stB.dark, 1);
+          }
+          drawPolarityBadge(ptsTop[0].x - 16, ptsTop[0].y, "5'", '#f472b6');
+          drawPolarityBadge(ptsTop[count - 1].x + 16, ptsTop[count - 1].y, "3'", '#22d3ee');
+          drawPolarityBadge(ptsBot[0].x - 16, ptsBot[0].y, "3'", '#34d399');
+          drawPolarityBadge(ptsBot[count - 1].x + 16, ptsBot[count - 1].y, "5'", '#fb923c');
+        }
+
+        ctx.restore();
+      }
+
+      /* =======================================================================
+         16. MINI-GRÁFICO DE PERFIL TÉRMICO (HUD DO TERMOCICLADOR)
+         ======================================================================= */
+      function drawThermalSparkline() {
+        const w = thermalCanvas.width;
+        const h = thermalCanvas.height;
+        thermalCtx.clearRect(0, 0, w, h);
+
+        // Linhas horizontais de referência (95°C, 72°C, 58°C)
+        const refs = [
+          { t: 95, c: 'rgba(239, 68, 68, 0.25)' },
+          { t: 72, c: 'rgba(16, 185, 129, 0.25)' },
+          { t: 58, c: 'rgba(6, 182, 212, 0.25)' }
+        ];
+        refs.forEach((r) => {
+          const y = h - 8 - (r.t / 105) * (h - 16);
+          thermalCtx.strokeStyle = r.c;
+          thermalCtx.lineWidth = 1;
+          thermalCtx.beginPath();
+          thermalCtx.moveTo(0, y);
+          thermalCtx.lineTo(w, y);
+          thermalCtx.stroke();
+        });
+
+        // Traçado contínuo do histórico de temperatura
+        const hist = state.tempHistory;
+        thermalCtx.lineWidth = 2.4;
+        thermalCtx.lineJoin = 'round';
+        const lineGrad = thermalCtx.createLinearGradient(0, 0, 0, h);
+        lineGrad.addColorStop(0, '#ef4444');
+        lineGrad.addColorStop(0.35, '#10b981');
+        lineGrad.addColorStop(0.65, '#22d3ee');
+        lineGrad.addColorStop(1, '#38bdf8');
+        thermalCtx.strokeStyle = lineGrad;
+
+        thermalCtx.beginPath();
+        for (let i = 0; i < hist.length; i++) {
+          const x = (i / (hist.length - 1)) * (w - 8) + 4;
+          const y = h - 8 - clamp(hist[i] / 105, 0, 1) * (h - 16);
+          if (i === 0) thermalCtx.moveTo(x, y);
+          else thermalCtx.lineTo(x, y);
+        }
+        thermalCtx.stroke();
+
+        // Ponto brilhante atual
+        const lastY = h - 8 - clamp(hist[hist.length - 1] / 105, 0, 1) * (h - 16);
+        thermalCtx.fillStyle = '#ffffff';
+        thermalCtx.beginPath();
+        thermalCtx.arc(w - 4, lastY, 3.2, 0, Math.PI * 2);
+        thermalCtx.fill();
+      }
+
+      /* =======================================================================
+         17. GRÁFICO DE AMPLIFICAÇÃO EXPONENCIAL (ETAPA 5)
+         ======================================================================= */
+      function drawAmpGraph() {
+        const w = ampCanvas.width;
+        const h = ampCanvas.height;
+        ampCtx.clearRect(0, 0, w, h);
+
+        const padL = 44;
+        const padR = 16;
+        const padT = 16;
+        const padB = 30;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        // Grade e eixos
+        ampCtx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        ampCtx.lineWidth = 1;
+        const yTicks = [0, 8, 16, 24, 32];
+        ampCtx.font = '700 16px "JetBrains Mono", monospace';
+        ampCtx.fillStyle = '#94a3b8';
+        ampCtx.textAlign = 'right';
+        ampCtx.textBaseline = 'middle';
+
+        yTicks.forEach((val) => {
+          const y = padT + plotH - (val / 34) * plotH;
+          ampCtx.beginPath();
+          ampCtx.moveTo(padL, y);
+          ampCtx.lineTo(w - padR, y);
+          ampCtx.stroke();
+          ampCtx.fillText(String(val), padL - 8, y);
+        });
+
+        // Eixo X (Ciclos 0..5)
+        ampCtx.textAlign = 'center';
+        ampCtx.textBaseline = 'top';
+        for (let c = 0; c <= 5; c++) {
+          const x = padL + (c / 5) * plotW;
+          ampCtx.fillStyle = c <= state.cycleNumber ? '#e2e8f0' : '#64748b';
+          ampCtx.fillText('C' + c, x, padT + plotH + 8);
+        }
+
+        // 1) Curva ilustrativa da FASE DE PLATÔ (tracejada âmbar) — eficiência prática < 100%
+        const plateauVals = [1, 1.85, 3.4, 6.2, 10.6, 13.8];
+        ampCtx.save();
+        ampCtx.strokeStyle = '#f59e0b';
+        ampCtx.lineWidth = 2.6;
+        ampCtx.setLineDash([8, 6]);
+        ampCtx.beginPath();
+        for (let c = 0; c <= 5; c++) {
+          const x = padL + (c / 5) * plotW;
+          const y = padT + plotH - (plateauVals[c] / 34) * plotH;
+          if (c === 0) ampCtx.moveTo(x, y);
+          else ampCtx.lineTo(x, y);
+        }
+        ampCtx.stroke();
+        ampCtx.setLineDash([]);
+        ampCtx.fillStyle = '#fbbf24';
+        ampCtx.font = '700 14px "Inter", sans-serif';
+        ampCtx.textAlign = 'right';
+        ampCtx.fillText('Tendência ao platô', w - padR - 4, padT + plotH - (15.5 / 34) * plotH);
+        ampCtx.restore();
+
+        // 2) Curva exponencial teórica 2^n crescendo até o ciclo atual
+        const maxCycleDraw = state.cycleNumber;
+        const animPartial = state.cycleAnimActive ? clamp((state.cycleAnimPhase - 0.65) / 0.35, 0, 1) : 1;
+        const effectiveCycle = state.cycleAnimActive ? (maxCycleDraw - 1) + animPartial : maxCycleDraw;
+
+        // Preenchimento sob a curva
+        const areaGrad = ampCtx.createLinearGradient(0, padT, 0, padT + plotH);
+        areaGrad.addColorStop(0, 'rgba(34, 211, 238, 0.34)');
+        areaGrad.addColorStop(1, 'rgba(34, 211, 238, 0.02)');
+
+        ampCtx.beginPath();
+        const steps = 40;
+        for (let s = 0; s <= steps; s++) {
+          const cVal = (s / steps) * effectiveCycle;
+          const mols = Math.pow(2, cVal);
+          const x = padL + (cVal / 5) * plotW;
+          const y = padT + plotH - (mols / 34) * plotH;
+          if (s === 0) ampCtx.moveTo(x, y);
+          else ampCtx.lineTo(x, y);
+        }
+        const endX = padL + (effectiveCycle / 5) * plotW;
+        ampCtx.lineTo(endX, padT + plotH);
+        ampCtx.lineTo(padL, padT + plotH);
+        ampCtx.closePath();
+        ampCtx.fillStyle = areaGrad;
+        ampCtx.fill();
+
+        // Linha brilhante 2^n
+        ampCtx.strokeStyle = '#22d3ee';
+        ampCtx.lineWidth = 3.5;
+        ampCtx.shadowColor = '#22d3ee';
+        ampCtx.shadowBlur = 10;
+        ampCtx.beginPath();
+        for (let s = 0; s <= steps; s++) {
+          const cVal = (s / steps) * effectiveCycle;
+          const mols = Math.pow(2, cVal);
+          const x = padL + (cVal / 5) * plotW;
+          const y = padT + plotH - (mols / 34) * plotH;
+          if (s === 0) ampCtx.moveTo(x, y);
+          else ampCtx.lineTo(x, y);
+        }
+        ampCtx.stroke();
+        ampCtx.shadowBlur = 0;
+
+        // Pontos de cada ciclo atingido
+        for (let c = 0; c <= Math.floor(effectiveCycle + 0.001); c++) {
+          const mols = Math.pow(2, c);
+          const x = padL + (c / 5) * plotW;
+          const y = padT + plotH - (mols / 34) * plotH;
+          ampCtx.fillStyle = c === state.cycleNumber ? '#34d399' : '#22d3ee';
+          ampCtx.beginPath();
+          ampCtx.arc(x, y, c === state.cycleNumber ? 6.5 : 4.5, 0, Math.PI * 2);
+          ampCtx.fill();
+          ampCtx.strokeStyle = '#060b16';
+          ampCtx.lineWidth = 2;
+          ampCtx.stroke();
+        }
+      }
+
+      /* =======================================================================
+         18. ATUALIZAÇÃO DA INTERFACE (HUD, BOTÕES, PAINÉIS, BANNER)
+         ======================================================================= */
+      function updateUI() {
+        const meta = STAGES_META[state.stage];
+
+        // Legenda fixa
+        elCaptionBadge.textContent = meta.badge;
+        elCaptionText.textContent = meta.caption;
+
+        // Tela inicial (Etapa 0)
+        elStage0Overlay.classList.toggle('hidden', state.stage !== 0);
+
+        // Banner de destaque nas Etapas 4 e 6
+        if (state.stage === 4) {
+          elStageBannerTitle.textContent = '1º CICLO CONCLUÍDO — 2 MOLÉCULAS DE DNA';
+          elStageBannerSub.textContent = 'Cada fita molde original gerou uma nova fita complementar por ação da Taq DNA polimerase';
+          elStageBanner.classList.add('visible');
+        } else if (state.stage === 6) {
+          elStageBannerTitle.textContent = 'AMPLIFICAÇÃO CONCLUÍDA!';
+          elStageBannerSub.textContent = 'Região delimitada pelos primers amplificada seletivamente — pronta para diagnóstico molecular ou análise forense';
+          elStageBanner.classList.add('visible');
+        } else {
+          elStageBanner.classList.remove('visible');
+        }
+
+        // Dashboard de ciclos na Etapa 5
+        elCycleDashboard.classList.toggle('visible', state.stage === 5);
+        updateCycleDashboardUI();
+
+        // Stepper (barra de progresso)
+        stepButtons.forEach((btn) => {
+          const st = Number(btn.dataset.stage);
+          btn.classList.toggle('active', st === state.stage);
+          btn.classList.toggle('completed', st < state.stage);
+        });
+
+        // Estado dos botões de controle
+        btnPause.disabled = state.paused;
+        btnResume.disabled = !state.paused;
+        btnPrev.disabled = state.stage === 0;
+        btnNext.disabled = state.stage === 6;
+        btnNextCycle.textContent = (state.stage === 5 && state.cycleNumber >= 5) ? '✓ VER RESULTADO' : '↻ PRÓXIMO CICLO';
+      }
+
+      function updateCycleDashboardUI() {
+        const c = state.cycleNumber;
+        const mols = Math.pow(2, c);
+        elDashCycleNum.textContent = `CICLO ${c}`;
+        elDashMolCount.textContent = `${mols} moléculas`;
+
+        cycleRows.forEach((row) => {
+          const rc = Number(row.dataset.cycle);
+          row.classList.toggle('reached', rc < c);
+          row.classList.toggle('current', rc === c);
+        });
+
+        const notes = {
+          1: '<strong>Ciclo 1 (2 moléculas):</strong> As novas fitas começam nos primers, mas ainda se estendem além do limite oposto do alvo.',
+          2: '<strong>Ciclo 2 (4 moléculas):</strong> Surgem fitas simples já delimitadas em uma das pontas; ainda não há dupla fita de tamanho exato.',
+          3: '<strong>Ciclo 3 (8 moléculas):</strong> ★ Surgem os <strong>2 primeiros fragmentos-alvo de tamanho exato</strong>, delimitados estritamente pelos dois primers!',
+          4: '<strong>Ciclo 4 (16 moléculas):</strong> Já são <strong>8 cópias de tamanho exato</strong> (50% do total) — o alvo específico começa a dominar.',
+          5: '<strong>Ciclo 5 (32 moléculas):</strong> <strong>22 de 32 moléculas</strong> são fragmentos-alvo exatos! Após 30 ciclos, eles representam >99,99% do DNA.'
+        };
+        elCycleExactNote.innerHTML = notes[c] || notes[1];
+
+        btnAutoCycles.textContent = state.autoCycles ? 'Auto Ciclos: ON' : 'Auto Ciclos: OFF';
+        btnAutoCycles.classList.toggle('auto-on', state.autoCycles);
+        drawAmpGraph();
+      }
+
+      function updateThermocyclerHUD() {
+        const temp = state.currentTemp;
+        let phaseText = STAGES_META[state.stage].phase;
+
+        if (state.stage === 5 && state.cycleAnimActive) {
+          if (state.cycleAnimPhase < 0.33) phaseText = `C${state.cycleNumber} • Desnaturação`;
+          else if (state.cycleAnimPhase < 0.65) phaseText = `C${state.cycleNumber} • Anelamento`;
+          else phaseText = `C${state.cycleNumber} • Extensão`;
+        } else if (state.stage === 6) {
+          phaseText = 'Hold 4 °C';
+        }
+
+        const tempStr = temp.toFixed(1).replace('.', ',') + ' °C';
+        const band = temp >= 85 ? 3 : (temp >= 67 ? 2 : (temp >= 48 ? 1 : 0));
+        const pct = Math.round(clamp(temp / 100, 0.04, 1) * 100);
+        const key = `${tempStr}|${band}|${pct}|${phaseText}`;
+        if (key === lastHudKey) return;
+        lastHudKey = key;
+
+        elTempDigital.textContent = tempStr;
+        elTempBarFill.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
+
+        let color = '#38bdf8';
+        let grad = 'linear-gradient(90deg, #0284c7, #38bdf8)';
+        let border = 'rgba(56, 189, 248, 0.35)';
+
+        if (band === 3) {
+          color = '#f87171';
+          grad = 'linear-gradient(90deg, #f97316, #ef4444)';
+          border = 'rgba(239, 68, 68, 0.62)';
+        } else if (band === 2) {
+          color = '#34d399';
+          grad = 'linear-gradient(90deg, #f59e0b, #10b981)';
+          border = 'rgba(16, 185, 129, 0.58)';
+        } else if (band === 1) {
+          color = '#22d3ee';
+          grad = 'linear-gradient(90deg, #3b82f6, #06b6d4)';
+          border = 'rgba(34, 211, 238, 0.58)';
+        }
+
+        elTempDigital.style.color = color;
+        elTempDigital.style.textShadow = `0 0 18px ${color}88`;
+        elTempBarFill.style.background = grad;
+        elThermoHud.style.borderColor = border;
+        elPhasePill.textContent = phaseText;
+        elPhasePill.style.color = color;
+        elPhasePill.style.borderColor = border;
+      }
+
+      /* =======================================================================
+         19. CONTROLES DE NAVEGAÇÃO E TRANSIÇÕES DE ETAPAS
+         ======================================================================= */
+      function goToStage(newStage, guided = false) {
+        state.stage = clamp(newStage, 0, 6);
+        state.stageTime = 0;
+        state.stageProgress = 0;
+        state.guidedFlow = guided;
+        state.guidedHoldTimer = 0;
+        state.paused = false;
+        state.targetTemp = STAGES_META[state.stage].targetTemp;
+
+        if (state.stage === 5) {
+          state.cycleNumber = 1;
+          state.cycleAnimActive = false;
+          state.cycleAnimPhase = 1.0;
+          state.autoCycleWait = 0.7;
+        } else {
+          state.autoCycles = false;
+        }
+
+        updateUI();
+      }
+
+      function triggerNextCycle() {
+        if (state.stage !== 5) {
+          goToStage(5, false);
+          // Já inicia animação do Ciclo 2 logo após entrar na Etapa 5
+          state.cycleNumber = 2;
+          state.cycleAnimActive = true;
+          state.cycleAnimPhase = 0;
+          updateUI();
+          return;
+        }
+        if (state.cycleNumber < 5) {
+          state.cycleNumber += 1;
+          state.cycleAnimActive = true;
+          state.cycleAnimPhase = 0;
+          state.paused = false;
+          updateUI();
+        } else {
+          // Após o Ciclo 5, leva para a Etapa 6 (Resultado da Amplificação)
+          goToStage(6, false);
+        }
+      }
+
+      /* =======================================================================
+         20. LOOP PRINCIPAL DE ATUALIZAÇÃO E RENDERIZAÇÃO
+         ======================================================================= */
+      let lastFrameTime = 0;
+
+      function stepSimulation(dt) {
+        // Suaviza ângulo de câmera 3D de forma independente do FPS
+        const camAlpha = 1 - Math.exp(-6 * dt);
+        state.camRotX = lerp(state.camRotX, state.targetCamRotX, camAlpha);
+        state.camRotY = lerp(state.camRotY, state.targetCamRotY, camAlpha);
+
+        // Se não estiver pausado, atualiza a física e a progressão
+        if (!state.paused) {
+          const sdt = dt * state.speed;
+          state.time += sdt;
+
+          // Movimenta partículas de solução tampão e Mg²⁺ (mais rápido com calor!)
+          const thermalBoost = 1 + clamp((state.currentTemp - 25) / 35, 0, 2.2);
+          for (const p of state.ambientParticles) {
+            p.x += p.vx * sdt * thermalBoost;
+            p.y += p.vy * sdt * thermalBoost;
+            p.z += p.vz * sdt * thermalBoost;
+            if (p.x > 700) p.x = -700;
+            if (p.x < -700) p.x = 700;
+            if (p.y > 400) p.y = -400;
+            if (p.y < -400) p.y = 400;
+            if (p.z > 350) p.z = -350;
+            if (p.z < -350) p.z = 350;
+          }
+
+          // Progresso da etapa atual
+          const meta = STAGES_META[state.stage];
+          state.stageTime += sdt;
+          if (state.stage >= 1 && state.stage <= 4) {
+            state.stageProgress = clamp(state.stageTime / meta.duration, 0, 1);
+
+            // No fluxo guiado (ao clicar INICIAR PCR), avança automaticamente de 1 -> 2 -> 3 -> 4 após pausa confortável
+            if (state.guidedFlow && state.stageProgress >= 1 && state.stage < 4) {
+              state.guidedHoldTimer += sdt;
+              if (state.guidedHoldTimer >= 1.8) {
+                goToStage(state.stage + 1, true);
+              }
+            }
+          }
+
+          // Dinâmica dos ciclos na Etapa 5
+          if (state.stage === 5) {
+            if (state.cycleAnimActive) {
+              const cycleDuration = 4.6;
+              state.cycleAnimPhase += sdt / cycleDuration;
+
+              if (state.cycleAnimPhase < 0.33) {
+                state.targetTemp = 95.0;
+              } else if (state.cycleAnimPhase < 0.65) {
+                state.targetTemp = 58.0;
+              } else {
+                state.targetTemp = 72.0;
+              }
+
+              if (state.cycleAnimPhase >= 1.0) {
+                state.cycleAnimPhase = 1.0;
+                state.cycleAnimActive = false;
+                state.autoCycleWait = 1.1;
+                updateUI();
+              }
+              drawAmpGraph();
+            } else if (state.autoCycles) {
+              state.autoCycleWait -= sdt;
+              if (state.autoCycleWait <= 0) {
+                if (state.cycleNumber < 5) {
+                  triggerNextCycle();
+                } else {
+                  state.autoCycles = false;
+                  updateCycleDashboardUI();
+                }
+              }
+            }
+          } else {
+            state.targetTemp = meta.targetTemp;
+          }
+
+          // Rampa suave da temperatura do termociclador (exponencial independente do FPS)
+          const tempRate = state.stage === 5 ? 5.2 : 2.8;
+          state.currentTemp = lerp(state.currentTemp, state.targetTemp, 1 - Math.exp(-tempRate * sdt));
+
+          // Atualiza histórico do perfil térmico
+          state.tempSampleAccum += dt;
+          if (state.tempSampleAccum >= 0.09) {
+            state.tempSampleAccum = 0;
+            state.tempHistory.push(state.currentTemp);
+            if (state.tempHistory.length > 90) state.tempHistory.shift();
+            drawThermalSparkline();
+          }
+        }
+
+        updateThermocyclerHUD();
+      }
+
+      function renderScene() {
+        frameCosY = Math.cos(state.camRotY);
+        frameSinY = Math.sin(state.camRotY);
+        frameCosX = Math.cos(state.camRotX);
+        frameSinX = Math.sin(state.camRotX);
+
+        ctx.save();
+        ctx.scale(state.dpr, state.dpr);
+
+        const vc = getViewCenter();
+        drawLabBackground(vc);
+
+        if (state.stage <= 3) {
+          drawPrimaryMolecularScene(vc);
+        } else if (state.stage === 4) {
+          drawStage4CompletedDuplexes(vc);
+        } else if (state.stage === 5) {
+          drawStage5Cycles(vc);
+        } else if (state.stage === 6) {
+          drawStage6AmplifiedField(vc);
+        }
+
+        ctx.restore();
+      }
+
+      function animate(timestamp) {
+        if (isPageHidden) {
+          rafId = null;
+          return;
+        }
+        try {
+          if (!lastFrameTime) lastFrameTime = timestamp;
+          const dt = Math.min((timestamp - lastFrameTime) / 1000, 0.06);
+          lastFrameTime = timestamp;
+
+          stepSimulation(dt);
+          renderScene();
+        } catch (err) {
+          console.error('Erro no loop de renderização PCR:', err);
+        }
+        rafId = requestAnimationFrame(animate);
+      }
+
+      /* =======================================================================
+         21. EVENTOS DE INTERAÇÃO (BOTÕES, STEPPER, PAINEL, MOUSE/TOQUE 3D)
+         ======================================================================= */
+      function bindEvents() {
+        window.addEventListener('resize', resizeCanvas);
+
+        // Iniciar PCR (botão hero da Etapa 0 e botão inferior)
+        const startPCR = () => goToStage(1, true);
+        btnHeroStart.addEventListener('click', startPCR);
+        btnStart.addEventListener('click', startPCR);
+
+        // Pausar / Continuar
+        btnPause.addEventListener('click', () => {
+          state.paused = true;
+          updateUI();
+        });
+        btnResume.addEventListener('click', () => {
+          state.paused = false;
+          updateUI();
+        });
+
+        // Navegação entre etapas
+        btnPrev.addEventListener('click', () => {
+          if (state.stage > 0) goToStage(state.stage - 1, false);
+        });
+        btnNext.addEventListener('click', () => {
+          if (state.stage < 6) goToStage(state.stage + 1, false);
+        });
+
+        // Próximo Ciclo
+        btnNextCycle.addEventListener('click', triggerNextCycle);
+
+        // Reiniciar simulação
+        btnReset.addEventListener('click', () => {
+          state.currentTemp = 25.0;
+          state.tempHistory = new Array(90).fill(25.0);
+          state.highlightedComp = null;
+          compCards.forEach((c) => c.classList.remove('selected'));
+          state.targetCamRotX = 0.08;
+          state.targetCamRotY = 0.0;
+          goToStage(0, false);
+          drawThermalSparkline();
+        });
+
+        // Modo automático de ciclos (Etapa 5)
+        btnAutoCycles.addEventListener('click', () => {
+          state.autoCycles = !state.autoCycles;
+          if (state.autoCycles) {
+            state.paused = false;
+            if (state.cycleNumber >= 5 && !state.cycleAnimActive) {
+              state.cycleNumber = 1;
+            }
+            state.autoCycleWait = 0.2;
+          }
+          updateUI();
+        });
+
+        // Stepper clicável (executar qualquer etapa individualmente)
+        stepButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            goToStage(Number(btn.dataset.stage), false);
+          });
+        });
+
+        // Velocidade da animação
+        speedButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.speed = Number(btn.dataset.speed);
+            speedButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          });
+        });
+
+        // Painel lateral de componentes (recolhível)
+        const toggleSidePanel = (forceState) => {
+          const shouldOpen = typeof forceState === 'boolean' ? forceState : elSidePanel.classList.contains('collapsed');
+          elSidePanel.classList.toggle('collapsed', !shouldOpen);
+          btnTogglePanel.classList.toggle('active', shouldOpen);
+          btnTogglePanel.setAttribute('aria-expanded', String(shouldOpen));
+        };
+        btnTogglePanel.addEventListener('click', () => toggleSidePanel());
+        btnClosePanel.addEventListener('click', () => toggleSidePanel(false));
+
+        if (btnToggleCycleDash) {
+          btnToggleCycleDash.addEventListener('click', () => {
+            const collapsed = elCycleDashboard.classList.toggle('mobile-collapsed');
+            btnToggleCycleDash.setAttribute('aria-expanded', String(!collapsed));
+          });
+        }
+
+        // Clique nos 5 componentes da PCR
+        compCards.forEach((card) => {
+          card.addEventListener('click', () => {
+            const compId = card.dataset.comp;
+            const alreadySelected = card.classList.contains('selected');
+            compCards.forEach((c) => c.classList.remove('selected'));
+            if (!alreadySelected) {
+              card.classList.add('selected');
+              state.highlightedComp = compId;
+            } else {
+              state.highlightedComp = null;
+            }
+          });
+        });
+
+        // Interação 3D da câmera por Pointer Events unificados + duplo-clique para centralizar
+        canvas.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          state.dragging = true;
+          state.activePointerId = e.pointerId;
+          state.lastPointerX = e.clientX;
+          state.lastPointerY = e.clientY;
+          if (canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!state.dragging || e.pointerId !== state.activePointerId) return;
+          const dx = e.clientX - state.lastPointerX;
+          const dy = e.clientY - state.lastPointerY;
+          state.lastPointerX = e.clientX;
+          state.lastPointerY = e.clientY;
+          state.targetCamRotY = clamp(state.targetCamRotY + dx * 0.0042, -0.48, 0.48);
+          state.targetCamRotX = clamp(state.targetCamRotX + dy * 0.0038, -0.35, 0.42);
+        });
+        const endDrag = (e) => {
+          if (e && e.pointerId !== undefined && e.pointerId !== state.activePointerId) return;
+          state.dragging = false;
+          state.activePointerId = null;
+        };
+        canvas.addEventListener('pointerup', endDrag);
+        canvas.addEventListener('pointercancel', endDrag);
+        canvas.addEventListener('dblclick', () => {
+          state.targetCamRotX = 0.08;
+          state.targetCamRotY = 0.0;
+        });
+
+        const onOrientationResize = () => setTimeout(resizeCanvas, 120);
+        const onVisibilityChange = () => {
+          isPageHidden = document.hidden;
+          if (isPageHidden) {
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          } else {
+            lastFrameTime = 0;
+            if (rafId === null) rafId = requestAnimationFrame(animate);
+          }
+        };
+        const onKeyDown = (e) => {
+          if (e.key === 'Escape' && !elSidePanel.classList.contains('collapsed')) {
+            toggleSidePanel(false);
+          } else if (e.code === 'Space') {
+            e.preventDefault();
+            state.paused = !state.paused;
+            updateUI();
+          } else if (e.code === 'ArrowRight' && state.stage < 6) {
+            goToStage(state.stage + 1, false);
+          } else if (e.code === 'ArrowLeft' && state.stage > 0) {
+            goToStage(state.stage - 1, false);
+          }
+        };
+        const onPageHide = () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          window.removeEventListener('resize', resizeCanvas);
+          window.removeEventListener('orientationchange', onOrientationResize);
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+          window.removeEventListener('keydown', onKeyDown);
+          window.removeEventListener('pagehide', onPageHide);
+        };
+
+        window.addEventListener('orientationchange', onOrientationResize);
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        window.addEventListener('keydown', onKeyDown);
+        window.addEventListener('pagehide', onPageHide);
+        if (motionMediaQuery && motionMediaQuery.addEventListener) {
+          motionMediaQuery.addEventListener('change', (e) => {
+            prefersReducedMotion = e.matches;
+          });
+        }
+      }
+
+      /* =======================================================================
+         22. INICIALIZAÇÃO AO CARREGAR A JANELA
+         ======================================================================= */
+      window.onload = function () {
+        initSceneEntities();
+        resizeCanvas();
+        bindEvents();
+        updateUI();
+        drawThermalSparkline();
+        drawAmpGraph();
+        rafId = requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+  <script src="./ecosystem-nav.js" data-page="simula_o_interativa_de_pcr_rea_o_em_cadeia_da_polimerase.html" data-idle-dim="true" defer></script>
+</body>
+</html>

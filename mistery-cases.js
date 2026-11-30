@@ -15,7 +15,7 @@
     ];
 
     const MISTERY_ACHIEVEMENTS = [
-        { id: 'first_blood', title: 'Batismo de Fogo', desc: 'Solucione seu primeiro inquérito com êxito.', icon: 'first_blood' },
+        { id: 'first_blood', title: 'Batismo de Fogo', desc: 'Solucione seu primeiro inquérito.', icon: 'first_blood' },
         { id: 'no_hints', title: 'Sem Dicas', desc: 'Encerre um caso sem consultar o Legista Chefe.', icon: 'no_hints' },
         { id: 'straight_to_point', title: 'Direto ao Ponto', desc: 'Resolva um caso confrontando apenas o verdadeiro culpado (sem confrontar inocentes).', icon: 'straight_to_point' },
         { id: 'lone_wolf', title: 'Lobo Solitário', desc: 'Solucione um caso completo sem abrir o Caderno de Anotações.', icon: 'lone_wolf' },
@@ -23,7 +23,7 @@
         { id: 'red_string_master', title: 'Mente Conectada', desc: 'Confirme 3 ou mais conexões periciais corretas com fios vermelhos no Mural.', icon: 'red_string_master' },
         { id: 'locksmith', title: 'Mestre dos Cadeados', desc: 'Decifre 3 mini-enigmas (cofres, celulares ou cifras) na Cena do Crime.', icon: 'locksmith' },
         { id: 'split_vision', title: 'Visão Cruzada', desc: 'Use o Comparador Lado a Lado para cruzar dois documentos.', icon: 'split_vision' },
-        { id: 'wrong_turn', title: 'Bode Expiatório', desc: 'Prenda um inocente com crime menor e testemunhe um epílogo alternativo.', icon: 'wrong_turn' },
+        { id: 'wrong_turn', title: 'Bode Expiatório', desc: 'Prenda um inocente por crime menor e desbloqueie um epílogo alternativo.', icon: 'wrong_turn' },
         { id: 'sahur_fall', title: 'Silêncio do Tambor', desc: 'Desmantele a cúpula do Sindicato no Ato Final e silencie as três batidas das 03h33.', icon: 'sahur_fall' },
         { id: 'grand_detective', title: 'Arquivo Encerrado', desc: 'Resolva todos os 7 casos da campanha principal.', icon: 'grand_detective' },
         { id: 'community_sleuth', title: 'Investigador Sem Fronteiras', desc: 'Importe um caso customizado da comunidade em formato JSON.', icon: 'community_sleuth' },
@@ -43,7 +43,7 @@
             code: 'CASO 00 • TUTORIAL',
             title: 'O Sumiço do Relógio na Relojoaria',
             difficulty: 'Tutorial (5 min)',
-            victim: 'Sr. Alfredo Borges (proprietário da Relojoaria Central — furto qualificado)',
+            victim: 'Sr. Alfredo Borges (proprietário da Relojoaria Central; furto qualificado)',
             location: 'Relojoaria Central (Balcão & Oficina dos Fundos)',
             timeOfDeath: 'Entre 09h15 e 09h35 (manhã de terça-feira)',
             crimeWindowLabel: 'JANELA DO FURTO: 09h15 – 09h35 (Câmera registra invasor às 09h22)',
@@ -193,7 +193,7 @@
                     initial: false,
                     foundAtHotspot: 'locker',
                     desc: 'Recolhidos dentro do armário trancado da oficina dos fundos.',
-                    doc: 'LEITOR DA OFICINA: Crachá #03 (Vicente Prado) abriu a oficina às 09h22.\nTICKET DA FARMÁCIA (encontrado no lixo): Emitido às 09h42 (não às 09h10!).\nCARTÃO ANEXO: "Entrega às 03h33 — Ass.: T.T.T.S."'
+                    doc: 'LEITOR DA OFICINA: Crachá #03 (Vicente Prado) abriu a oficina às 09h22.\nTICKET DA FARMÁCIA (encontrado no lixo): Emitido às 09h42 (não às 09h10!).\nCARTÃO ANEXO: "Entrega às 03h33. Ass.: T.T.T.S."'
                 },
                 {
                     id: 'e4',
@@ -202,7 +202,7 @@
                     type: 'message',
                     secret: true,
                     desc: 'Depoimento complementar obtido ao confrontar Vicente com E3.',
-                    doc: 'CONFISSÃO: Vicente furtou o cronômetro às 09h22 para quitar uma dívida com um intermediário misterioso identificado apenas pelas siglas T.T.T.S. (03h33).'
+                    doc: 'CONFISSÃO: Vicente furtou o cronômetro às 09h22 para quitar uma dívida com um intermediário misterioso identificado apenas pelas iniciais T.T.T.S. (03h33).'
                 }
             ],
             timeline: [
@@ -210,7 +210,7 @@
                 { time: '09h14', text: 'Paulo sai de moto para entregas no centro.', source: 'Depoimento', crimeWindow: false },
                 { time: '09h22', text: 'Crachá de Vicente abre a oficina dos fundos; câmera capta vulto entrando.', source: 'Evidências E2 & E3', requiresEvidence: 'e3', crimeWindow: true },
                 { time: '09h24', text: 'Paulo paga café a quatro quadras da relojoaria.', source: 'Evidência E1', crimeWindow: false },
-                { time: '09h42', text: 'Vicente emite ticket na farmácia — 20 minutos após o furto.', source: 'Evidência E3', requiresEvidence: 'e3', crimeWindow: false }
+                { time: '09h42', text: 'Vicente emite ticket na farmácia, 20 minutos após o furto.', source: 'Evidência E3', requiresEvidence: 'e3', crimeWindow: false }
             ],
             keyConnections: [
                 { from: 'suspect:vicente', to: 'evidence:e3', relation: 'contradiz', insight: 'O ponto biométrico (09h22) e o ticket (09h42) desmentem o álibi de Vicente!' },
@@ -240,7 +240,7 @@
                 alibiBreakerId: 'e3',
                 syndicateClue: 'Cartão "T.T.T.S. — 03h33" encontrado com Vicente indica uma rede criminosa receptando relógios raros.',
                 explanation:
-                    'Excelente estreia, detetive! Elena tinha álibi em vídeo (E2) e Paulo estava a quatro quadras às 09h24 (E1). Vicente Prado mentiu sobre a ida à farmácia: o ponto biométrico registrou seu crachá na oficina às 09h22 e o ticket mostrou que ele só foi à farmácia às 09h42 (E3). Mais intrigante ainda: o cartão "T.T.T.S." sugere que alguém maior está comprando peças raras na madrugada.',
+                    'Caso encerrado, detetive. Elena tinha álibi em vídeo (E2) e Paulo estava a quatro quadras às 09h24 (E1). Vicente Prado mentiu sobre a ida à farmácia: o ponto biométrico registrou seu crachá na oficina às 09h22 e o ticket mostrou que ele só foi lá às 09h42 (E3). O cartão "T.T.T.S." aponta para alguém maior comprando peças raras na madrugada.',
                 wrongEndings: {
                     elena: {
                         title: 'Prisão Injusta na Vitrine',
@@ -277,13 +277,13 @@
             timeOfDeath: 'Entre 21h15 e 21h45 (relógio de bolso quebrado às 21h32)',
             crimeWindowLabel: 'JANELA DA MORTE: 21h15 – 21h45 (Impacto exato às 21h32)',
             summary:
-                'Durante um coquetel fechado para apresentar o raríssimo "Cronômetro Imperial", Arthur recolheu-se ao escritório às 21h00. Às 22h00, sua secretária encontrou-o morto sobre a escrivaninha, com uma taça de uísque pela metade. O cofre estava aberto, mas o Cronômetro permanecia intacto — apenas uma nota promissória desapareceu. A perícia confirmou envenenamento fulminante.',
+                'Durante um coquetel fechado para apresentar o raríssimo "Cronômetro Imperial", Arthur recolheu-se ao escritório às 21h00. Às 22h00, sua secretária encontrou-o morto sobre a escrivaninha, com uma taça de uísque pela metade. O cofre estava aberto, mas o Cronômetro permanecia intacto; apenas uma nota promissória desapareceu. A perícia confirmou envenenamento fulminante.',
             hotspots: [
                 {
                     id: 'desk',
                     x: 195, y: 105,
                     label: 'Escrivaninha & Corpo',
-                    detail: 'Arthur caiu às 21h32. Sobre o arquivo contábil está a nota fiscal de insumos (E2) e um lembrete de Clara: "Terminal travado — senha = horário em que digitei o rascunho (1940)".',
+                    detail: 'Arthur caiu às 21h32. Sobre o arquivo contábil está a nota fiscal de insumos (E2) e um lembrete de Clara: "Terminal travado. Senha: horário em que digitei o rascunho (1940)".',
                     unlocksEvidences: ['e2']
                 },
                 {
@@ -364,7 +364,7 @@
                         {
                             evidenceId: 'e4',
                             response:
-                                'Beatriz empalidece ao ver o lenço com suas iniciais: "Tudo bem, eu menti sobre não ter subido! Subi às 21h10 para implorar por mais prazo. Quando tio Arthur foi lavar as mãos no lavabo, abri o cofre — eu sabia a senha — e peguei minha promissória. Ele percebeu, brigamos, eu derrubei o cinzeiro e saí batendo a porta às 21h18. Mas ele estava vivíssimo! E, enquanto eu descia a escada às 21h18, cruzei com o Dr. Henrique subindo ao 2º andar limpando uma mancha azul dos dedos!"',
+                                'Beatriz empalidece ao ver o lenço com suas iniciais: "Tudo bem, eu menti sobre não ter subido! Subi às 21h10 para implorar por mais prazo. Quando tio Arthur foi lavar as mãos no lavabo, abri o cofre, eu sabia a senha, e peguei minha promissória. Ele percebeu, brigamos, eu derrubei o cinzeiro e saí batendo a porta às 21h18. Mas ele estava vivíssimo! E, enquanto eu descia a escada às 21h18, cruzei com o Dr. Henrique subindo ao 2º andar limpando uma mancha azul dos dedos!"',
                             unlocksEvidenceId: 'e8',
                             marksContradiction: true,
                             mood: 'sweating'
@@ -391,7 +391,7 @@
                         {
                             evidenceId: 'e2',
                             response:
-                                'Henrique ajeita os óculos com nervosismo: "Ah, essa nota fiscal... Sim, eu compro cianeto de potássio para banho eletrolítico de prata antiga, é procedimento padrão de restauro! E uso pasta azul para polir. Mas isso não prova nada — eu não saí do subsolo!"',
+                                'Henrique ajeita os óculos com nervosismo: "Ah, essa nota fiscal... Sim, eu compro cianeto de potássio para banho eletrolítico de prata antiga, é procedimento padrão de restauro! E uso pasta azul para polir. Mas isso não prova nada. Eu não saí do subsolo!"',
                             unlocksEvidenceId: null,
                             marksContradiction: false,
                             mood: 'nervous'
@@ -434,7 +434,7 @@
                         {
                             evidenceId: 'e6',
                             response:
-                                'Clara suspira, aliviada por poder falar: "Sim, fui eu quem digitou esse rascunho às 19h40. O Sr. Arthur descobriu que o Dr. Henrique estava trocando mecanismos originais por réplicas baratas e vendendo os autênticos para um comprador codinome O Tambor — ligado ao grupo T.T.T.S."',
+                                'Clara suspira, aliviada por poder falar: "Sim, fui eu quem digitou esse rascunho às 19h40. O Sr. Arthur descobriu que o Dr. Henrique estava trocando mecanismos originais por réplicas baratas e vendendo os autênticos para um comprador de codinome O Tambor, ligado ao grupo T.T.T.S."',
                             unlocksEvidenceId: null,
                             marksContradiction: false,
                             mood: 'nervous'
@@ -599,7 +599,7 @@
                     'Arthur descobriu que o Dr. Henrique Alencar falsificava antiguidades da galeria para vendê-las a "O Tambor" e preparou uma denúncia formal (E6). Embora Beatriz tenha mentido inicialmente (subiu às 21h10 para pegar sua nota promissória e deixou cair seu lenço E4), a câmera da padaria prova que ela ficou na calçada das 21h22 às 21h46 (E7), e Marcos estava no Bistrô Central (E3). O log magnético (E5) prova que Dr. Henrique deixou o subsolo às 21h16, envenenou Arthur às 21h32 deixando pasta azul na garrafa (E1, E2, E8) e retornou às 21h38.',
                 wrongEndings: {
                     beatriz: {
-                        title: 'Você Prendeu Uma Ladra, Mas o Assassino Fugiu!',
+                        title: 'Você Prendeu uma Ladra, mas o Assassino Fugiu!',
                         text: 'Beatriz confessou ter furtado a própria nota promissória, mas a câmera da padaria (E7) inocentou-a do homicídio horas depois. Enquanto o inquérito desmoronava, o Dr. Henrique Alencar limpou o laboratório, pegou um voo noturno com passaporte falso fornecido por "O Tambor" e fugiu do país!'
                     },
                     marcos: {
@@ -643,7 +643,7 @@
                     id: 'cab04',
                     x: 165, y: 85,
                     label: 'Cabine 04 (Cena do Crime)',
-                    detail: 'Sem sinais de arrombamento: porta aberta às 00h27 pela Chave Mestra #02. Você recolhe uma abotoadura "R.F." (E4) e encontra o leitor do Cartão SD Reserva travado por PIN (dica no rascunho de Helena: ano do caso médico arquivado da Dra. Sofia — 2023).',
+                    detail: 'Sem sinais de arrombamento: porta aberta às 00h27 pela Chave Mestra #02. Você recolhe uma abotoadura "R.F." (E4) e encontra o leitor do Cartão SD Reserva travado por PIN (dica no rascunho de Helena: ano do caso médico arquivado da Dra. Sofia, 2023).',
                     unlocksEvidences: ['e4'],
                     puzzle: {
                         id: 'puz-02',
@@ -726,7 +726,7 @@
                         {
                             evidenceId: 'e4',
                             response:
-                                'O Senador fecha a cara e abaixa a voz: "Droga... Está bem! Eu menti sobre não ter ido lá. Entrei na Cabine 04 às 00h05 para oferecer um acordo financeiro pelo silêncio dela. Ela me expulsou aos gritos às 00h12, e minha abotoadura deve ter se soltado! Fui direto para o Vagão-Restaurante às 00h15 — o barman e metade do vagão me viram lá até 00h45!"',
+                                'O Senador fecha a cara e abaixa a voz: "Droga... Está bem! Eu menti sobre não ter ido lá. Entrei na Cabine 04 às 00h05 para oferecer um acordo financeiro pelo silêncio dela. Ela me expulsou aos gritos às 00h12, e minha abotoadura deve ter se soltado! Fui direto para o Vagão-Restaurante às 00h15. O barman e metade do vagão me viram lá até 00h45!"',
                             unlocksEvidenceId: null,
                             marksContradiction: true,
                             mood: 'furious'
@@ -796,7 +796,7 @@
                         {
                             evidenceId: 'e7',
                             response:
-                                'Mateus começa a suar frio e confessa: "Por favor, não conte ao gerente! Estou afundado em dívidas e às 00h19 saí da copa para esconder duas garrafas de champanhe na minha mala no vagão de carga — o maquinista até me viu lá às 00h26! Deixei meu paletó com a Chave Mestra #02 pendurado na copa. Quando voltei às 00h33 no escuro, vi uma mulher de sobretudo escuro voltando apressada para a Cabine 06 com um laptop prateado!"',
+                                'Mateus começa a suar frio e confessa: "Por favor, não conte ao gerente! Estou afundado em dívidas e às 00h19 saí da copa para esconder duas garrafas de champanhe na minha mala no vagão de carga. O maquinista até me viu lá às 00h26! Deixei meu paletó com a Chave Mestra #02 pendurado na copa. Quando voltei às 00h33 no escuro, vi uma mulher de sobretudo escuro voltando apressada para a Cabine 06 com um laptop prateado!"',
                             unlocksEvidenceId: 'e8',
                             marksContradiction: true,
                             mood: 'sweating'
@@ -804,7 +804,7 @@
                         {
                             evidenceId: 'e5',
                             response:
-                                'Mateus entra em pânico: "A Chave Mestra #02 abriu a Cabine 04 às 00h27?! Eu juro que não fui eu! Às 00h26 eu estava no vagão de carga — o maquinista me viu lá! Deixei meu paletó na copa às 00h19 para esconder champanhe e, quando voltei às 00h33, vi uma mulher entrando na Cabine 06 com um laptop prateado!"',
+                                'Mateus entra em pânico: "A Chave Mestra #02 abriu a Cabine 04 às 00h27?! Eu juro que não fui eu! Às 00h26 eu estava no vagão de carga, o maquinista me viu lá! Deixei meu paletó na copa às 00h19 para esconder champanhe e, quando voltei às 00h33, vi uma mulher entrando na Cabine 06 com um laptop prateado!"',
                             unlocksEvidenceId: 'e8',
                             marksContradiction: true,
                             mood: 'sweating'
@@ -820,7 +820,7 @@
                     role: 'Fotógrafo e colega de Helena (Cabine 05)',
                     profile: 'Temperamental, discutiu com Helena no jantar sobre créditos da reportagem.',
                     statement:
-                        'Briguei com ela no jantar às 21h30, não vou negar — ela queria tirar minha assinatura da matéria. Mas às 22h10 entrei na Cabine 05, coloquei fones de ouvido e fiquei editando fotos no meu notebook até a confusão às 00h48.',
+                        'Briguei com ela no jantar às 21h30, não vou negar: ela queria tirar minha assinatura da matéria. Mas às 22h10 entrei na Cabine 05, coloquei fones de ouvido e fiquei editando fotos no meu notebook até a confusão às 00h48.',
                     alibi: 'Permaneceu trancado na Cabine 05 das 22h10 às 00h48 (confirmado pelo log eletrônico).',
                     portrait: 'man_beard',
                     questions: [
@@ -851,7 +851,7 @@
                     alibi: 'Ficou na Cabine 03 lendo; sem qualquer vínculo ou motivo contra a vítima.',
                     portrait: 'woman_elder',
                     questions: [
-                        { id: 'q1', q: 'A senhora conseguiu identificar de quem eram os passos no apagão?', a: 'Não vi o rosto porque estava tudo escuro, mas eram passos firmes e leves de mulher com salto baixo — bem diferentes das botas pesadas do comissário.', mood: 'calm' },
+                        { id: 'q1', q: 'A senhora conseguiu identificar de quem eram os passos no apagão?', a: 'Não vi o rosto porque estava tudo escuro, mas eram passos firmes e leves de mulher com salto baixo, bem diferentes das botas pesadas do comissário.', mood: 'calm' },
                         { id: 'q2', q: 'Notou algum comportamento incomum entre os passageiros mais cedo?', a: 'No jantar tudo parecia calmo. Mas se o senhor me mostrar o que encontraram na lixeira do vagão, talvez eu me lembre de algum detalhe.', mood: 'calm' }
                     ],
                     confrontations: [
@@ -936,7 +936,7 @@
                     initial: false,
                     foundAtHotspot: 'service',
                     desc: 'Auditoria de emergência do trem + papel encontrado no armário de Mateus.',
-                    doc: 'ADEGA: Faltam 2 garrafas de champanhe safra especial (retiradas após 00h00).\nBILHETE: "Mateus — R$ 4.000 de apostas vencem amanhã."\nOBS. MAQUINISTA: Viu Mateus no vagão de carga às 00h26.'
+                    doc: 'ADEGA: Faltam 2 garrafas de champanhe safra especial (retiradas após 00h00).\nBILHETE: "Mateus, R$ 4.000 de apostas vencem amanhã."\nOBS. MAQUINISTA: Viu Mateus no vagão de carga às 00h26.'
                 },
                 {
                     id: 'e8',
@@ -965,7 +965,7 @@
                 { time: '00h12', text: 'Cabine 04 é aberta por dentro (saída do Senador).', source: 'Evidência E5', requiresEvidence: 'e5', crimeWindow: false },
                 { time: '00h15', text: 'Mateus ouve Helena viva no gravador; Senador chega ao Vagão-Restaurante (fica até 00h45).', source: 'Evidência E6', requiresEvidence: 'e6', crimeWindow: false },
                 { time: '00h19', text: 'Mateus deixa o paletó com a Chave Mestra #02 na copa e vai ao vagão de carga esconder champanhe.', source: 'Evidência E8 (Oculta)', requiresEvidence: 'e8', crimeWindow: false },
-                { time: '00h22', text: 'Cabine 06 (Dra. Sofia) é aberta por dentro — contradizendo seu álibi de sono!', source: 'Evidência E5', requiresEvidence: 'e5', crimeWindow: true },
+                { time: '00h22', text: 'Cabine 06 (Dra. Sofia) é aberta por dentro, contradizendo seu álibi de sono.', source: 'Evidência E5', requiresEvidence: 'e5', crimeWindow: true },
                 { time: '00h25', text: 'Disjuntor no Vagão de Serviço é desligado: início do apagão.', source: 'Relatório Inicial', crimeWindow: true },
                 { time: '00h26', text: 'Maquinista vê Mateus no vagão de carga (longe da Cabine 04).', source: 'Evidência E7', requiresEvidence: 'e7', crimeWindow: true },
                 { time: '00h27', text: 'Cabine 04 é aberta usando a Chave Mestra #02 (momento da injeção letal).', source: 'Evidência E5 & E1', requiresEvidence: 'e5', crimeWindow: true },
@@ -1127,7 +1127,7 @@
                         {
                             evidenceId: 'e5',
                             response:
-                                'Bruno trava o maxilar e sua frio: "O que?! O chip do bastão registrou dois pontos em lugares opostos no mesmo minuto?! Esse maldito equipamento clonou errado... Eu não devia ter confiado naquele técnico do Sahur!"',
+                                'Bruno trava o maxilar e sua frio: "O quê?! O chip do bastão registrou dois pontos em lugares opostos no mesmo minuto?! Esse maldito equipamento clonou errado... Eu não devia ter confiado naquele técnico do Sahur!"',
                             unlocksEvidenceId: null,
                             marksContradiction: true,
                             mood: 'sweating'
@@ -1135,7 +1135,7 @@
                         {
                             evidenceId: 'e6',
                             response:
-                                'Bruno cerra os punhos: "Quem te deu acesso ao manifesto da Sahur Importações?! O Capitão Ferraz ia apreender o carregamento antes da entrega da madrugada — ele não deixou escolha ao Sindicato!"',
+                                'Bruno cerra os punhos: "Quem te deu acesso ao manifesto da Sahur Importações?! O Capitão Ferraz ia apreender o carregamento antes da entrega da madrugada. Ele não deixou escolha ao Sindicato!"',
                             unlocksEvidenceId: null,
                             marksContradiction: false,
                             mood: 'furious'
@@ -1213,7 +1213,7 @@
                         {
                             evidenceId: 'e2',
                             response:
-                                'Nádia arregala os olhos ao ver a graxa e as farpas de teca: "Essa graxa azul é só da trava da empilhadeira interna! E às 03h34 vi exatamente o uniforme de vigia do Bruno correndo da empilhadeira até a guarita — enquanto o sensor do Pátio Leste piscava sozinho!"',
+                                'Nádia arregala os olhos ao ver a graxa e as farpas de teca: "Essa graxa azul é só da trava da empilhadeira interna! E às 03h34 vi exatamente o uniforme de vigia do Bruno correndo da empilhadeira até a guarita, enquanto o sensor do Pátio Leste piscava sozinho!"',
                             unlocksEvidenceId: 'e7',
                             marksContradiction: false,
                             mood: 'nervous'
@@ -1333,7 +1333,7 @@
                 wrongEndings: {
                     renata: {
                         title: 'Contrabando Pego, Assassino Solto',
-                        text: 'Renata assumiu o desvio de charutos, mas a câmera do portão mostrou sua saída às 03h31 — antes da morte às 03h33. Bruno escapou num barco rápido fretado pela Sahur Importações.'
+                        text: 'Renata assumiu o desvio de charutos, mas a câmera do portão mostrou sua saída às 03h31, antes da morte às 03h33. Bruno escapou num barco rápido fretado pela Sahur Importações.'
                     },
                     otto: {
                         title: 'Mandado Rejeitado pela Rodoviária',
@@ -1452,7 +1452,7 @@
                         {
                             evidenceId: 'e6',
                             response:
-                                'Caio range os dentes: "Como abriu a maleta?! Eduardo ia congelar a CONTA SAHUR-333 hoje à noite — o chefe jamais perdoaria um bloqueio antes do Tribunal!"',
+                                'Caio range os dentes: "Como abriu a maleta?! Eduardo ia congelar a CONTA SAHUR-333 hoje à noite. O chefe jamais perdoaria um bloqueio antes do Tribunal!"',
                             unlocksEvidenceId: null,
                             marksContradiction: false,
                             mood: 'furious'
@@ -1478,7 +1478,7 @@
                         {
                             evidenceId: 'e4',
                             response:
-                                'Valéria suspira e admite o golpe menor: "Sim, falsifiquei a comissão da tela! Mas os garçons me viram entrando no camarim às 22h27 — muito antes do Prof. Caio escorregar para a Sala VIP com aquele frasco de vidro!"',
+                                'Valéria suspira e admite o golpe menor: "Sim, falsifiquei a comissão da tela! Mas os garçons me viram entrando no camarim às 22h27, muito antes do Prof. Caio escorregar para a Sala VIP com aquele frasco de vidro!"',
                             unlocksEvidenceId: null,
                             marksContradiction: true,
                             mood: 'sweating'
@@ -1625,7 +1625,7 @@
             ],
             hints: [
                 'Nível 1: Leia os lotes marcados com (*) no catálogo E2 para abrir a maleta executiva (739).',
-                'Nível 2: Amplie a evidência E5 — o reflexo da foto de 22h38 desmente completamente quem disse não ter entrado na Sala VIP.',
+                'Nível 2: Amplie a evidência E5. O reflexo na foto das 22h38 desmente quem disse não ter entrado na Sala VIP.',
                 'Nível 3: Prof. Caio Bernardes envenenou a taça de champanhe com alcaloide (E1) para proteger a conta SAHUR-333 (E6), flagrado por E5.'
             ],
             accusationOptions: {
@@ -1875,7 +1875,7 @@
                     initial: false,
                     foundAtHotspot: 'archive',
                     desc: 'Anotações manuscritas do locutor encontradas no Arquivo de Fitas.',
-                    doc: 'PAUTA: "O braço armado do Sindicato T.T.T.S. é o ex-delegado Sérgio Barreto — ele coordena a queima de arquivos entre o Porto e o Leilão."'
+                    doc: 'PAUTA: "O braço armado do Sindicato T.T.T.S. é o ex-delegado Sérgio Barreto; ele coordena a queima de arquivos entre o Porto e o Leilão."'
                 },
                 {
                     id: 'e3',
@@ -1915,7 +1915,7 @@
                     initial: false,
                     foundAtHotspot: 'studio',
                     desc: 'Extraído do console com senha 0333.',
-                    doc: 'ÁUDIO [03h32m50s]: Batida na janela acústica -> "Tung... Tung... Tung..."\nVOZ GRAVE PELO DUTO: "Recado dado. Sem testemunhas, ordem de Domingos Karvalho — o Sahur."'
+                    doc: 'ÁUDIO [03h32m50s]: Batida na janela acústica -> "Tung... Tung... Tung..."\nVOZ GRAVE PELO DUTO: "Recado dado. Sem testemunhas, ordem de Domingos Karvalho, o Sahur."'
                 },
                 {
                     id: 'e7',
@@ -1937,7 +1937,7 @@
             keyConnections: [
                 { from: 'suspect:sergio', to: 'evidence:e5', relation: 'contradiz', insight: 'O código mestre #SB-01 na Sala de Válvulas às 03h27 desmente Sérgio!' },
                 { from: 'suspect:sergio', to: 'evidence:e2', relation: 'motivo', insight: 'Mário ia revelar o papel de Sérgio no Sindicato ao vivo às 03h35.' },
-                { from: 'suspect:sergio', to: 'evidence:e6', relation: 'liga a', insight: 'A voz gravada cita diretamente o chefe "Domingos Karvalho — o Sahur".' }
+                { from: 'suspect:sergio', to: 'evidence:e6', relation: 'liga a', insight: 'A voz gravada cita diretamente o chefe "Domingos Karvalho, o Sahur".' }
             ],
             hints: [
                 'Nível 1: Use o horário exato do crime (0333) para destravar o console no Estúdio 02 e obter E6.',
@@ -1960,7 +1960,7 @@
                 culpritId: 'sergio',
                 methodId: 'vent_gas_valve',
                 alibiBreakerId: 'e5',
-                syndicateClue: 'O áudio revelou o nome verdadeiro do chefe nas sombras: Domingos Karvalho — apontado como o mandante da rede T.T.T.S.',
+                syndicateClue: 'O áudio revelou o nome verdadeiro do chefe nas sombras: Domingos Karvalho, apontado como o mandante da rede T.T.T.S.',
                 explanation:
                     'Mário Rezende estava prestes a denunciar Sérgio Barreto e revelar o nome do líder supremo do Sindicato ao vivo às 03h35 (E2, E6). Vanessa estava em videochamada contínua (E3) e Igor negociava comerciais piratas no térreo (E4). Às 03h24 Sérgio subiu com o cilindro oculto (E7), abriu a Sala de Válvulas com o código exclusivo #SB-01 às 03h27 (E5) e injetou o gás asfixiante às 03h33.',
                 wrongEndings: {
@@ -2003,7 +2003,7 @@
             timeOfDeath: '03h33 (três marcas profundas de baqueta de teca sobre a escrivaninha)',
             crimeWindowLabel: 'JANELA DA MORTE: 03h25 – 03h35 (Execução ritual às 03h33)',
             summary:
-                'Todos os fios convergem aqui. Horas antes de assinar os mandados contra a cúpula da rede T.T.T.S., o Juiz Alberto foi morto dentro da Sala Cofre por um dardo neurotóxico disparado pela grelha do duto de ventilação às 03h33 — exatamente quando três batidas de madeira teca ecoaram no corredor. O magnata Domingos Karvalho afirma estar discursando ao vivo no Auditório na mesma hora.',
+                'Horas antes de assinar os mandados contra a cúpula da rede T.T.T.S., o Juiz Alberto foi morto dentro da Sala Cofre por um dardo neurotóxico disparado pela grelha do duto de ventilação às 03h33, no mesmo instante em que três batidas de madeira teca ecoaram no corredor. O magnata Domingos Karvalho afirma que discursava ao vivo no Auditório naquela hora.',
             hotspots: [
                 {
                     id: 'vault',
@@ -2098,7 +2098,7 @@
                         {
                             evidenceId: 'e7',
                             response:
-                                'Karvalho bate o punho na mesa furioso, derrubando a máscara elegante: "Minha zarabatana de teca e a baqueta gravada T.T.T.S.?! O Juiz ia assinar minha extradição hoje de manhã — eu mesmo dei as três batidas do Sahur antes de encerrar o expediente dele!"',
+                                'Karvalho bate o punho na mesa furioso, derrubando a máscara elegante: "Minha zarabatana de teca e a baqueta gravada T.T.T.S.?! O Juiz ia assinar minha extradição hoje de manhã. Eu mesmo dei as três batidas do Sahur antes de encerrar o expediente dele!"',
                             unlocksEvidenceId: 'e8',
                             marksContradiction: true,
                             mood: 'furious'
@@ -2106,7 +2106,7 @@
                         {
                             evidenceId: 'e6',
                             response:
-                                'Domingos ri com frieza sombria: "Então você descobriu quem está por trás de Tung Tung Tung Sahur — da relojoaria até aqui. Pena que um vídeo ao vivo ainda me mantenha no palco..."',
+                                'Domingos ri com frieza sombria: "Então você descobriu quem está por trás de Tung Tung Tung Sahur, da relojoaria até aqui. Pena que um vídeo ao vivo ainda me mantenha no palco..."',
                             unlocksEvidenceId: null,
                             marksContradiction: false,
                             mood: 'nervous'
@@ -2132,7 +2132,7 @@
                         {
                             evidenceId: 'e2',
                             response:
-                                'Lívia confessa cabisbaixa: "Sim, vazei a prévia da lista para a imprensa às 02h55! Mas os jornalistas não tiraram os olhos de mim no refeitório às 03h33 — e às 03h29 vi o magnata Domingos Karvalho saindo do elevador técnico perto do duto!"',
+                                'Lívia confessa cabisbaixa: "Sim, vazei a prévia da lista para a imprensa às 02h55! Mas os jornalistas não tiraram os olhos de mim no refeitório às 03h33, e às 03h29 vi o magnata Domingos Karvalho saindo do elevador técnico perto do duto!"',
                             unlocksEvidenceId: 'e9',
                             marksContradiction: true,
                             mood: 'sweating'
@@ -2148,7 +2148,7 @@
                     role: 'Técnico de TI do Anexo',
                     profile: 'Inseguro; usou acesso root para apagar multas de trânsito pessoais na madrugada.',
                     statement:
-                        'Eu estava na sala de servidores no subsolo desde as 03h00 — nunca mexi na transmissão do Auditório.',
+                        'Eu estava na sala de servidores no subsolo desde as 03h00. Nunca mexi na transmissão do Auditório.',
                     alibi: 'Ficou logado na sala de servidores (mas manipulava registros de trânsito).',
                     portrait: 'man_glasses',
                     questions: [
@@ -2204,13 +2204,13 @@
                     alibi: 'Confirmada pelas catracas do térreo.',
                     portrait: 'woman_elder',
                     questions: [
-                        { id: 'q1', q: 'O Juiz comentou sobre a senha do celular antes de entrar na Sala Cofre?', a: 'Sim, disse rindo que inverteu a assinatura horária deles — 0333 virou 3330.', mood: 'calm' }
+                        { id: 'q1', q: 'O Juiz comentou sobre a senha do celular antes de entrar na Sala Cofre?', a: 'Sim, disse rindo que inverteu a assinatura horária deles: 0333 virou 3330.', mood: 'calm' }
                     ],
                     confrontations: [
                         {
                             evidenceId: 'e6',
                             response:
-                                'Marta segura as lágrimas: "Esse dossiê no celular reúne todos os crimes — da relojoaria de Vicente ao trem, ao porto, ao leilão e à rádio. Tudo convergia para Domingos Karvalho!"',
+                                'Marta segura as lágrimas: "Esse dossiê no celular reúne todos os crimes, da relojoaria de Vicente ao trem, ao porto, ao leilão e à rádio. Tudo convergia para Domingos Karvalho!"',
                             unlocksEvidenceId: null,
                             marksContradiction: false,
                             mood: 'nervous'
@@ -2268,7 +2268,7 @@
                     initial: false,
                     foundAtHotspot: 'auditorium',
                     desc: 'Perícia quadro a quadro da "transmissão ao vivo" de Karvalho às 03h33.',
-                    doc: 'PROVA IRREFUTÁVEL DE ÁLIBI FORJADO:\nApesar do relógio digital da live marcar 03h33, o relógio analógico de parede atrás do púlpito marca exatamente 01h15!\nCONCLUSÃO: O vídeo era uma gravação feita duas horas antes para forjar presença no Auditório!'
+                    doc: 'PERÍCIA DE ÁLIBI FORJADO:\nApesar de o relógio digital da live marcar 03h33, o relógio analógico de parede atrás do púlpito marca 01h15.\nCONCLUSÃO: O vídeo foi gravado duas horas antes para simular presença no Auditório.'
                 },
                 {
                     id: 'e6',
@@ -2323,7 +2323,7 @@
                 { from: 'suspect:sahur', to: 'evidence:e6', relation: 'motivo', insight: 'O Dossiê Mestre ligava todos os 6 casos anteriores a Domingos Karvalho.' }
             ],
             hints: [
-                'Nível 1: Resolva os dois enigmas da cena — PIN do celular do Juiz (3330) e a cifra do duto técnico (UBNCPS -1 → TAMBOR).',
+                'Nível 1: Resolva os dois enigmas da cena: o PIN do celular do Juiz (3330) e a cifra do duto técnico (UBNCPS -1 → TAMBOR).',
                 'Nível 2: Examine a Análise Forense do Vídeo (E5): há um relógio analógico atrás de Domingos Karvalho denunciando o horário real da filmagem!',
                 'Nível 3: Domingos Karvalho (o líder oculto de Tung Tung Tung Sahur) usou a zarabatana com dardo neurotóxico pelo duto e forjou o álibi com o vídeo pré-gravado (E5).'
             ],
@@ -2392,7 +2392,7 @@
             timeOfDeath: 'Entre 20h10 e 20h30 (batuta partida às 20h22)',
             crimeWindowLabel: 'JANELA DA MORTE: 20h10 – 20h30 (Impacto registrado às 20h22)',
             summary:
-                'Durante o intervalo de um ensaio geral fechado, o renomado Maestro Henrique Lemos foi encontrado caído atrás do pódio de regência com um golpe fatal na têmpora. O cofre de partituras raras no camarim estava trancado por um cadeado de 4 discos, enquanto o gravador técnico da coxia continuou ligado por engano.',
+                'Durante o intervalo de um ensaio geral fechado, o Maestro Henrique Lemos foi encontrado caído atrás do pódio de regência com um golpe fatal na têmpora. O cofre de partituras raras no camarim estava trancado por um cadeado de 4 discos, enquanto o gravador técnico da coxia continuou ligado por engano.',
             hotspots: [
                 {
                     id: 'stage',
@@ -2669,7 +2669,7 @@
                 culpritId: 'otavio',
                 methodId: 'metronome_weight',
                 alibiBreakerId: 'e3',
-                syndicateClue: 'Dossiê paralelo encerrado — crime motivado por fraude artística independente da força-tarefa principal.',
+                syndicateClue: 'Dossiê paralelo encerrado: crime motivado por fraude artística, independente da força-tarefa principal.',
                 explanation:
                     'O Maestro Henrique havia descoberto que a grande estreia de Otávio Meireles era um plágio integral e preparava sua demissão (E5). Cláudia estava filmada no saguão (E6) e Alice apenas escondia o penhor do arco reserva (E4), tendo visto Otávio às 20h24 (E7). O log digital da Cabine de Som (E3) provou que Otávio abandonou o console entre 20h14 e 20h28, desceu à coxia e golpeou o Maestro com o peso de bronze do metrônomo às 20h22.',
                 wrongEndings: {
@@ -2824,7 +2824,7 @@
                         {
                             evidenceId: 'e4',
                             response:
-                                'Tiago sua frio e confessa: "Certo, eu vendi quatro bobinas de papel por fora no portão dos fundos às 23h22 — o comprador assinou o canhoto naquela hora! Quando voltei pelo corredor às 23h29, vi o Rubens jogando solvente numa luva manchada de tinta prata perto do tanque!"',
+                                'Tiago sua frio e confessa: "Certo, eu vendi quatro bobinas de papel por fora no portão dos fundos às 23h22, e o comprador assinou o canhoto naquela hora! Quando voltei pelo corredor às 23h29, vi o Rubens jogando solvente numa luva manchada de tinta prata perto do tanque!"',
                             unlocksEvidenceId: 'e7',
                             marksContradiction: true,
                             mood: 'sweating'
@@ -2982,7 +2982,7 @@
                 culpritId: 'rubens',
                 methodId: 'press_sabotage',
                 alibiBreakerId: 'e5',
-                syndicateClue: 'Dossiê paralelo encerrado — esquema local de falsificação gráfica desarticulado na Tipografia.',
+                syndicateClue: 'Dossiê paralelo encerrado: esquema local de falsificação gráfica desarticulado na Tipografia.',
                 explanation:
                     'Beatriz descobriu que Rubens Azevedo usava a gráfica de madrugada com tinta metálica prata para imprimir títulos falsificados (E2, E6). Marina estava em um táxi rastreado por GPS (E3) e Tiago desviava bobinas no portão externo às 23h22 (E4), flagrando Rubens lavando a luva com tinta prata às 23h29 (E7). Apesar de bater o ponto na portaria às 23h00, o log da grade da prensa (E5) provou a presença de Rubens lá entre 23h19 e 23h31.',
                 wrongEndings: {
@@ -3032,7 +3032,7 @@
                     id: 'lantern',
                     x: 155, y: 88,
                     label: 'Sala da Lanterna & Cabo Cortado',
-                    detail: 'O cabo do gerador foi cortado com precisão cirúrgica às 04h15, deixando lascas de tinta amarela de capa impermeável no corrimão (E2).',
+                    detail: 'O cabo do gerador foi cortado com alicate às 04h15, deixando lascas de tinta amarela de capa impermeável no corrimão (E2).',
                     unlocksEvidences: ['e2']
                 },
                 {
@@ -3135,7 +3135,7 @@
                         {
                             evidenceId: 'e4',
                             response:
-                                'Ernesto abaixa os ombros e confessa: "Está bem! Às 04h10 eu estava no galpão externo enchendo dois galões de diesel para vender no povoado! Mas foi de lá que vi uma mulher de capa impermeável amarela descer correndo a torre às 04h21 segurando um alicate de corte — era a Dra. Sílvia correndo para o cais!"',
+                                'Ernesto abaixa os ombros e confessa: "Está bem! Às 04h10 eu estava no galpão externo enchendo dois galões de diesel para vender no povoado! Mas foi de lá que vi uma mulher de capa impermeável amarela descer apressada da torre às 04h21 segurando um alicate de corte: era a Dra. Sílvia correndo para o cais!"',
                             unlocksEvidenceId: 'e7',
                             marksContradiction: true,
                             mood: 'sweating'
@@ -3155,7 +3155,7 @@
                     alibi: 'Registro de plantão assinado e gravado na Capitania (14 km dali).',
                     portrait: 'man_uniform',
                     questions: [
-                        { id: 'q1', q: 'Alguém conseguiria navegar no nevoeiro sem o farol aceso?', a: 'Apenas embarcação rápida com sonar de alta precisão e casco escuro — exatamente o perfil da lancha da engenheira Sílvia.', mood: 'calm' }
+                        { id: 'q1', q: 'Alguém conseguiria navegar no nevoeiro sem o farol aceso?', a: 'Apenas embarcação rápida com sonar de alta precisão e casco escuro, exatamente o perfil da lancha da engenheira Sílvia.', mood: 'calm' }
                     ],
                     confrontations: [
                         {
@@ -3236,7 +3236,7 @@
                     initial: false,
                     foundAtHotspot: 'pier',
                     desc: 'Dados hidrográficos automáticos do Cais de Pedra da Ponta Negra.',
-                    doc: 'DETECÇÃO DE EMBARCAÇÃO (HÉLICE DUPLA — LANCHA DE SÍLVIA):\n04h02 -> Atracação silenciosa no Cais de Pedra com luzes apagadas.\n04h28 -> Partida em alta velocidade rumo à Enseada Calma.'
+                    doc: 'DETECÇÃO DE EMBARCAÇÃO (HÉLICE DUPLA: LANCHA DE SÍLVIA):\n04h02 -> Atracação silenciosa no Cais de Pedra com luzes apagadas.\n04h28 -> Partida em alta velocidade rumo à Enseada Calma.'
                 },
                 {
                     id: 'e6',
@@ -3246,7 +3246,7 @@
                     initial: false,
                     foundAtHotspot: 'radio',
                     desc: 'Extraído da caixa-preta com o PIN 0415.',
-                    doc: 'VOZ DO CMDT. EURICO [04h14]: "Capitania, aqui é Ponta Negra! Flagrando desembarque clandestino guiado pela lancha da engenheira Sílvia Maranhão — espera, alguém subiu na lanterna com um alicate..." [SOM DE CORTE E QUEDA].'
+                    doc: 'VOZ DO CMDT. EURICO [04h14]: "Capitania, aqui é Ponta Negra! Flagrando desembarque clandestino guiado pela lancha da engenheira Sílvia Maranhão... Espera, alguém subiu na lanterna com um alicate..." [SOM DE CORTE E QUEDA].'
                 },
                 {
                     id: 'e7',
@@ -3293,7 +3293,7 @@
                 culpritId: 'silvia',
                 methodId: 'lantern_fall_sabotage',
                 alibiBreakerId: 'e5',
-                syndicateClue: 'Dossiê paralelo encerrado — rota clandestina marítima de Ponta Negra interceptada pela Capitania.',
+                syndicateClue: 'Dossiê paralelo encerrado: rota clandestina marítima de Ponta Negra interceptada pela Capitania.',
                 explanation:
                     'Eurico flagrou o desembarque clandestino coordenado pela lancha da engenheira Sílvia Maranhão e tentou avisar a Capitania pelo rádio às 04h14 (E6). Ten. João estava a 14 km na sede (E3) e Ernesto apenas furtava diesel no pátio externo (E4), vendo Sílvia descer de capa amarela com o alicate às 04h21 (E7). O radar costeiro e a boia acústica (E5) destruíram o álibi de Sílvia, provando que sua lancha ficou atracada no Cais de Pedra entre 04h02 e 04h28.',
                 wrongEndings: {

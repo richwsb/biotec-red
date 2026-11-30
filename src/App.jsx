@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import * as THREE from 'three';
+import * as ThreeModule from 'three';
 
 /* ============================================================================
  * 1. MOTOR DE ÁUDIO PROCEDURAL (WEB AUDIO API - SEM DEPENDÊNCIAS EXTERNAS)
@@ -254,7 +254,8 @@ const soundEngine = new SoundEngine();
 /* ============================================================================
  * 2. ARQUITETURA MODULAR (6 MÓDULOS) E DADOS CIENTÍFICOS (UFPA / FABIOTEC)
  * ============================================================================ */
-const POSTER_IMAGE_PATH = './DNA%20E%20DIAGN%C3%93STICO%20BIOTEC%2024_20261115_150346_0000.png';
+const POSTER_IMAGE_PATH = './DNA%20E%20DIAGN%C3%93STICO%20BIOTEC%2024%20(1).png';
+const POSTER_PDF_PATH = './DNA%20E%20DIAGN%C3%93STICO%20BIOTEC%2024.pdf';
 
 const BANNER_REFERENCES = [
   {
@@ -296,7 +297,7 @@ const MODULES_CONFIG = [
     code: 'MÓDULO 01',
     shortLabel: '01. DNA: A Molécula',
     navLabel: 'DNA: A Molécula da Vida',
-    title: 'Módulo 1 — DNA: A Molécula da Vida',
+    title: 'Módulo 1 · DNA: A Molécula da Vida',
     subtitle: 'Estrutura tridimensional da dupla hélice, esqueleto açúcar-fosfato, bases nitrogenadas (A, T, C, G e comparativo com U) e regras de pareamento complementar.',
     accent: 'yellow',
   },
@@ -306,7 +307,7 @@ const MODULES_CONFIG = [
     code: 'MÓDULO 02',
     shortLabel: '02. DNA e Diagnóstico',
     navLabel: 'DNA e Diagnóstico de Doenças',
-    title: 'Módulo 2 — DNA e Diagnóstico de Doenças',
+    title: 'Módulo 2 · DNA e Diagnóstico de Doenças',
     subtitle: 'Biotecnologia Vermelha aplicada à saúde humana: alterações genéticas, doenças hereditárias, RT-qPCR clínica, terapias gênicas (CRISPR) e medicina personalizada.',
     accent: 'red',
   },
@@ -316,7 +317,7 @@ const MODULES_CONFIG = [
     code: 'MÓDULO 03',
     shortLabel: '03. Genética Forense',
     navLabel: 'Genética Forense',
-    title: 'Módulo 3 — Genética Forense',
+    title: 'Módulo 3 · Genética Forense',
     subtitle: 'O DNA como evidência científica: cadeia de custódia, identificação criminal, testes de paternidade por marcadores STR e localização de pessoas desaparecidas.',
     accent: 'cyan',
   },
@@ -326,7 +327,7 @@ const MODULES_CONFIG = [
     code: 'MÓDULO 04',
     shortLabel: '04. Missão Laboratório',
     navLabel: 'Missão Laboratório (Etapas)',
-    title: 'Módulo 4 — Missão Laboratório (Etapas)',
+    title: 'Módulo 4 · Missão Laboratório (Etapas)',
     subtitle: 'Simulação prática passo a passo das 5 fases periciais e clínicas: Coleta com Swab, Extração Celular, Amplificação por PCR, Eletroforese em Gel e Comparação de Bandas.',
     accent: 'yellow',
   },
@@ -336,8 +337,8 @@ const MODULES_CONFIG = [
     code: 'MÓDULO 05',
     shortLabel: '05. Jogos Interativos',
     navLabel: 'Jogos (Desafios Interativos)',
-    title: 'Módulo 5 — Jogos (Desafios Interativos)',
-    subtitle: 'Hub gamificado com 3 desafios práticos: Montagem da Fita Complementar, Jogo da Memória: Conexões do Caso e o Quiz Pericial de Verdadeiro ou Falso.',
+    title: 'Módulo 5 · Jogos (Desafios Interativos)',
+    subtitle: 'Três desafios práticos: Montagem da Fita Complementar, Jogo da Memória: Conexões do Caso e Quiz Pericial de Verdadeiro ou Falso.',
     accent: 'green',
   },
   {
@@ -346,7 +347,7 @@ const MODULES_CONFIG = [
     code: 'MÓDULO 06',
     shortLabel: '06. Casos Solucionados',
     navLabel: 'Casos Solucionados (Aplicações Reais)',
-    title: 'Módulo 6 — Casos Solucionados (Aplicações Reais)',
+    title: 'Módulo 6 · Casos Solucionados (Aplicações Reais)',
     subtitle: 'Dossiês confidenciais e prontuários reais solucionados pela Biotecnologia Vermelha na medicina diagnóstica e pela Genética Forense na justiça.',
     accent: 'cyan',
   },
@@ -372,7 +373,7 @@ const ECOSYSTEM_APPS = [
     code: 'EXP 02',
     file: 'pcr.html',
     href: './pcr.html',
-    title: 'BioForense 3D — Lab PCR',
+    title: 'BioForense 3D: Lab PCR',
     shortLabel: 'BioForense 3D',
     tag: 'LABORATÓRIO 3D',
     accentBorder: 'hover:border-emerald-400',
@@ -393,7 +394,7 @@ const ECOSYSTEM_APPS = [
     accentBar: 'bg-rose-500',
     accentText: 'text-rose-400',
     accentBadge: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-    description: 'Banner roll-up oficial da Extensão Biotecnologia Vermelha em 3D com introdução cinematográfica de DNA e zoom nas seções.',
+    description: 'Banner roll-up da Extensão Biotecnologia Vermelha em 3D, com animação inicial da dupla hélice e zoom nas seções.',
   },
   {
     id: 'folder',
@@ -435,28 +436,28 @@ const ECOSYSTEM_APPS = [
     accentBar: 'bg-sky-400',
     accentText: 'text-sky-400',
     accentBadge: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-    description: 'Experiência visual em arte ASCII em tempo real com neve reativa e vila natalina 2D — há algo suspeito com a estrela...',
+    description: 'Cena em arte ASCII em tempo real com neve reativa e vila natalina 2D. Há algo suspeito com a estrela...',
   },
   {
     id: 'qeop',
     code: 'EXP 07',
     file: 'qeop.html',
     href: './qeop.html',
-    title: 'DNA Forense 3D — Mistérios Genéticos',
+    title: 'DNA Forense 3D: Mistérios Genéticos',
     shortLabel: 'Mistérios DNA',
     tag: 'JOGO FORENSE 3D',
     accentBorder: 'hover:border-purple-400',
     accentBar: 'bg-purple-400',
     accentText: 'text-purple-400',
     accentBadge: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-    description: 'Desvende 9 estudos de caso reais (STR autossômico, cromossomos X/Y, DNA felino e mtDNA de 12 bases) sobre dupla-hélice 3D UV-violeta.',
+    description: 'Resolva 9 estudos de caso (STR autossômico, cromossomos X/Y, DNA felino e mtDNA de 12 bases) com visualização em dupla-hélice 3D.',
   },
   {
     id: 'dna-snake',
     code: 'EXP 08',
     file: 'dna-snake.html',
     href: './dna-snake.html',
-    title: 'DNA Snake — Síntese de Fita',
+    title: 'DNA Snake: Síntese de Fita',
     shortLabel: 'DNA Snake',
     tag: 'JOGO ARCADE DNA',
     accentBorder: 'hover:border-pink-400',
@@ -499,7 +500,7 @@ const BASE_INFO = {
     colorHex: '#FACC15',
     bgClass: 'bg-zinc-950 border-zinc-800 text-zinc-100',
     badgeClass: 'bg-zinc-200 text-black',
-    desc: 'Base pirimídica exclusiva do DNA (possui grupamento metil H₃C no carbono 5; substituída pela Uracila no RNA), pareando com a Adenina (A) por 2 pontes de H.',
+    desc: 'Base pirimídica exclusiva do DNA (tem um grupo metil H₃C no carbono 5; no RNA é substituída pela Uracila). Forma 2 pontes de hidrogênio com a Adenina (A).',
   },
   C: {
     code: 'C',
@@ -537,7 +538,7 @@ const RNA_URACIL_REF = {
   bonds: 2,
   group: 'Pirimidina exclusiva do RNA',
   colorHex: '#A78BFA',
-  desc: 'No RNA (fita simples), a Uracila (U) substitui a Timina (T) — sem o grupamento metil H₃C — pareando com a Adenina (A) por 2 pontes de hidrogênio durante a transcrição e tradução.',
+  desc: 'No RNA (fita simples), a Uracila (U) substitui a Timina (T), sem o grupamento metil H₃C, e forma 2 pontes de hidrogênio com a Adenina (A) durante a transcrição e a tradução.',
 };
 
 const PAIRING_MISSIONS = [
@@ -594,7 +595,7 @@ const MODULE_1_CARDS = [
     summary: 'As duas fitas da hélice correm em sentidos opostos (antiparalelas: uma 5’→3’ e a outra 3’→5’), sustentadas por ligações covalentes fosfodiéster.',
     details: [
       'Cada nucleotídeo possui 3 partes: um grupo Fosfato (PO₄³⁻), um açúcar Desoxirribose (5 carbonos) e uma Base Nitrogenada.',
-      'Os grupos fosfato externos conferem carga elétrica negativa ao DNA (fundamental para a eletroforese no laboratório).',
+      'Os grupos fosfato externos conferem carga elétrica negativa ao DNA, propriedade usada na eletroforese em gel.',
       'Enquanto o corrimão externo é rígido e estável, os degraus internos guardam o código genético.',
     ],
     takeaway: 'O esqueleto açúcar-fosfato protege as bases no interior hidrofóbico da hélice.',
@@ -621,7 +622,7 @@ const MODULE_1_CARDS = [
     diagramType: 'hydrogen-bonds',
     title: 'Pareamento Específico & Pontes de Hidrogênio',
     subtitle: 'Por que A só liga com T (2H) e C só liga com G (3H)?',
-    summary: 'As duas fitas mantêm-se unidas por pontes de hidrogênio precisas entre pares complementares, permitindo abrir e copiar a fita sem perder informação.',
+    summary: 'As duas fitas ficam unidas por pontes de hidrogênio entre bases complementares, o que permite abrir a hélice e copiar a sequência sem perda de informação.',
     details: [
       'Adenina pareia com Timina (A = T) através de 2 pontes de hidrogênio.',
       'Citosina pareia com Guanina (C ≡ G) através de 3 pontes de hidrogênio (ligação 50% mais forte e resistente ao calor).',
@@ -646,7 +647,7 @@ const RED_BIOTECH_CARDS = [
       'Triagem neonatal molecular identifica precocemente Fibrose Cística, Fenilcetonúria e Atrofia Muscular Espinhal (AME).',
       'O mapeamento genético familiar permite aconselhamento reprodutivo e prevenção antes das complicações clínicas.',
     ],
-    takeaway: 'A Biotecnologia Vermelha lê o DNA para encontrar a causa-raiz da doença na escala molecular.',
+    takeaway: 'O diagnóstico molecular identifica diretamente a alteração no DNA associada à doença.',
   },
   {
     id: 'diag-molecular',
@@ -661,7 +662,7 @@ const RED_BIOTECH_CARDS = [
       'Biópsia líquida e painéis oncológicos (BRCA1, BRCA2, EGFR) identificam mutações tumorais em amostras de sangue.',
       'Sondas fluorescentes (TaqMan) brilham a cada ciclo de duplicação, quantificando a carga genética em tempo real.',
     ],
-    takeaway: 'Diagnosticar cedo significa iniciar o tratamento certo quando a chance de cura é máxima.',
+    takeaway: 'Diagnosticar cedo antecipa o tratamento e reduz o risco de agravamento clínico.',
   },
   {
     id: 'terapia-genica',
@@ -670,13 +671,13 @@ const RED_BIOTECH_CARDS = [
     diagramType: 'crispr-edit',
     title: 'Terapias Gênicas & Edição Molecular (CRISPR)',
     subtitle: 'Corrigindo genes defeituosos diretamente na célula',
-    summary: 'Em vez de apenas tratar sintomas, a terapia gênica utiliza vetores virais seguros ou tesouras moleculares (CRISPR-Cas9) para restaurar o gene funcional.',
+    summary: 'A terapia gênica usa vetores virais modificados ou edição por CRISPR-Cas9 para corrigir ou substituir genes defeituosos diretamente nas células.',
     details: [
       'Sistema CRISPR-Cas9: um RNA-guia leva a enzima Cas9 até a coordenada exata da mutação para cortar e reparar o DNA.',
       'Vetores de adenovírus associados (AAV) entregam cópias sadias do gene em neurônios motores ou células da retina.',
       'Imunoterapia CAR-T: linfócitos T do paciente são reprogramados geneticamente em laboratório para destruir tumores.',
     ],
-    takeaway: 'A biotecnologia transforma o próprio código genético em medicamento vivo.',
+    takeaway: 'Na terapia gênica, o tratamento atua diretamente na sequência genética do paciente.',
   },
   {
     id: 'medicina-personalizada',
@@ -691,7 +692,7 @@ const RED_BIOTECH_CARDS = [
       'Vacinas de mRNA e DNA recombinante ensinam o sistema imune a reconhecer antígenos sem utilizar o patógeno inteiro.',
       'Produção biotecnológica de insulina humana recombinante, hormônio do crescimento e anticorpos monoclonais.',
     ],
-    takeaway: 'Fim do tratamento único padronizado: cada paciente recebe terapia desenhada para o seu DNA.',
+    takeaway: 'A análise genômica ajusta a escolha e a dose do medicamento ao metabolismo de cada paciente.',
   },
 ];
 
@@ -703,12 +704,12 @@ const FORENSIC_CARDS = [
     badge: 'EVIDÊNCIA CIENTÍFICA',
     diagramType: 'crime-scene-trace',
     title: 'O DNA na Cena do Crime & Cadeia de Custódia',
-    subtitle: 'De vestígios invisíveis à prova pericial irrefutável',
+    subtitle: 'De vestígios microscópicos ao perfil genético pericial',
     summary: 'Qualquer célula nucleada deixada em um local de crime carrega o perfil genético completo do indivíduo, exigindo coleta estéril e cadeia de custódia.',
     details: [
       'Fontes principais: manchas de sangue, saliva em copos/bitucas, sêmen, bulbo capilar (raiz do pelo) e células epiteliais de toque.',
       'Graças à amplificação por PCR, menos de 1 nanograma de DNA (poucas dezenas de células) basta para gerar um perfil completo.',
-      'Poder duplo da perícia: incriminar o verdadeiro autor com precisão matemática ou inocentar suspeitos acusados injustamente.',
+      'O perfil genético serve tanto para apontar o autor de um crime quanto para excluir suspeitos inocentes.',
     ],
     takeaway: 'Sem cadeia de custódia lacrada e livre de contaminação, nenhuma evidência genética tem validade jurídica.',
   },
@@ -748,14 +749,14 @@ const FORENSIC_CARDS = [
     badge: 'DIREITOS HUMANOS',
     diagramType: 'mtdna-remains',
     title: 'Pessoas Desaparecidas, Desastres & DNA Mitocondrial',
-    subtitle: 'Quando o DNA resiste ao tempo e devolve a identidade',
+    subtitle: 'Identificação de ossadas e vítimas com DNA degradado',
     summary: 'Em desastres aéreos, incêndios ou ossadas antigas onde impressões digitais não existem mais, a genética forense reconstrói vínculos familiares.',
     details: [
       'DNA Mitocondrial (mtDNA): possui centenas de cópias por célula e estrutura circular resistente à degradação extrema.',
       'Como o mtDNA é transmitido integralmente pela linhagem materna, permite identificar restos mortais comparando com avós, tias ou irmãos maternos.',
       'Marcadores do Cromossomo Y (Y-STR) rastreiam a linhagem paterna direta em investigações familiares e históricas.',
     ],
-    takeaway: 'A genética forense une rigor científico e impacto humanitário para devolver nome e história às famílias.',
+    takeaway: 'Com mtDNA e Y-STR, a perícia identifica vítimas e confirma vínculos familiares mesmo décadas após o desaparecimento.',
   },
 ];
 
@@ -896,8 +897,8 @@ const SOLVED_CASES = [
     summary: 'Um único folículo piloso encontrado em uma jaqueta na cena do delito parecia incriminar um funcionário local, até a análise de marcadores STR.',
     sample: 'Folículo piloso com bulbo celular preservado (DNA nuclear viável) coletado sob cadeia de custódia.',
     technique: 'Extração por lise enzimática (Proteinase K), quantificação e amplificação por PCR multiplex de 21 loci STR autossômicos.',
-    outcome: 'O padrão de bandas eletroforéticas divergiu em 14 dos 21 marcadores em relação ao suspeito detido, excluindo-o categoricamente e apontando posteriormente o real autor no banco nacional.',
-    impact: 'Evitou uma condenação injusta por meio da prova científica irrefutável do DNA.',
+    outcome: 'O perfil divergiu em 14 dos 21 marcadores do suspeito detido, que foi excluído. A busca no banco nacional apontou depois o verdadeiro autor.',
+    impact: 'A divergência nos 14 loci STR evitou uma condenação equivocada.',
     metrics: { loci: '21 STRs', match: 'EXCLUSÃO 100%', time: '6h40m' },
   },
   {
@@ -909,8 +910,8 @@ const SOLVED_CASES = [
     summary: 'Recém-nascido com histórico familiar inconclusivo apresentava sintomas metabólicos inespecíficos que não respondiam a tratamentos empíricos.',
     sample: 'Coleta minimamente invasiva de swab bucal e 2 mL de sangue periférico em EDTA.',
     technique: 'Extração automatizada, amplificação por PCR dos éxons-alvo e sequenciamento molecular de painel clínico neonatal.',
-    outcome: 'Identificada mutação pontual recessiva no gene metabólico responsável por enzima essencial, permitindo intervenção nutricional e terapia específica antes de sequelas neurológicas.',
-    impact: 'Desenvolvimento infantil preservado graças à medicina preventiva de precisão.',
+    outcome: 'O exame identificou uma mutação pontual recessiva em um gene metabólico. Com esse resultado, a equipe iniciou dieta e terapia específicas antes que surgissem sequelas neurológicas.',
+    impact: 'O diagnóstico em 48h permitiu iniciar o tratamento cedo e preservou o desenvolvimento infantil.',
     metrics: { coverage: '99.8% Painel', match: 'VARIANTE DETECTADA', time: '48h' },
   },
   {
@@ -923,7 +924,7 @@ const SOLVED_CASES = [
     sample: 'Células epiteliais bucais presentes na borda do copo coletadas via técnica de duplo swab (úmido + seco).',
     technique: 'Extração diferencial de baixo volume (Low-Copy DNA), PCR de alta sensibilidade e eletroforese capilar.',
     outcome: 'O eletroferograma gerou perfil genético completo com razão de verossimilhança superior a 10 bilhões para 1, fechando o inquérito.',
-    impact: 'Demonstrou como traços microscópicos de saliva contêm informação genética completa.',
+    impact: 'Apenas 0,45 ng de DNA recuperado da saliva bastou para gerar o perfil genético completo.',
     metrics: { dnaMass: '0.45 ng', match: 'MATCH 100%', time: '5h15m' },
   },
   {
@@ -935,8 +936,8 @@ const SOLVED_CASES = [
     summary: 'Antes de iniciar protocolo quimioterápico padrão, a equipe de Biotecnologia Vermelha realizou genotipagem prévia de enzimas metabolizadoras.',
     sample: 'DNA genômico extraído de leucócitos sanguíneos.',
     technique: 'Genotipagem por qPCR em tempo real (sondas TaqMan) para alelos variantes do gene DPYD e TPMT.',
-    outcome: 'Detectada variante de metabolização lenta; a dose do fármaco foi ajustada de forma personalizada, mantendo eficácia antitumoral e zerando risco de toxicidade fatal.',
-    impact: 'Exemplo real de como a genética molecular transforma protocolos médicos padronizados em cuidado individualizado.',
+    outcome: 'O exame detectou uma variante de metabolização lenta. A equipe ajustou a dose do fármaco para manter o efeito antitumoral e evitar toxicidade grave.',
+    impact: 'A genotipagem prévia de DPYD e TPMT preveniu reação tóxica grave antes do início da quimioterapia.',
     metrics: { markers: 'DPYD / TPMT', match: 'DOSE AJUSTADA', time: '3h30m' },
   },
   {
@@ -949,7 +950,7 @@ const SOLVED_CASES = [
     sample: 'Fragmento ósseo cortical descontaminado + swabs bucais da mãe e irmão biológicos.',
     technique: 'Desmineralização óssea, extração de DNA mitocondrial (regiões HV1/HV2) e marcadores STR autossômicos e cromossomo Y.',
     outcome: 'Compartilhamento integral de haplótipo mitocondrial materno e compatibilidade alélica em todos os STRs nucleares, confirmando identidade com >99,999% de certeza.',
-    impact: 'Garantiu encerramento jurídico e humanitário com rigor científico absoluto.',
+    impact: 'A concordância entre mtDNA e STRs nucleares confirmou a identidade dos restos mortais e encerrou o caso para a família.',
     metrics: { certeza: '99.9994%', match: 'VÍNCULO CONFIRMADO', time: '72h' },
   },
 ];
@@ -1357,14 +1358,14 @@ function CardDiagramSVG({ type }) {
     case 'str-repeats':
       return (
         <svg viewBox="0 0 320 110" className="w-full h-28" aria-hidden="true">
-          <text x="14" y="22" fill="#22D3EE" fontSize="8" fontWeight="bold" fontFamily="JetBrains Mono">INDIVÍDUO A — LOCUS STR D3S1358 (4 REPETIÇÕES [AGAT]):</text>
+          <text x="14" y="22" fill="#22D3EE" fontSize="8" fontWeight="bold" fontFamily="JetBrains Mono">INDIVÍDUO A: LOCUS STR D3S1358 (4 REPETIÇÕES [AGAT])</text>
           {[0, 1, 2, 3].map((i) => (
             <g key={i} transform={`translate(${18 + i * 52}, 28)`}>
               <rect width="46" height="18" fill="#22D3EE" fillOpacity="0.2" stroke="#22D3EE" strokeWidth="1.3" />
               <text x="23" y="12" textAnchor="middle" fill="#F4F4F5" fontSize="8.5" fontWeight="bold" fontFamily="JetBrains Mono">AGAT</text>
             </g>
           ))}
-          <text x="14" y="66" fill="#FACC15" fontSize="8" fontWeight="bold" fontFamily="JetBrains Mono">INDIVÍDUO B — MESMO LOCUS STR (6 REPETIÇÕES [AGAT]):</text>
+          <text x="14" y="66" fill="#FACC15" fontSize="8" fontWeight="bold" fontFamily="JetBrains Mono">INDIVÍDUO B: MESMO LOCUS STR (6 REPETIÇÕES [AGAT])</text>
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <g key={i} transform={`translate(${18 + i * 48}, 72)`}>
               <rect width="43" height="18" fill="#FACC15" fillOpacity="0.22" stroke="#FACC15" strokeWidth="1.3" />
@@ -1480,7 +1481,7 @@ function CSS3DHelixFallback({ focusMode, paused }) {
 function DNA3DViewer() {
   const mountRef = useRef(null);
   const [renderEngine, setRenderEngine] = useState(() =>
-    typeof window !== 'undefined' && window.THREE ? 'webgl' : 'css3d'
+    typeof window !== 'undefined' && (window.THREE || ThreeModule) ? 'webgl' : 'css3d'
   );
   const [focusMode, setFocusMode] = useState('dual');
   const [speedMult, setSpeedMult] = useState(1);
@@ -1488,6 +1489,7 @@ function DNA3DViewer() {
 
   const speedRef = useRef(1);
   const focusRef = useRef('dual');
+  const requestDrawRef = useRef(null);
   const dragRef = useRef({
     active: false,
     lastX: 0,
@@ -1502,10 +1504,12 @@ function DNA3DViewer() {
 
   useEffect(() => {
     speedRef.current = speedMult;
+    if (requestDrawRef.current) requestDrawRef.current();
   }, [speedMult]);
 
   useEffect(() => {
     focusRef.current = focusMode;
+    if (requestDrawRef.current) requestDrawRef.current();
   }, [focusMode]);
 
   useEffect(() => {
@@ -1540,19 +1544,70 @@ function DNA3DViewer() {
   useEffect(() => {
     if (renderEngine !== 'webgl') return;
     const container = mountRef.current;
-    if (!container || typeof window.THREE === 'undefined') {
+    const THREE = (typeof window !== 'undefined' && window.THREE) || ThreeModule;
+    if (!container || typeof THREE === 'undefined') {
       setRenderEngine('css3d');
       return;
     }
 
-    const THREE = window.THREE;
     let renderer;
-    let animId;
+    let animId = 0;
+    let resizeObserver = null;
+    let intersectionObserver = null;
+    let isDisposed = false;
+    let isInViewport = true;
+    let isTabVisible = typeof document === 'undefined' ? true : !document.hidden;
+    let isContextLost = false;
     const disposables = [];
 
+    const isMobile =
+      (typeof window !== 'undefined' && window.innerWidth < 768) ||
+      (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const motionQuery =
+      typeof window !== 'undefined' && window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+    let prefersReducedMotion = !!(motionQuery && motionQuery.matches);
+
+    let onVisibilityChange = () => {};
+    let onMotionChange = () => {};
+    let onContextLost = () => {};
+    let onContextRestored = () => {};
+
+    const cleanupResources = () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+      requestDrawRef.current = null;
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+      if (intersectionObserver) {
+        intersectionObserver.disconnect();
+        intersectionObserver = null;
+      }
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      }
+      if (motionQuery && motionQuery.removeEventListener) {
+        motionQuery.removeEventListener('change', onMotionChange);
+      }
+      if (renderer && renderer.domElement) {
+        renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+        renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
+        if (renderer.domElement.parentNode === container) {
+          container.removeChild(renderer.domElement);
+        }
+      }
+      disposables.forEach((d) => d && d.dispose && d.dispose());
+      if (renderer && renderer.dispose) renderer.dispose();
+    };
+
     try {
-      const width = container.clientWidth || 440;
-      const height = container.clientHeight || 420;
+      const width = Math.max(1, container.clientWidth || 440);
+      const height = Math.max(1, container.clientHeight || 420);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
@@ -1560,26 +1615,34 @@ function DNA3DViewer() {
 
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
+        antialias: !isMobile,
         powerPreference: 'high-performance',
       });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
       renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      if (THREE.ACESFilmicToneMapping) {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.1;
+      }
+      if (THREE.sRGBEncoding) {
+        renderer.outputEncoding = THREE.sRGBEncoding;
+      }
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
-      const ambientLight = new THREE.AmbientLight(0x27272a, 0.95);
-      scene.add(ambientLight);
+      const ambientLight = new THREE.AmbientLight(0x3f3f46, 0.8);
+      const hemiLight = new THREE.HemisphereLight(0xfef9c3, 0x0f172a, 0.78);
+      scene.add(ambientLight, hemiLight);
 
-      const rimLightLeft = new THREE.DirectionalLight(0xfacc15, 2.1);
+      const rimLightLeft = new THREE.DirectionalLight(0xfacc15, 2.0);
       rimLightLeft.position.set(-6, 3, -4);
       scene.add(rimLightLeft);
 
-      const rimLightRight = new THREE.DirectionalLight(0x22d3ee, 1.5);
+      const rimLightRight = new THREE.DirectionalLight(0x22d3ee, 1.55);
       rimLightRight.position.set(6, -2, -3);
       scene.add(rimLightRight);
 
-      const keyLightFront = new THREE.PointLight(0xf4f4f5, 0.95, 28);
+      const keyLightFront = new THREE.PointLight(0xf4f4f5, 1.05, 28);
       keyLightFront.position.set(2, 4, 9);
       scene.add(keyLightFront);
 
@@ -1588,8 +1651,10 @@ function DNA3DViewer() {
 
       const heightSpan = 9.2;
       const radius = 1.65;
-      const totalTurns = 1.65;
-      const spineSamples = 64;
+      const totalTurns = 1.52;
+      const grooveOffset = 2.35; // Sulcos maior e menor assimétricos de B-DNA
+      const spineSamples = isMobile ? 48 : 64;
+      const tubularSegs = isMobile ? 56 : 96;
 
       const ptsStrand1 = [];
       const ptsStrand2 = [];
@@ -1598,47 +1663,51 @@ function DNA3DViewer() {
         const y = (t - 0.5) * heightSpan;
         const theta = t * Math.PI * 2 * totalTurns;
         ptsStrand1.push(new THREE.Vector3(Math.cos(theta) * radius, y, Math.sin(theta) * radius));
-        ptsStrand2.push(new THREE.Vector3(Math.cos(theta + Math.PI) * radius, y, Math.sin(theta + Math.PI) * radius));
+        ptsStrand2.push(
+          new THREE.Vector3(Math.cos(theta + grooveOffset) * radius, y, Math.sin(theta + grooveOffset) * radius)
+        );
       }
 
       const curve1 = new THREE.CatmullRomCurve3(ptsStrand1);
       const curve2 = new THREE.CatmullRomCurve3(ptsStrand2);
 
-      const tubeGeo1 = new THREE.TubeGeometry(curve1, 96, 0.085, 8, false);
-      const tubeGeo2 = new THREE.TubeGeometry(curve2, 96, 0.085, 8, false);
+      const tubeGeo1 = new THREE.TubeGeometry(curve1, tubularSegs, 0.085, isMobile ? 6 : 8, false);
+      const tubeGeo2 = new THREE.TubeGeometry(curve2, tubularSegs, 0.085, isMobile ? 6 : 8, false);
       const wireGeo1 = new THREE.WireframeGeometry(tubeGeo1);
       const wireGeo2 = new THREE.WireframeGeometry(tubeGeo2);
       disposables.push(tubeGeo1, tubeGeo2, wireGeo1, wireGeo2);
 
       const strand1CoreMat = new THREE.MeshStandardMaterial({
-        color: 0x18181b,
+        color: 0x27272a,
         emissive: 0xfacc15,
-        emissiveIntensity: 0.42,
-        roughness: 0.25,
-        metalness: 0.8,
+        emissiveIntensity: 0.48,
+        roughness: 0.32,
+        metalness: 0.45,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.88,
       });
       const strand2CoreMat = new THREE.MeshStandardMaterial({
-        color: 0x18181b,
+        color: 0x27272a,
         emissive: 0x22d3ee,
-        emissiveIntensity: 0.35,
-        roughness: 0.25,
-        metalness: 0.8,
+        emissiveIntensity: 0.38,
+        roughness: 0.32,
+        metalness: 0.45,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.88,
       });
       const strand1WireMat = new THREE.LineBasicMaterial({
         color: 0xfacc15,
         transparent: true,
         opacity: 0.65,
         blending: THREE.AdditiveBlending,
+        depthWrite: false,
       });
       const strand2WireMat = new THREE.LineBasicMaterial({
         color: 0x22d3ee,
         transparent: true,
         opacity: 0.48,
         blending: THREE.AdditiveBlending,
+        depthWrite: false,
       });
       disposables.push(strand1CoreMat, strand2CoreMat, strand1WireMat, strand2WireMat);
 
@@ -1669,16 +1738,19 @@ function DNA3DViewer() {
           shape.lineTo(hexPts[5][0], hexPts[5][1]);
           shape.closePath();
         } else {
-          hexPts.forEach(([px, py], k) => {
-            if (k === 0) shape.moveTo(px, py);
-            else shape.lineTo(px, py);
-          });
+          for (let k = 0; k < hexPts.length; k++) {
+            if (k === 0) shape.moveTo(hexPts[k][0], hexPts[k][1]);
+            else shape.lineTo(hexPts[k][0], hexPts[k][1]);
+          }
           shape.closePath();
         }
 
         const extrudeGeo = new THREE.ExtrudeGeometry(shape, {
           depth: 0.038,
-          bevelEnabled: false,
+          bevelEnabled: !isMobile,
+          bevelThickness: 0.015,
+          bevelSize: 0.012,
+          bevelSegments: 1,
         });
         extrudeGeo.center();
         const edgeGeo = new THREE.EdgesGeometry(extrudeGeo);
@@ -1689,7 +1761,7 @@ function DNA3DViewer() {
       const purineGeos = makeMolecularRingGeometry(true);
       const pyrimidineGeos = makeMolecularRingGeometry(false);
       const stemGeo = new THREE.CylinderGeometry(0.022, 0.022, 1, 6);
-      const hBondGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.56, 6);
+      const hBondGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.52, 6);
       const phosphateGeo = new THREE.OctahedronGeometry(0.12, 1);
       disposables.push(stemGeo, hBondGeo, phosphateGeo);
 
@@ -1702,161 +1774,236 @@ function DNA3DViewer() {
       const compMap = { A: 'T', T: 'A', C: 'G', G: 'C' };
       const seq = ['C', 'A', 'C', 'G', 'A', 'C', 'T', 'T', 'A', 'G', 'A', 'T', 'C', 'T', 'G', 'A'];
 
-      const rungUnits = [];
+      const sharedStemPhosMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0x111827,
+        emissiveIntensity: 0.25,
+        roughness: 0.35,
+        metalness: 0.35,
+      });
+      const sharedRingFillMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.3,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const sharedHBondMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const sharedEdgeMats = {
+        A: new THREE.LineBasicMaterial({
+          color: baseVisuals.A.wire,
+          transparent: true,
+          opacity: 0.95,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+        G: new THREE.LineBasicMaterial({
+          color: baseVisuals.G.wire,
+          transparent: true,
+          opacity: 0.95,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+        C: new THREE.LineBasicMaterial({
+          color: baseVisuals.C.wire,
+          transparent: true,
+          opacity: 0.95,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+        T: new THREE.LineBasicMaterial({
+          color: baseVisuals.T.wire,
+          transparent: true,
+          opacity: 0.95,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      };
+      disposables.push(
+        sharedStemPhosMat,
+        sharedRingFillMat,
+        sharedHBondMat,
+        sharedEdgeMats.A,
+        sharedEdgeMats.G,
+        sharedEdgeMats.C,
+        sharedEdgeMats.T
+      );
 
-      seq.forEach((bLeft, i) => {
+      const UP_AXIS = new THREE.Vector3(0, 1, 0);
+      const dummyObj = new THREE.Object3D();
+      const tmpVec = new THREE.Vector3();
+      const tmpColor = new THREE.Color();
+
+      let totalHBonds = 0;
+      let purineCount = 0;
+      let pyrimCount = 0;
+      for (let i = 0; i < seq.length; i++) {
+        const bL = seq[i];
+        const bR = compMap[bL];
+        totalHBonds += bL === 'G' || bL === 'C' ? 3 : 2;
+        if (baseVisuals[bL].isPurine) purineCount++;
+        else pyrimCount++;
+        if (baseVisuals[bR].isPurine) purineCount++;
+        else pyrimCount++;
+      }
+
+      const stemInst = new THREE.InstancedMesh(stemGeo, sharedStemPhosMat, seq.length * 2);
+      const phosInst = new THREE.InstancedMesh(phosphateGeo, sharedStemPhosMat, seq.length * 2);
+      const purineInst = new THREE.InstancedMesh(purineGeos.extrudeGeo, sharedRingFillMat, purineCount);
+      const pyrimInst = new THREE.InstancedMesh(pyrimidineGeos.extrudeGeo, sharedRingFillMat, pyrimCount);
+      const hbondInst = new THREE.InstancedMesh(hBondGeo, sharedHBondMat, totalHBonds);
+      dnaGroup.add(stemInst, phosInst, purineInst, pyrimInst, hbondInst);
+      disposables.push(stemInst, phosInst, purineInst, pyrimInst, hbondInst);
+
+      const rungUnits = [];
+      let purineCursor = 0;
+      let pyrimCursor = 0;
+      let bondCursor = 0;
+
+      for (let i = 0; i < seq.length; i++) {
+        const bLeft = seq[i];
         const t = i / (seq.length - 1);
         const y = (t - 0.5) * heightSpan * 0.92;
         const theta = t * Math.PI * 2 * totalTurns;
 
         const p1 = new THREE.Vector3(Math.cos(theta) * radius, y, Math.sin(theta) * radius);
-        const p2 = new THREE.Vector3(Math.cos(theta + Math.PI) * radius, y, Math.sin(theta + Math.PI) * radius);
+        const p2 = new THREE.Vector3(
+          Math.cos(theta + grooveOffset) * radius,
+          y,
+          Math.sin(theta + grooveOffset) * radius
+        );
         const dir = new THREE.Vector3().subVectors(p2, p1).normalize();
         const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+        const halfSpan = p1.distanceTo(p2) * 0.5;
+        const stemLen = Math.max(0.45, halfSpan - 0.62);
+        const baseYaw = Math.atan2(-dir.z, dir.x);
 
         const bRight = compMap[bLeft];
         const vL = baseVisuals[bLeft];
         const vR = baseVisuals[bRight];
 
-        const stemMatL = new THREE.MeshStandardMaterial({
-          color: 0x09090b,
-          emissive: vL.emissive,
-          emissiveIntensity: 0.55,
-          transparent: true,
-          opacity: 0.9,
-        });
-        const stemMatR = new THREE.MeshStandardMaterial({
-          color: 0x09090b,
-          emissive: vR.emissive,
-          emissiveIntensity: 0.55,
-          transparent: true,
-          opacity: 0.9,
-        });
-        disposables.push(stemMatL, stemMatR);
+        const stemIdxL = i * 2;
+        const stemIdxR = i * 2 + 1;
+        const phosIdxL = i * 2;
+        const phosIdxR = i * 2 + 1;
 
-        const stemLen = radius * 0.5;
-
-        // Grupo Nucleotídeo Esquerdo (Fosfato + Haste Desoxirribose + Anel Base Nitrogenada)
-        const nucUnitL = new THREE.Group();
-        dnaGroup.add(nucUnitL);
-
-        const stemL = new THREE.Mesh(stemGeo, stemMatL);
-        stemL.position.copy(p1).addScaledVector(dir, stemLen * 0.5);
-        stemL.scale.set(1, stemLen, 1);
-        stemL.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-        nucUnitL.add(stemL);
-
-        const phosL = new THREE.Mesh(phosphateGeo, stemMatL);
-        phosL.position.copy(p1);
-        nucUnitL.add(phosL);
-
-        // Grupo Nucleotídeo Direito
-        const nucUnitR = new THREE.Group();
-        dnaGroup.add(nucUnitR);
-
-        const stemR = new THREE.Mesh(stemGeo, stemMatR);
-        stemR.position.copy(p2).addScaledVector(dir, -stemLen * 0.5);
-        stemR.scale.set(1, stemLen, 1);
-        stemR.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-        nucUnitR.add(stemR);
-
-        const phosR = new THREE.Mesh(phosphateGeo, stemMatR);
-        phosR.position.copy(p2);
-        nucUnitR.add(phosR);
+        tmpColor.setHex(vL.emissive);
+        stemInst.setColorAt(stemIdxL, tmpColor);
+        phosInst.setColorAt(phosIdxL, tmpColor);
+        tmpColor.setHex(vR.emissive);
+        stemInst.setColorAt(stemIdxR, tmpColor);
+        phosInst.setColorAt(phosIdxR, tmpColor);
 
         const geoL = vL.isPurine ? purineGeos : pyrimidineGeos;
         const geoR = vR.isPurine ? purineGeos : pyrimidineGeos;
+        const ringIdxL = vL.isPurine ? purineCursor++ : pyrimCursor++;
+        const ringIdxR = vR.isPurine ? purineCursor++ : pyrimCursor++;
 
-        const fillMatL = new THREE.MeshBasicMaterial({
-          color: vL.emissive,
-          transparent: true,
-          opacity: 0.26,
-          blending: THREE.AdditiveBlending,
-        });
-        const wireMatL = new THREE.LineBasicMaterial({
-          color: vL.wire,
-          transparent: true,
-          opacity: 0.95,
-          blending: THREE.AdditiveBlending,
-        });
-        const fillMatR = new THREE.MeshBasicMaterial({
-          color: vR.emissive,
-          transparent: true,
-          opacity: 0.26,
-          blending: THREE.AdditiveBlending,
-        });
-        const wireMatR = new THREE.LineBasicMaterial({
-          color: vR.wire,
-          transparent: true,
-          opacity: 0.95,
-          blending: THREE.AdditiveBlending,
-        });
-        disposables.push(fillMatL, wireMatL, fillMatR, wireMatR);
+        if (vL.isPurine) purineInst.setColorAt(ringIdxL, tmpColor.setHex(vL.emissive));
+        else pyrimInst.setColorAt(ringIdxL, tmpColor.setHex(vL.emissive));
+        if (vR.isPurine) purineInst.setColorAt(ringIdxR, tmpColor.setHex(vR.emissive));
+        else pyrimInst.setColorAt(ringIdxR, tmpColor.setHex(vR.emissive));
 
-        const ringGroupL = new THREE.Group();
-        ringGroupL.add(new THREE.Mesh(geoL.extrudeGeo, fillMatL), new THREE.LineSegments(geoL.edgeGeo, wireMatL));
-        ringGroupL.position.copy(mid).addScaledVector(dir, -0.54);
-        ringGroupL.rotation.y = -theta;
-        nucUnitL.add(ringGroupL);
+        const edgeL = new THREE.LineSegments(geoL.edgeGeo, sharedEdgeMats[bLeft]);
+        const edgeR = new THREE.LineSegments(geoR.edgeGeo, sharedEdgeMats[bRight]);
+        dnaGroup.add(edgeL, edgeR);
 
-        const ringGroupR = new THREE.Group();
-        ringGroupR.add(new THREE.Mesh(geoR.extrudeGeo, fillMatR), new THREE.LineSegments(geoR.edgeGeo, wireMatR));
-        ringGroupR.position.copy(mid).addScaledVector(dir, 0.54);
-        ringGroupR.rotation.y = -theta + Math.PI;
-        nucUnitR.add(ringGroupR);
+        const stemQuat = new THREE.Quaternion().setFromUnitVectors(UP_AXIS, dir);
+        const ringQuatL = new THREE.Quaternion().setFromAxisAngle(UP_AXIS, baseYaw);
+        const ringQuatR = new THREE.Quaternion().setFromAxisAngle(UP_AXIS, baseYaw + Math.PI);
 
-        // Pontes de Hidrogênio Individuais por Par (2 para A=T, 3 para C≡G)
+        const stemPosL = p1.clone().addScaledVector(dir, stemLen * 0.5);
+        const stemPosR = p2.clone().addScaledVector(dir, -stemLen * 0.5);
+        const ringPosL = mid.clone().addScaledVector(dir, -0.5);
+        const ringPosR = mid.clone().addScaledVector(dir, 0.5);
+
         const bondCount = bLeft === 'G' || bLeft === 'C' ? 3 : 2;
-        const rungBonds = [];
-        const rungBondMat = new THREE.MeshBasicMaterial({
-          color: bondCount === 3 ? 0x34d399 : 0xfacc15,
-          transparent: true,
-          opacity: 0.78,
-          blending: THREE.AdditiveBlending,
-        });
-        disposables.push(rungBondMat);
-
+        const bondColorHex = bondCount === 3 ? 0x34d399 : 0xfacc15;
+        const rungBondIndices = [];
+        const rungBondBasePos = [];
         for (let b = 0; b < bondCount; b++) {
           const offset = (b - (bondCount - 1) / 2) * 0.085;
-          const bond = new THREE.Mesh(hBondGeo, rungBondMat);
-          bond.position.copy(mid);
-          bond.position.y += offset;
-          bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-          dnaGroup.add(bond);
-          rungBonds.push(bond);
+          const bIdx = bondCursor++;
+          rungBondIndices.push(bIdx);
+          rungBondBasePos.push(new THREE.Vector3(mid.x, mid.y + offset, mid.z));
+          hbondInst.setColorAt(bIdx, tmpColor.setHex(bondColorHex));
         }
 
         rungUnits.push({
           idx: i,
-          dir: dir.clone(),
-          nucUnitL,
-          nucUnitR,
-          phosL,
-          phosR,
-          ringGroupL,
-          ringGroupR,
-          stemMatR,
-          fillMatR,
-          wireMatR,
-          rungBonds,
-          rungBondMat,
+          dir,
+          p1,
+          p2,
+          stemLen,
+          stemIdxL,
+          stemIdxR,
+          phosIdxL,
+          phosIdxR,
+          stemQuat,
+          stemPosL,
+          stemPosR,
+          isPurineL: vL.isPurine,
+          isPurineR: vR.isPurine,
+          ringIdxL,
+          ringIdxR,
+          ringQuatL,
+          ringQuatR,
+          ringPosL,
+          ringPosR,
+          edgeL,
+          edgeR,
+          rungBondIndices,
+          rungBondBasePos,
+          bondColorHex,
         });
-      });
+      }
 
-      const scanRingGeo = new THREE.RingGeometry(2.02, 2.08, 64);
+      stemInst.instanceMatrix.needsUpdate = true;
+      stemInst.instanceColor.needsUpdate = true;
+      phosInst.instanceMatrix.needsUpdate = true;
+      phosInst.instanceColor.needsUpdate = true;
+      purineInst.instanceMatrix.needsUpdate = true;
+      purineInst.instanceColor.needsUpdate = true;
+      pyrimInst.instanceMatrix.needsUpdate = true;
+      pyrimInst.instanceColor.needsUpdate = true;
+      hbondInst.instanceMatrix.needsUpdate = true;
+      hbondInst.instanceColor.needsUpdate = true;
+
+      const scanRingGeo = new THREE.RingGeometry(2.02, 2.08, isMobile ? 40 : 64);
       const scanRingMat = new THREE.MeshBasicMaterial({
         color: 0xfacc15,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.48,
         blending: THREE.AdditiveBlending,
+        depthWrite: false,
       });
       disposables.push(scanRingGeo, scanRingMat);
       const scanRing = new THREE.Mesh(scanRingGeo, scanRingMat);
       scanRing.rotation.x = Math.PI / 2;
       scene.add(scanRing);
 
-      const particleCount = 54;
+      // Textura radial suave 64x64 para partículas (sem pontos quadrados duros)
+      const ptCanvas = document.createElement('canvas');
+      ptCanvas.width = 64;
+      ptCanvas.height = 64;
+      const ptCtx = ptCanvas.getContext('2d');
+      const ptGrad = ptCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      ptGrad.addColorStop(0, 'rgba(255,255,255,1)');
+      ptGrad.addColorStop(0.45, 'rgba(255,255,255,0.65)');
+      ptGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ptCtx.fillStyle = ptGrad;
+      ptCtx.fillRect(0, 0, 64, 64);
+      const ptTex = new THREE.CanvasTexture(ptCanvas);
+      disposables.push(ptTex);
+
+      const particleCount = isMobile ? 32 : 54;
       const particleGeo = new THREE.BufferGeometry();
       const positions = new Float32Array(particleCount * 3);
       for (let i = 0; i < particleCount; i++) {
@@ -1867,159 +2014,356 @@ function DNA3DViewer() {
       particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const particleMat = new THREE.PointsMaterial({
         color: 0xfacc15,
-        size: 0.055,
+        map: ptTex,
+        size: 0.14,
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.55,
         blending: THREE.AdditiveBlending,
+        depthWrite: false,
       });
       disposables.push(particleGeo, particleMat);
       const particles = new THREE.Points(particleGeo, particleMat);
       scene.add(particles);
 
+      const modeState = { biotech: 0, nuc: 0 };
+      let lastModeKey = '';
+
+      const applyRungInstances = (elapsed, biotechMix, nucMix, forceStaticUpdate) => {
+        const waveTime = elapsed * (speedRef.current === 0 || prefersReducedMotion ? 0 : 2.1);
+        const rightScaleFactor = Math.max(0, 1 - biotechMix);
+        const phosScale = 0.85 + nucMix * 0.5;
+        let anyBondColorUpdate = false;
+
+        for (let i = 0; i < rungUnits.length; i++) {
+          const u = rungUnits[i];
+          const rawSin = Math.sin(waveTime - u.idx * 0.38);
+          const clamped = Math.max(0, Math.min(1, (rawSin + 0.35) / 1.1));
+          const sep = nucMix * clamped * clamped * (3 - 2 * clamped);
+          const spreadDist = sep * 1.38;
+          const verticalFloat = Math.sin(waveTime * 1.4 + u.idx) * 0.08 * sep;
+
+          const oxL = -u.dir.x * spreadDist;
+          const ozL = -u.dir.z * spreadDist;
+          const oxR = u.dir.x * spreadDist;
+          const ozR = u.dir.z * spreadDist;
+
+          // Stem L
+          dummyObj.position.set(u.stemPosL.x + oxL, u.stemPosL.y + verticalFloat, u.stemPosL.z + ozL);
+          dummyObj.quaternion.copy(u.stemQuat);
+          dummyObj.rotateZ(sep * 0.28);
+          dummyObj.scale.set(1, u.stemLen, 1);
+          dummyObj.updateMatrix();
+          stemInst.setMatrixAt(u.stemIdxL, dummyObj.matrix);
+
+          // Phosphate L
+          dummyObj.position.set(u.p1.x + oxL, u.p1.y + verticalFloat, u.p1.z + ozL);
+          dummyObj.quaternion.set(0, 0, 0, 1);
+          dummyObj.scale.setScalar(phosScale * (1 - biotechMix * 0.06));
+          dummyObj.updateMatrix();
+          phosInst.setMatrixAt(u.phosIdxL, dummyObj.matrix);
+
+          // Ring L + Edge L
+          tmpVec.set(u.ringPosL.x + oxL, u.ringPosL.y + verticalFloat, u.ringPosL.z + ozL);
+          dummyObj.position.copy(tmpVec);
+          dummyObj.quaternion.copy(u.ringQuatL);
+          dummyObj.rotateZ(sep * 0.28);
+          dummyObj.scale.set(1, 1, 1);
+          dummyObj.updateMatrix();
+          if (u.isPurineL) purineInst.setMatrixAt(u.ringIdxL, dummyObj.matrix);
+          else pyrimInst.setMatrixAt(u.ringIdxL, dummyObj.matrix);
+          u.edgeL.position.copy(dummyObj.position);
+          u.edgeL.quaternion.copy(dummyObj.quaternion);
+
+          // Strand 2 items (Right)
+          const rVisible = rightScaleFactor > 0.02;
+          u.edgeR.visible = rVisible;
+          if (!rVisible) {
+            dummyObj.position.set(0, 0, 0);
+            dummyObj.scale.setScalar(0);
+            dummyObj.updateMatrix();
+            stemInst.setMatrixAt(u.stemIdxR, dummyObj.matrix);
+            phosInst.setMatrixAt(u.phosIdxR, dummyObj.matrix);
+            if (u.isPurineR) purineInst.setMatrixAt(u.ringIdxR, dummyObj.matrix);
+            else pyrimInst.setMatrixAt(u.ringIdxR, dummyObj.matrix);
+          } else {
+            dummyObj.position.set(u.stemPosR.x + oxR, u.stemPosR.y - verticalFloat, u.stemPosR.z + ozR);
+            dummyObj.quaternion.copy(u.stemQuat);
+            dummyObj.rotateZ(-sep * 0.28);
+            dummyObj.scale.set(rightScaleFactor, u.stemLen * rightScaleFactor, rightScaleFactor);
+            dummyObj.updateMatrix();
+            stemInst.setMatrixAt(u.stemIdxR, dummyObj.matrix);
+
+            dummyObj.position.set(u.p2.x + oxR, u.p2.y - verticalFloat, u.p2.z + ozR);
+            dummyObj.quaternion.set(0, 0, 0, 1);
+            dummyObj.scale.setScalar(phosScale * rightScaleFactor);
+            dummyObj.updateMatrix();
+            phosInst.setMatrixAt(u.phosIdxR, dummyObj.matrix);
+
+            tmpVec.set(u.ringPosR.x + oxR, u.ringPosR.y - verticalFloat, u.ringPosR.z + ozR);
+            dummyObj.position.copy(tmpVec);
+            dummyObj.quaternion.copy(u.ringQuatR);
+            dummyObj.rotateZ(-sep * 0.28);
+            dummyObj.scale.setScalar(rightScaleFactor);
+            dummyObj.updateMatrix();
+            if (u.isPurineR) purineInst.setMatrixAt(u.ringIdxR, dummyObj.matrix);
+            else pyrimInst.setMatrixAt(u.ringIdxR, dummyObj.matrix);
+            u.edgeR.position.copy(dummyObj.position);
+            u.edgeR.quaternion.copy(dummyObj.quaternion);
+            u.edgeR.scale.setScalar(rightScaleFactor);
+          }
+
+          // H-bonds
+          const bondVis = rightScaleFactor * Math.max(0, 1 - sep * 2.1);
+          const showBond = bondVis > 0.04;
+          const pulseScalar = nucMix > 0.02
+            ? bondVis * (0.65 + 0.35 * Math.sin(elapsed * 8 + u.idx))
+            : bondVis;
+
+          for (let b = 0; b < u.rungBondIndices.length; b++) {
+            const bIdx = u.rungBondIndices[b];
+            if (!showBond) {
+              dummyObj.position.set(0, 0, 0);
+              dummyObj.scale.setScalar(0);
+              dummyObj.updateMatrix();
+              hbondInst.setMatrixAt(bIdx, dummyObj.matrix);
+            } else {
+              dummyObj.position.copy(u.rungBondBasePos[b]);
+              dummyObj.quaternion.copy(u.stemQuat);
+              dummyObj.scale.set(1, Math.max(0.1, bondVis), 1);
+              dummyObj.updateMatrix();
+              hbondInst.setMatrixAt(bIdx, dummyObj.matrix);
+              if (nucMix > 0.02 || forceStaticUpdate) {
+                tmpColor.setHex(u.bondColorHex).multiplyScalar(pulseScalar);
+                hbondInst.setColorAt(bIdx, tmpColor);
+                anyBondColorUpdate = true;
+              }
+            }
+          }
+        }
+
+        stemInst.instanceMatrix.needsUpdate = true;
+        phosInst.instanceMatrix.needsUpdate = true;
+        purineInst.instanceMatrix.needsUpdate = true;
+        pyrimInst.instanceMatrix.needsUpdate = true;
+        hbondInst.instanceMatrix.needsUpdate = true;
+        if (anyBondColorUpdate && hbondInst.instanceColor) {
+          hbondInst.instanceColor.needsUpdate = true;
+        }
+      };
+
       const handleResize = () => {
-        if (!container || !renderer) return;
-        const w = container.clientWidth || 440;
-        const h = container.clientHeight || 420;
+        if (!container || !renderer || isDisposed) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w <= 0 || h <= 0) return;
+        const mobileNow = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileNow ? 1.5 : 2));
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        if (prefersReducedMotion) renderStaticFrame();
       };
-      window.addEventListener('resize', handleResize);
 
-      const clock = new THREE.Clock();
-      const animate = () => {
-        animId = requestAnimationFrame(animate);
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.getElapsedTime();
+      if (typeof ResizeObserver !== 'undefined') {
+        resizeObserver = new ResizeObserver(handleResize);
+        resizeObserver.observe(container);
+      } else {
+        window.addEventListener('resize', handleResize);
+      }
 
-        const scrollImpulse = scrollInertiaRef.current.velocity;
-        scrollInertiaRef.current.velocity *= 0.91;
+      let prevTime = performance.now();
+      let elapsed = 0;
 
-        if (!dragRef.current.active) {
-          dragRef.current.rotY += dt * 0.48 * speedRef.current + scrollImpulse + dragRef.current.velY;
-          dragRef.current.rotX = Math.max(-0.55, Math.min(0.55, dragRef.current.rotX + dragRef.current.velX));
-          dragRef.current.velX *= 0.9;
-          dragRef.current.velY *= 0.92;
-        }
+      const updateVisualModeAndScene = (dt, snapImmediate) => {
+        const activeMotion = !prefersReducedMotion;
+        const targetBiotech = focusRef.current === 'biotech' ? 1 : 0;
+        const targetNuc = focusRef.current === 'nucleotides' ? 1 : 0;
 
-        parallaxRef.current.curX += (parallaxRef.current.targetX - parallaxRef.current.curX) * 0.06;
-        parallaxRef.current.curY += (parallaxRef.current.targetY - parallaxRef.current.curY) * 0.06;
-
-        dnaGroup.rotation.y = dragRef.current.rotY + parallaxRef.current.curX * 0.14;
-        dnaGroup.rotation.x = dragRef.current.rotX - parallaxRef.current.curY * 0.09;
-        dnaGroup.rotation.z = parallaxRef.current.curX * -0.05;
-        dnaGroup.position.y = Math.sin(elapsed * 0.9) * 0.12 - scrollImpulse * 2.4;
-
-        camera.position.x = parallaxRef.current.curX * 0.35;
-        camera.position.y = -parallaxRef.current.curY * 0.25;
-        camera.lookAt(0, 0, 0);
-
-        scanRing.position.y = Math.sin(elapsed * 0.85) * 4.1;
-        scanRingMat.opacity = speedRef.current === 0 ? 0.22 : 0.42 + Math.sin(elapsed * 2.4) * 0.12;
-
-        particles.rotation.y -= dt * 0.08 * (speedRef.current || 0.25);
-
-        // Modos de Visualização 3D:
-        // 1) 'dual' -> Dupla Hélice completa (DNA A=T, C≡G)
-        // 2) 'biotech' -> Fita Simples (RNA / Fita Molde Única)
-        // 3) 'nucleotides' -> Nucleotídeos Livres se unindo (Hibridização) e se separando (Desnaturação) ciclicamente
-        if (focusRef.current === 'biotech') {
-          strand1CoreMat.emissiveIntensity = 0.88;
-          strand1CoreMat.opacity = 0.9;
-          strand1WireMat.opacity = 0.92;
-          strand2Mesh.visible = false;
-          strand2Wire.visible = false;
-
-          rungUnits.forEach(({ nucUnitL, nucUnitR, phosL, rungBonds }) => {
-            nucUnitL.position.set(0, 0, 0);
-            nucUnitL.rotation.set(0, 0, 0);
-            phosL.scale.setScalar(0.8);
-            nucUnitR.visible = false;
-            rungBonds.forEach((b) => {
-              b.visible = false;
-            });
-          });
-        } else if (focusRef.current === 'nucleotides') {
-          // Corrimão contínuo suavizado para destacar cada nucleotídeo individual se unindo e separando
-          strand1CoreMat.opacity = 0.16;
-          strand1WireMat.opacity = 0.2;
-          strand2Mesh.visible = true;
-          strand2Wire.visible = true;
-          strand2CoreMat.opacity = 0.16;
-          strand2WireMat.opacity = 0.2;
-
-          const waveTime = elapsed * (speedRef.current === 0 ? 0 : 2.1);
-
-          rungUnits.forEach(({ idx, dir, nucUnitL, nucUnitR, phosL, phosR, rungBonds, rungBondMat }) => {
-            nucUnitR.visible = true;
-            // Onda senoidal com platôs de união (sep ~ 0) e separação (sep ~ 1)
-            const rawSin = Math.sin(waveTime - idx * 0.38);
-            const clamped = Math.max(0, Math.min(1, (rawSin + 0.35) / 1.1));
-            const sep = clamped * clamped * (3 - 2 * clamped); // smoothstep(0..1)
-            const spreadDist = sep * 1.38;
-            const verticalFloat = Math.sin(waveTime * 1.4 + idx) * 0.08 * sep;
-
-            nucUnitL.position.set(-dir.x * spreadDist, verticalFloat, -dir.z * spreadDist);
-            nucUnitR.position.set(dir.x * spreadDist, -verticalFloat, dir.z * spreadDist);
-            nucUnitL.rotation.z = sep * 0.28;
-            nucUnitR.rotation.z = -sep * 0.28;
-
-            phosL.scale.setScalar(1.35);
-            phosR.scale.setScalar(1.35);
-
-            const bondVis = Math.max(0, 1 - sep * 2.1);
-            rungBondMat.opacity = bondVis * (0.65 + 0.35 * Math.sin(elapsed * 8 + idx));
-            rungBonds.forEach((b) => {
-              b.visible = bondVis > 0.04;
-              b.scale.set(1, Math.max(0.1, bondVis), 1);
-            });
-          });
+        if (snapImmediate) {
+          modeState.biotech = targetBiotech;
+          modeState.nuc = targetNuc;
         } else {
-          // Dupla Hélice Padrão
-          strand1CoreMat.emissiveIntensity = 0.55;
-          strand1CoreMat.opacity = 0.85;
-          strand1WireMat.opacity = 0.72;
-          strand2Mesh.visible = true;
-          strand2Wire.visible = true;
-          strand2CoreMat.opacity = 0.85;
-          strand2CoreMat.emissive.setHex(0x22d3ee);
-          strand2CoreMat.emissiveIntensity = 0.38;
-          strand2WireMat.color.setHex(0x22d3ee);
-          strand2WireMat.opacity = 0.52;
-
-          rungUnits.forEach(({ nucUnitL, nucUnitR, phosL, phosR, rungBonds, rungBondMat }) => {
-            nucUnitL.position.set(0, 0, 0);
-            nucUnitR.position.set(0, 0, 0);
-            nucUnitL.rotation.set(0, 0, 0);
-            nucUnitR.rotation.set(0, 0, 0);
-            nucUnitR.visible = true;
-            phosL.scale.setScalar(0.85);
-            phosR.scale.setScalar(0.85);
-            rungBondMat.opacity = 0.78;
-            rungBonds.forEach((b) => {
-              b.visible = true;
-              b.scale.set(1, 1, 1);
-            });
-          });
+          const modeLerp = 1 - Math.exp(-8 * dt);
+          modeState.biotech += (targetBiotech - modeState.biotech) * modeLerp;
+          modeState.nuc += (targetNuc - modeState.nuc) * modeLerp;
         }
 
+        const biotechMix = modeState.biotech;
+        const nucMix = modeState.nuc;
+        const rightOpFactor = 1 - biotechMix;
+
+        strand1CoreMat.emissiveIntensity = 0.55 + biotechMix * 0.33 - nucMix * 0.25;
+        strand1CoreMat.opacity = 0.88 + biotechMix * 0.04 - nucMix * 0.72;
+        strand1WireMat.opacity = 0.72 + biotechMix * 0.2 - nucMix * 0.52;
+
+        const s2Op = (0.88 - nucMix * 0.72) * rightOpFactor;
+        strand2Mesh.visible = s2Op > 0.02;
+        strand2Wire.visible = s2Op > 0.02;
+        strand2CoreMat.opacity = s2Op;
+        strand2WireMat.opacity = (0.52 - nucMix * 0.32) * rightOpFactor;
+
+        const isTransitioning =
+          Math.abs(targetBiotech - biotechMix) > 0.002 || Math.abs(targetNuc - nucMix) > 0.002;
+        const modeKey = `${focusRef.current}:${biotechMix.toFixed(3)}:${nucMix.toFixed(3)}`;
+        if (isTransitioning || focusRef.current === 'nucleotides' || modeKey !== lastModeKey || snapImmediate) {
+          applyRungInstances(elapsed, biotechMix, nucMix, modeKey !== lastModeKey || snapImmediate);
+          lastModeKey = modeKey;
+        }
+
+        if (activeMotion) {
+          const scrollImpulse = scrollInertiaRef.current.velocity;
+          scrollInertiaRef.current.velocity *= Math.pow(0.91, dt * 60);
+
+          if (!dragRef.current.active) {
+            dragRef.current.rotY += dt * 0.48 * speedRef.current + scrollImpulse + dragRef.current.velY * (dt * 60);
+            dragRef.current.rotX = Math.max(-0.55, Math.min(0.55, dragRef.current.rotX + dragRef.current.velX * (dt * 60)));
+            dragRef.current.velX *= Math.pow(0.9, dt * 60);
+            dragRef.current.velY *= Math.pow(0.92, dt * 60);
+          }
+
+          const pLerp = 1 - Math.exp(-3.8 * dt);
+          parallaxRef.current.curX += (parallaxRef.current.targetX - parallaxRef.current.curX) * pLerp;
+          parallaxRef.current.curY += (parallaxRef.current.targetY - parallaxRef.current.curY) * pLerp;
+
+          dnaGroup.position.y = Math.sin(elapsed * 0.9) * 0.12 - scrollImpulse * 2.4;
+          scanRing.position.y = Math.sin(elapsed * 0.85) * 4.1;
+          scanRingMat.opacity = speedRef.current === 0 ? 0.22 : 0.42 + Math.sin(elapsed * 2.4) * 0.12;
+          particles.rotation.y -= dt * 0.08 * (speedRef.current || 0.25);
+        } else {
+          dnaGroup.position.y = 0;
+          scanRing.position.y = 0;
+          scanRingMat.opacity = 0.28;
+        }
+
+        dnaGroup.rotation.y = dragRef.current.rotY + parallaxRef.current.curX * (activeMotion ? 0.14 : 0);
+        dnaGroup.rotation.x = dragRef.current.rotX - parallaxRef.current.curY * (activeMotion ? 0.09 : 0);
+        dnaGroup.rotation.z = parallaxRef.current.curX * (activeMotion ? -0.05 : 0);
+
+        camera.position.x = activeMotion ? parallaxRef.current.curX * 0.35 : 0;
+        camera.position.y = activeMotion ? -parallaxRef.current.curY * 0.25 : 0;
+        camera.lookAt(0, 0, 0);
+      };
+
+      const renderStaticFrame = () => {
+        if (isDisposed || isContextLost || !renderer) return;
+        updateVisualModeAndScene(0.016, true);
         renderer.render(scene, camera);
       };
-      animate();
+
+      const shouldRunLoop = () => !isDisposed && !isContextLost && isInViewport && isTabVisible && !prefersReducedMotion;
+
+      const animate = (now) => {
+        if (!shouldRunLoop()) {
+          animId = 0;
+          return;
+        }
+        animId = requestAnimationFrame(animate);
+        const rawDt = Math.max(0, (now - prevTime) / 1000);
+        prevTime = now;
+        const dt = Math.min(rawDt, 0.05);
+        elapsed += dt;
+        updateVisualModeAndScene(dt, false);
+        renderer.render(scene, camera);
+      };
+
+      const ensureRunning = () => {
+        if (isDisposed || isContextLost) return;
+        if (prefersReducedMotion) {
+          renderStaticFrame();
+          return;
+        }
+        if (shouldRunLoop() && !animId) {
+          prevTime = performance.now();
+          animId = requestAnimationFrame(animate);
+        }
+      };
+
+      requestDrawRef.current = () => {
+        if (prefersReducedMotion) renderStaticFrame();
+        else ensureRunning();
+      };
+
+      onVisibilityChange = () => {
+        isTabVisible = !document.hidden;
+        if (!isTabVisible && animId) {
+          cancelAnimationFrame(animId);
+          animId = 0;
+        } else if (isTabVisible) {
+          ensureRunning();
+        }
+      };
+      document.addEventListener('visibilitychange', onVisibilityChange);
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        intersectionObserver = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0];
+            isInViewport = !entry || entry.isIntersecting;
+            if (!isInViewport && animId) {
+              cancelAnimationFrame(animId);
+              animId = 0;
+            } else if (isInViewport) {
+              ensureRunning();
+            }
+          },
+          { threshold: 0.02 }
+        );
+        intersectionObserver.observe(container);
+      }
+
+      onMotionChange = (ev) => {
+        prefersReducedMotion = !!ev.matches;
+        if (prefersReducedMotion && animId) {
+          cancelAnimationFrame(animId);
+          animId = 0;
+          renderStaticFrame();
+        } else {
+          ensureRunning();
+        }
+      };
+      if (motionQuery && motionQuery.addEventListener) {
+        motionQuery.addEventListener('change', onMotionChange);
+      }
+
+      onContextLost = (e) => {
+        e.preventDefault();
+        isContextLost = true;
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = 0;
+        }
+      };
+      onContextRestored = () => {
+        isContextLost = false;
+        ensureRunning();
+      };
+      renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
+
+      // Render inicial imediato (inclusive em prefers-reduced-motion)
+      applyRungInstances(0, 0, 0, true);
+      lastModeKey = `${focusRef.current}:0.000:0.000`;
+      ensureRunning();
 
       return () => {
-        cancelAnimationFrame(animId);
+        isDisposed = true;
         window.removeEventListener('resize', handleResize);
-        disposables.forEach((d) => d && d.dispose && d.dispose());
-        if (renderer && renderer.dispose) renderer.dispose();
+        cleanupResources();
       };
     } catch (err) {
+      isDisposed = true;
+      cleanupResources();
       setWebglError(true);
       setRenderEngine('css3d');
     }
   }, [renderEngine]);
 
   const onPointerDown = (e) => {
+    if (e.currentTarget && e.currentTarget.setPointerCapture) {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch (_) {}
+    }
     dragRef.current.active = true;
     dragRef.current.lastX = e.clientX;
     dragRef.current.lastY = e.clientY;
@@ -2035,13 +2379,21 @@ function DNA3DViewer() {
     const stepX = dy * 0.007;
     dragRef.current.rotY += stepY;
     dragRef.current.rotX = Math.max(-0.55, Math.min(0.55, dragRef.current.rotX + stepX));
-    dragRef.current.velY = stepY * 0.45;
-    dragRef.current.velX = stepX * 0.45;
+    dragRef.current.velY = stepY * 0.25;
+    dragRef.current.velX = stepX * 0.25;
     dragRef.current.lastX = e.clientX;
     dragRef.current.lastY = e.clientY;
+    if (requestDrawRef.current) requestDrawRef.current();
   };
 
-  const onPointerUp = () => {
+  const onPointerUp = (e) => {
+    if (e && e.currentTarget && e.currentTarget.releasePointerCapture && e.pointerId !== undefined) {
+      try {
+        if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch (_) {}
+    }
     dragRef.current.active = false;
   };
 
@@ -2090,6 +2442,7 @@ function DNA3DViewer() {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
         onPointerLeave={onPointerUp}
         role="region"
         aria-label="Visualização interativa da dupla hélice de DNA em 3D. Arraste para rotacionar."
@@ -2405,7 +2758,7 @@ function Module1DNAView({ onSelectModule }) {
           </div>
 
           <p className="text-sm sm:text-base font-sans text-zinc-300 leading-relaxed max-w-[62ch]">
-            Bem-vindo à plataforma interativa da <strong className="text-white font-semibold">Extensão Biotecnologia Vermelha</strong>. Neste primeiro módulo, explore a estrutura tridimensional da dupla hélice, veja como os <strong className="text-yellow-400 font-medium">nucleotídeos livres se unem e se separam</strong> e compreenda a base química que conecta a medicina diagnóstica à perícia forense.
+            Plataforma educacional da <strong className="text-white font-semibold">Extensão Biotecnologia Vermelha (UFPA)</strong>. Manipule a dupla hélice em 3D, observe como os <strong className="text-yellow-400 font-medium">nucleotídeos se pareiam e se separam</strong> e revise a química básica do DNA.
           </p>
 
           {/* Roteiro de Navegação Rápida */}
@@ -2494,7 +2847,7 @@ function Module1DNAView({ onSelectModule }) {
             ROTEIRO DE LEITURA
           </span>
           <span className="text-xs sm:text-sm font-sans text-zinc-300">
-            Siga os cards ilustrados na ordem numérica (<strong className="text-yellow-400">PASSO 01 → PASSO 04</strong>) para compreender a arquitetura molecular do DNA.
+            Leia os 4 cards na ordem (<strong className="text-yellow-400">PASSO 01 → PASSO 04</strong>): da localização do DNA na célula até as regras de pareamento das bases.
           </span>
         </div>
         <span className="text-[11px] font-mono text-zinc-500 uppercase">4 CAIXINHAS ILUSTRADAS</span>
@@ -2688,7 +3041,7 @@ function Module3ForenseView() {
     >
       <SectionHeader
         eyebrow="Módulo 03 // Perícia Criminal & Identificação"
-        title="Genética Forense: O DNA como Testemunha Científica"
+        title="Genética Forense: O DNA como Evidência Científica"
         accent="cyan"
         subtitle="Veja como vestígios biológicos microscópicos são transformados em provas técnicas para solucionar crimes, realizar testes de paternidade por marcadores STR e identificar pessoas desaparecidas."
       />
@@ -3006,7 +3359,7 @@ function LaboratoryPipelineStepper({ onCompletePipeline }) {
         eyebrow="Módulo 04 // Missão Laboratório (Protocolo Pericial & Clínico)"
         title="O Passo a Passo do Laboratório (5 Fases)"
         accent="yellow"
-        subtitle="Execute cada fase do protocolo tático — Coleta, Extração, PCR, Análise e Comparação — para processar a amostra biológica e emitir o laudo técnico."
+        subtitle="Execute as 5 fases do protocolo laboratorial (Coleta, Extração, PCR, Análise e Comparação) para processar a amostra biológica e emitir o laudo técnico."
       />
 
       {/* Scenario Context Toggle + Progress */}
@@ -3060,7 +3413,7 @@ function LaboratoryPipelineStepper({ onCompletePipeline }) {
             ECOSSISTEMA 3D
           </span>
           <span className="text-xs sm:text-sm font-sans text-zinc-200">
-            Quer executar essas mesmas 5 fases (Coleta, Extração, PCR, Eletroforese e Match STR) em uma <strong className="text-emerald-300">bancada 3D imersiva</strong>?
+            Quer executar essas mesmas 5 fases (Coleta, Extração, PCR, Eletroforese e Match STR) em uma <strong className="text-emerald-300">bancada 3D interativa</strong>?
           </span>
         </div>
         <span className="px-3.5 py-2 bg-emerald-400 group-hover:bg-emerald-300 text-black font-mono text-[11px] font-bold uppercase tracking-[0.1em] shrink-0 text-center">
@@ -3160,7 +3513,7 @@ function LaboratoryPipelineStepper({ onCompletePipeline }) {
                 data-testid="pipeline-execute-btn"
                 onClick={runSimulation}
                 disabled={simRunning}
-                className={`px-5 py-3 font-mono uppercase font-bold text-xs tracking-[0.1em] border transition-all flex items-center gap-2 active:scale-[0.98] ${
+                className={`px-5 py-3 font-mono uppercase font-bold text-xs tracking-[0.1em] border transition-[transform,opacity,background-color,border-color,color] flex items-center gap-2 active:scale-[0.98] ${
                   simRunning
                     ? 'bg-black border-yellow-400 text-yellow-400 cursor-wait'
                     : 'bg-yellow-400 border-yellow-400 text-black hover:bg-yellow-300'
@@ -3771,9 +4124,9 @@ function LaboratoryPipelineStepper({ onCompletePipeline }) {
             {/* STAGE 5: COMPARAÇÃO (Sistema Único de Coordenadas SVG 560x220 com Alinhamento 100% Exato das Linhas de Match) */}
             {step.id === 'comparacao' && (
               <div className="relative z-10 flex-1 flex flex-col justify-center py-1">
-                <div className="relative bg-zinc-950 border border-zinc-800 p-2 sm:p-3">
+                <div className="relative bg-zinc-950 border border-zinc-800 p-2 sm:p-3 overflow-hidden">
                   {simRunning && (
-                    <div className="animate-scan absolute inset-x-0 h-0.5 bg-yellow-400 z-20"></div>
+                    <div className="animate-scan absolute inset-0 pointer-events-none z-20"></div>
                   )}
 
                   <svg
@@ -4122,7 +4475,7 @@ function MolecularPairingLab({ onCompleteMission }) {
         <div className="bg-black border border-zinc-800 p-3 sm:p-6">
           <div className="w-full">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 mb-3">
-              <span className="text-yellow-400 font-semibold tracking-[0.1em]">3&apos; — FITA MOLDE (8 ALVOS VISÍVEIS) — 5&apos;</span>
+              <span className="text-yellow-400 font-semibold tracking-[0.1em]">3&apos; · FITA MOLDE (8 ALVOS) · 5&apos;</span>
               <span className="font-sans text-zinc-400 text-xs">{mission.description}</span>
             </div>
 
@@ -4223,7 +4576,7 @@ function MolecularPairingLab({ onCompleteMission }) {
                       aria-label={`Posição ${idx + 1}: Fita molde ${info.name}. ${
                         pairedBase ? `Pareado com ${BASE_INFO[pairedBase].name}` : 'Aguardando nucleotídeo complementar'
                       }`}
-                      className={`w-full min-h-[64px] sm:min-h-[74px] border flex flex-col items-center justify-center transition-all ${
+                      className={`w-full min-h-[64px] sm:min-h-[74px] border flex flex-col items-center justify-center transition-[transform,opacity,background-color,border-color,color] ${
                         pairedBase
                           ? 'bg-yellow-400/[0.1] border-yellow-400 text-yellow-400 animate-tactical-in'
                           : isError
@@ -4265,7 +4618,7 @@ function MolecularPairingLab({ onCompleteMission }) {
               ></div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-zinc-500 mt-2">
-              <span className="text-zinc-300">5&apos; — FITA COMPLEMENTAR SINTETIZADA — 3&apos;</span>
+              <span className="text-zinc-300">5&apos; · FITA COMPLEMENTAR SINTETIZADA · 3&apos;</span>
               <span>TOQUE OU PRESSIONE A, T, C, G PARA PAREAR</span>
             </div>
           </div>
@@ -4294,7 +4647,7 @@ function MolecularPairingLab({ onCompleteMission }) {
                       soundEngine.playClick();
                     }}
                     onClick={() => attemptPair(activeSlot, b)}
-                    className="group bg-black hover:bg-zinc-900/90 hover:border-yellow-400 p-3 sm:p-4 border border-zinc-800 cursor-pointer transition-all flex items-center gap-2.5 sm:gap-3 text-left active:scale-[0.98]"
+                    className="group bg-black hover:bg-zinc-900/90 hover:border-yellow-400 p-3 sm:p-4 border border-zinc-800 cursor-pointer transition-[transform,background-color,border-color,color] flex items-center gap-2.5 sm:gap-3 text-left active:scale-[0.98]"
                   >
                     <NucleotideShapeIcon base={b} size={34} />
                     <div>
@@ -5128,7 +5481,7 @@ function GeneticMemoryGame({ onWinGame }) {
     setIsLocked(false);
     setElapsedSec(0);
     setHasStarted(false);
-    setLastMatchExplanation('Quadro reembaralhado! Conecte todos os pares lógicos com precisão pericial.');
+    setLastMatchExplanation('Cartas embaralhadas. Conecte todos os pares correspondentes.');
   };
 
   const handleCardClick = (idx) => {
@@ -5153,7 +5506,7 @@ function GeneticMemoryGame({ onWinGame }) {
         setMatchedPairIds(updatedMatches);
         setFlippedIndices([]);
         setLastMatchExplanation(
-          `✓ Par Lógico Formado: ${firstCard.label} ↔ ${secondCard.label} — ${firstCard.explanation}`
+          `✓ Par encontrado: ${firstCard.label} ↔ ${secondCard.label}. ${firstCard.explanation}`
         );
         if (updatedMatches.length === pairCount) {
           soundEngine.playVictory();
@@ -5263,7 +5616,7 @@ function GeneticMemoryGame({ onWinGame }) {
                 data-pair-id={card.pairId}
                 data-matched={isMatched ? 'true' : 'false'}
                 onClick={() => handleCardClick(idx)}
-                aria-label={isFlipped ? `${card.label} — ${card.tag}` : `Evidência fechada número ${idx + 1}`}
+                aria-label={isFlipped ? `${card.label}: ${card.tag}` : `Evidência fechada número ${idx + 1}`}
                 aria-pressed={isFlipped}
                 className="perspective-1000 h-[256px] sm:h-[296px] w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black group"
               >
@@ -5370,7 +5723,7 @@ function GeneticMemoryGame({ onWinGame }) {
                   ★ CASO SOLUCIONADO // CONEXÕES PERICIAIS VALIDADAS
                 </span>
                 <h3 className="text-xl sm:text-2xl font-display font-semibold text-zinc-100 mb-1">
-                  <ScrambleText text={`Todas as ${pairCount} conexões do quadro foram desvendadas`} />
+                  <ScrambleText text={`Todos os ${pairCount} pares do quadro foram encontrados`} />
                 </h3>
                 <p className="text-sm font-sans text-zinc-400 leading-relaxed max-w-[68ch] tabular-nums">
                   Em <strong className="text-yellow-400">{moves} movimentos</strong> ({elapsedSec}s • Precisão de{' '}
@@ -5518,7 +5871,7 @@ function TrueOrFalseQuizGame({ onCompleteQuiz }) {
               data-testid="quiz-btn-true"
               disabled={selectedAnswer !== null}
               onClick={() => handleAnswer(true)}
-              className={`p-5 border font-mono text-sm sm:text-base font-bold uppercase tracking-[0.12em] transition-all flex items-center justify-center gap-3 ${
+              className={`p-5 border font-mono text-sm sm:text-base font-bold uppercase tracking-[0.12em] transition-[transform,opacity,background-color,border-color,color] flex items-center justify-center gap-3 ${
                 selectedAnswer === null
                   ? 'bg-black border-zinc-700 text-emerald-400 hover:bg-emerald-500/10 hover:border-emerald-400 active:scale-[0.99]'
                   : question.isTrue === true
@@ -5537,7 +5890,7 @@ function TrueOrFalseQuizGame({ onCompleteQuiz }) {
               data-testid="quiz-btn-false"
               disabled={selectedAnswer !== null}
               onClick={() => handleAnswer(false)}
-              className={`p-5 border font-mono text-sm sm:text-base font-bold uppercase tracking-[0.12em] transition-all flex items-center justify-center gap-3 ${
+              className={`p-5 border font-mono text-sm sm:text-base font-bold uppercase tracking-[0.12em] transition-[transform,opacity,background-color,border-color,color] flex items-center justify-center gap-3 ${
                 selectedAnswer === null
                   ? 'bg-black border-zinc-700 text-rose-400 hover:bg-rose-500/10 hover:border-rose-400 active:scale-[0.99]'
                   : question.isTrue === false
@@ -5599,8 +5952,8 @@ function TrueOrFalseQuizGame({ onCompleteQuiz }) {
           </h4>
           <p className="text-sm font-sans text-zinc-400 max-w-xl mx-auto">
             {accuracyPct >= 75
-              ? 'Excelente desempenho! Você domina os fundamentos de estrutura do DNA, Biotecnologia Vermelha, PCR, Eletroforese e Genética Forense.'
-              : 'Bom treino! Revise as explicações científicas dos módulos e jogue novamente para alcançar 100% de precisão pericial.'}
+              ? 'Ótimo resultado! Você acertou a maioria das questões sobre estrutura do DNA, Biotecnologia Vermelha, PCR, eletroforese e genética forense.'
+              : 'Bom treino! Revise os módulos e jogue novamente para aumentar seus acertos.'}
           </p>
           <div className="pt-2">
             <button
@@ -5658,7 +6011,7 @@ function GamesHubModule({ badges, onCompletePairing, onWinMemory, onCompleteQuiz
         eyebrow="Módulo 05 // Desafios Interativos & Gamificação"
         title="Jogos: Treinamento Prático em Biotecnologia e Perícia"
         accent="green"
-        subtitle="Selecione um dos 3 desafios interativos abaixo para testar suas habilidades: construa uma fita complementar de DNA, conecte pares no Jogo da Memória ou responda ao Quiz de Verdadeiro ou Falso."
+        subtitle="Escolha um dos 3 desafios abaixo: montagem da fita complementar, jogo da memória ou quiz de verdadeiro ou falso."
       />
 
       {/* Seletor de Jogos (3 Cards de Escolha) */}
@@ -5676,7 +6029,7 @@ function GamesHubModule({ badges, onCompletePairing, onWinMemory, onCompleteQuiz
                 soundEngine.playClick();
                 setActiveGame(g.id);
               }}
-              className={`p-4 border text-left transition-all relative overflow-hidden ${
+              className={`p-4 border text-left transition-[background-color,border-color,color] relative overflow-hidden ${
                 isSelected
                   ? 'bg-zinc-950 border-yellow-400 text-zinc-100 ring-1 ring-yellow-400/40'
                   : 'bg-black border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
@@ -5730,7 +6083,7 @@ function GamesHubModule({ badges, onCompletePairing, onWinMemory, onCompleteQuiz
               EXP 07 • CASOS GENÉTICOS RÁPIDOS EM 3D
             </span>
             <p className="text-xs sm:text-sm font-sans text-zinc-200 leading-relaxed">
-              <strong className="text-purple-300">DNA Forense 3D — Mistérios Genéticos:</strong> Compare alelos STR, cromossomos X/Y e sequências mtDNA de 12 bases em 9 casos rápidos com hélice 3D reativa.
+              <strong className="text-purple-300">DNA Forense 3D (Mistérios Genéticos):</strong> Compare alelos STR, cromossomos X/Y e sequências mtDNA de 12 bases em 9 casos rápidos com hélice 3D reativa.
             </p>
           </div>
           <span className="px-3.5 py-2 bg-purple-400 group-hover:bg-purple-300 text-black font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-center">
@@ -5747,7 +6100,7 @@ function GamesHubModule({ badges, onCompletePairing, onWinMemory, onCompleteQuiz
               EXP 08 • ARCADE DE SÍNTESE 5′→3′
             </span>
             <p className="text-xs sm:text-sm font-sans text-zinc-200 leading-relaxed">
-              <strong className="text-pink-300">DNA Snake — Síntese de Fita:</strong> Guie a DNA polimerase, capture bases A, T, C e G em sequência e forme pares complementares para combos multiplicadores.
+              <strong className="text-pink-300">DNA Snake (Síntese de Fita):</strong> Guie a DNA polimerase, capture bases A, T, C e G em sequência e forme pares complementares para combos multiplicadores.
             </p>
           </div>
           <span className="px-3.5 py-2 bg-pink-400 group-hover:bg-pink-300 text-black font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-center">
@@ -5823,7 +6176,7 @@ function SolvedCasesCarousel() {
         eyebrow="Módulo 06 // Casos Solucionados (Aplicações Reais)"
         title="Casos Solucionados: Dossiês Confidenciais"
         accent="cyan"
-        subtitle="Explore casos reais de Medicina Diagnóstica (Biotecnologia Vermelha) e Perícia Criminal (Genética Forense). Clique em qualquer pasta abaixo para exibir o laudo completo imediatamente em tela."
+        subtitle="Casos de diagnóstico molecular (Biotecnologia Vermelha) e perícia criminal (Genética Forense). Selecione uma pasta abaixo para abrir o laudo completo."
       />
 
       {/* Filter & Carousel Controls */}
@@ -5894,7 +6247,7 @@ function SolvedCasesCarousel() {
                 {currentCase.domain.toUpperCase()} // <ScrambleText text={currentCase.code} />
               </span>
               <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-[0.14em] px-2 py-0.5 bg-black border border-emerald-500/40">
-                ● LAUDO EM EXIBIÇÃO IMEDIATA
+                ● LAUDO ABERTO
               </span>
             </div>
 
@@ -5977,7 +6330,7 @@ function SolvedCasesCarousel() {
                 setDossierOpen(true);
                 setTimeout(() => focusDossierIntoView(), 40);
               }}
-              className={`text-left p-5 border transition-all relative overflow-hidden group ${
+              className={`text-left p-5 border transition-[background-color,border-color,color] relative overflow-hidden group ${
                 isSelected
                   ? 'bg-zinc-950 border-yellow-400 ring-1 ring-yellow-400/40'
                   : 'bg-black border-zinc-800 hover:border-zinc-600'
@@ -6014,7 +6367,7 @@ function SolvedCasesCarousel() {
 
               <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] font-mono">
                 <span className={isSelected ? 'text-yellow-400 font-bold' : 'text-zinc-400 group-hover:text-yellow-400'}>
-                  {isSelected ? 'PASTA ABERTA NO TOPO ▲' : 'LER LAUDO COMPLETO AGORA →'}
+                  {isSelected ? 'PASTA ABERTA ▲' : 'ABRIR LAUDO →'}
                 </span>
                 <span className="text-zinc-200 font-semibold tabular-nums">{Object.values(item.metrics)[1]}</span>
               </div>
@@ -6072,7 +6425,7 @@ function PosterModal({ open, onClose }) {
               Universidade Federal do Pará (UFPA) • ICB • FABIOTEC
             </span>
             <h3 className="text-lg sm:text-xl font-display font-semibold text-zinc-100 mt-1">
-              Extensão Biotecnologia Vermelha — Pôster Oficial
+              Extensão Biotecnologia Vermelha: Pôster Oficial
             </h3>
           </div>
           <button
@@ -6088,20 +6441,50 @@ function PosterModal({ open, onClose }) {
         <div className="overflow-hidden border border-zinc-800 bg-black mb-5 flex justify-center">
           <img
             src={POSTER_IMAGE_PATH}
-            alt="Pôster acadêmico Extensão Biotecnologia Vermelha - DNA e Diagnóstico da UFPA FABIOTEC"
+            alt="Pôster acadêmico atualizado Extensão Biotecnologia Vermelha - DNA e Diagnóstico da UFPA FABIOTEC"
             className="max-h-[60vh] w-auto object-contain"
           />
+        </div>
+
+        <div className="flex flex-wrap gap-2 mb-5">
+          <a
+            href={POSTER_PDF_PATH}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="poster-pdf-link"
+            className="px-3.5 py-2 bg-yellow-400 hover:bg-yellow-300 text-black text-xs font-mono font-bold uppercase tracking-[0.08em] transition-colors"
+          >
+            ABRIR / BAIXAR PDF ↗
+          </a>
+          <a
+            href="./banner.html"
+            className="px-3.5 py-2 bg-zinc-900 hover:border-rose-400 hover:text-rose-300 border border-rose-500/40 text-rose-300 text-xs font-mono font-bold uppercase tracking-[0.08em] transition-colors"
+          >
+            VER BANNER 3D ◈
+          </a>
+          <a
+            href="./referencias.html"
+            className="px-3.5 py-2 bg-zinc-900 hover:border-yellow-400 hover:text-yellow-400 border border-zinc-700 text-zinc-200 text-xs font-mono font-bold uppercase tracking-[0.08em] transition-colors"
+          >
+            REFERÊNCIAS (ABNT) ↗
+          </a>
         </div>
 
         <div className="text-xs font-sans text-zinc-300 space-y-2 leading-relaxed">
           <p>
             <strong className="font-mono text-yellow-400 uppercase tracking-[0.08em] mr-1">
-              Extensão Biotecnologia Vermelha — Autores:
+              Objetivo da Extensão:
+            </strong>{' '}
+            O projeto de extensão Biotecnologia Vermelha leva a genética às escolas, mostrando como técnicas laboratoriais, como a PCR, são usadas na medicina para investigar condições de saúde.
+          </p>
+          <p>
+            <strong className="font-mono text-yellow-400 uppercase tracking-[0.08em] mr-1">
+              Extensão Biotecnologia Vermelha (Autores):
             </strong>{' '}
             Hanna Gabrielle Tavares Favacho, Jéssica Larissa Valle de Souza, Julliany Christinny Girard Carneiro, Kayllane Cristine Bezerra Carvalho, Maria Kailane da Silva de Souza e Richard Wesley da Silva Barbosa.
           </p>
           <p className="text-zinc-500 font-mono text-[11px]">
-            Referências: National Human Genome Research Institute (NHGRI), National Institute of Justice (NIJ) e Nelson &amp; Cox — Princípios de Bioquímica de Lehninger.
+            Referências: Decanine (2016) • Melo et al. (2010) • Scheid et al. (2005) • Valones et al. (2009) • Fiocruz • Lehninger (2014).
           </p>
         </div>
       </div>
@@ -6249,7 +6632,7 @@ function ModulePaginationFooter({ activeModule, onSelectModule }) {
                 type="button"
                 aria-label={`Ir para ${m.title}`}
                 onClick={() => onSelectModule(m.id)}
-                className={`h-2 transition-all ${
+                className={`h-2 transition-[width,background-color] duration-200 ${
                   m.id === activeModule
                     ? 'w-8 bg-yellow-400'
                     : m.id < activeModule
@@ -6380,7 +6763,7 @@ function EcosystemShowcaseSection() {
               Ambientes 3D, Laboratório &amp; Experiências Especiais
             </h2>
             <p className="text-xs sm:text-sm font-sans text-zinc-400 mt-1.5 max-w-[68ch]">
-              Navegue livremente por todo o ecossistema da extensão: cada página possui barra flutuante integrada para voltar ao portal principal ou saltar diretamente para qualquer outra experiência.
+              Cada página da extensão inclui uma barra flutuante para voltar ao portal principal ou abrir outro ambiente diretamente.
             </p>
           </div>
           <button
@@ -6398,7 +6781,7 @@ function EcosystemShowcaseSection() {
               key={app.id}
               href={app.href}
               data-testid={`eco-card-${app.id}`}
-              className={`group relative bg-black border border-zinc-800 ${app.accentBorder} p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5`}
+              className={`group relative bg-black border border-zinc-800 ${app.accentBorder} p-4 sm:p-5 flex flex-col justify-between gap-4 transition-[transform,border-color,background-color] hover:-translate-y-0.5`}
             >
               <span className={`absolute top-0 inset-x-0 h-0.5 ${app.accentBar} opacity-75 group-hover:opacity-100`} aria-hidden="true"></span>
               <div className="space-y-3">
@@ -6796,7 +7179,7 @@ export default function App() {
               Extensão Biotecnologia Vermelha • UFPA • ICB • FABIOTEC
             </div>
             <p className="text-xs font-sans text-zinc-400 leading-relaxed max-w-[65ch]">
-              Projeto de Extensão Universitária <strong className="text-zinc-200 font-medium">Biotecnologia Vermelha: DNA e Diagnóstico</strong> — Equipe: Hanna Gabrielle Tavares Favacho, Jéssica Larissa Valle de Souza, Julliany Christinny Girard Carneiro, Kayllane Cristine Bezerra Carvalho, Maria Kailane da Silva de Souza e Richard Wesley da Silva Barbosa.
+              Projeto de Extensão Universitária <strong className="text-zinc-200 font-medium">Biotecnologia Vermelha: DNA e Diagnóstico</strong>. Equipe: Hanna Gabrielle Tavares Favacho, Jéssica Larissa Valle de Souza, Julliany Christinny Girard Carneiro, Kayllane Cristine Bezerra Carvalho, Maria Kailane da Silva de Souza e Richard Wesley da Silva Barbosa.
             </p>
           </div>
           <div className="md:text-right space-y-3">

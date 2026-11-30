@@ -19,7 +19,7 @@
       categoryLabel: 'Plataforma Central',
       accent: '#FACC15',
       description:
-        'Plataforma completa em 6 módulos: DNA, Diagnóstico de Doenças, Genética Forense, Missão Laboratório, Jogos e Casos Solucionados.',
+        'Página inicial com 6 módulos: estrutura do DNA, diagnóstico de doenças, genética forense, laboratório, jogos e casos resolvidos.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>',
     },
@@ -33,7 +33,7 @@
       categoryLabel: 'Visualizador 3D',
       accent: '#22D3EE',
       description:
-        'Molécula B-DNA tridimensional interativa com modos Montada e Explodida, filtros por nucleotídeo e ligações de hidrogênio.',
+        'Modelo 3D da molécula de B-DNA com visão montada e explodida, filtros por nucleotídeo e destaque das ligações de hidrogênio.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4c4 0 4 16 8 16s4-16 8-16"/><path d="M4 20c4 0 4-16 8-16s4 16 8 16"/><line x1="7" y1="8.5" x2="17" y2="8.5"/><line x1="7" y1="15.5" x2="17" y2="15.5"/></svg>',
     },
@@ -41,13 +41,13 @@
       id: 'pcr',
       file: 'pcr.html',
       code: 'EXP 02',
-      title: 'BioForense 3D — Lab PCR',
+      title: 'BioForense 3D: Lab PCR',
       shortTitle: 'Lab PCR 3D',
       category: '3d',
       categoryLabel: 'Laboratório 3D',
       accent: '#34D399',
       description:
-        'Bancada forense 3D interativa com 5 estações: Coleta, Extração, Termociclador PCR, Eletroforese em Gel e Comparação STR.',
+        'Bancada 3D com 5 etapas de perícia: coleta, extração, termociclador PCR, eletroforese em gel e comparação de perfis STR.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg>',
     },
@@ -61,7 +61,7 @@
       categoryLabel: 'Exposição 3D',
       accent: '#F43F5E',
       description:
-        'Pôster acadêmico roll-up da UFPA em 3D com introdução cinematográfica de DNA, foco por seção e controle de abertura da lona.',
+        'Pôster roll-up da UFPA em 3D com abertura da lona, animação inicial do DNA e zoom por seção.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="1.5"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M12 18v3"/><path d="M8 21h8"/></svg>',
     },
@@ -73,9 +73,9 @@
       shortTitle: 'Folder 3D',
       category: '3d',
       categoryLabel: 'Material 3D',
-      accent: '#4ADE80',
+      accent: '#E11D48',
       description:
-        'Folheto tridimensional dobrável frente e verso com controle contínuo de dobradura, giro 360° e personalização de artes.',
+        'Folheto dobrável da UFPA ("Diagnóstico Genético: O Poder do DNA") em 3D, frente e verso, com download do PDF.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>',
     },
@@ -89,7 +89,7 @@
       categoryLabel: 'Jogo Investigativo',
       accent: '#F59E0B',
       description:
-        'Jogo de investigação criminal com dossiês completos, interrogatórios, evidências forenses, linha do tempo e quadro de acusação.',
+        'Jogo de investigação criminal com dossiês, interrogatórios, evidências forenses, linha do tempo e quadro para montar a acusação.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
     },
@@ -103,7 +103,7 @@
       categoryLabel: 'Arte Generativa',
       accent: '#38BDF8',
       description:
-        'Experiência visual generativa em arte ASCII em tempo real com neve reativa e vila natalina 2D — dizem que há algo suspeito com a estrela...',
+        'Vila natalina em arte ASCII com neve que reage ao movimento. Dizem que há algo estranho com a estrela.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.2 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>',
     },
@@ -111,13 +111,13 @@
       id: 'qeop',
       file: 'qeop.html',
       code: 'EXP 07',
-      title: 'DNA Forense 3D — Mistérios Genéticos',
+      title: 'DNA Forense 3D: Mistérios Genéticos',
       shortTitle: 'Mistérios DNA',
       category: 'interativo',
       categoryLabel: 'Jogo Forense 3D',
       accent: '#C084FC',
       description:
-        'Desvende 9 mistérios genéticos reais (STR autossômico, cromossomos X/Y, DNA felino e mtDNA de 12 bases) sobre cena 3D UV-violeta reativa.',
+        'Resolva 9 casos genéticos (STR autossômico, cromossomos X/Y, DNA felino e mtDNA de 12 bases) em um cenário 3D com luz UV.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5l-4.5 9A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.8-3L14 8V3"/><circle cx="12" cy="14" r="2"/></svg>',
     },
@@ -125,15 +125,43 @@
       id: 'dna-snake',
       file: 'dna-snake.html',
       code: 'EXP 08',
-      title: 'DNA Snake — Síntese de Fita',
+      title: 'DNA Snake: Síntese de Fita',
       shortTitle: 'DNA Snake',
       category: 'interativo',
       categoryLabel: 'Jogo Arcade DNA',
       accent: '#DB2777',
       description:
-        'Jogo arcade biomolecular de síntese de fita 5′→3′: capture nucleotídeos livres (A, T, C, G) e encadeie pares complementares para multiplicar o combo.',
+        'Jogo no estilo snake sobre síntese de fita 5′ para 3′: colete nucleotídeos (A, T, C, G) e pareie as bases complementares para aumentar a pontuação.',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h9a3.5 3.5 0 0 0 0-7h-2a3.5 3.5 0 0 1 0-7h7"/><circle cx="19" cy="4" r="1.5" fill="currentColor"/><line x1="8" y1="14.5" x2="12" y2="14.5"/><line x1="12" y1="7.5" x2="16" y2="7.5"/></svg>',
+    },
+    {
+      id: 'pcr-sim',
+      file: 'simula_o_interativa_de_pcr_rea_o_em_cadeia_da_polimerase.html',
+      code: 'EXP 09',
+      title: 'Simulação Interativa de PCR',
+      shortTitle: 'Simulador PCR',
+      category: '3d',
+      categoryLabel: 'Simulador Molecular',
+      accent: '#38BDF8',
+      description:
+        'Simulação em 3D das 3 fases térmicas da PCR (desnaturação a 95 °C, anelamento a 55 °C e extensão a 72 °C) com gráfico da amplificação.',
+      icon:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4-12 12-12 16 0"/><path d="M6 14h12"/><path d="M9 10h6"/><circle cx="12" cy="5" r="1.5" fill="currentColor"/></svg>',
+    },
+    {
+      id: 'dna-rep',
+      file: 'laborat_rio_virtual_3d_replica_o_do_dna.html',
+      code: 'EXP 10',
+      title: 'Laboratório 3D: Replicação do DNA',
+      shortTitle: 'Replicação 3D',
+      category: '3d',
+      categoryLabel: 'Simulador 3D',
+      accent: '#60A5FA',
+      description:
+        'Simulação em 3D das 7 etapas da replicação semiconservativa, mostrando Helicase, Primase, DNA Polimerase III, fita líder, fragmentos de Okazaki e DNA Ligase.',
+      icon:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h7"/><path d="M11 12l8-6"/><path d="M11 12l8 6"/><path d="M6 9v6"/><path d="M14 9.7l1.5 2.1"/><path d="M14 14.3l1.5-2.1"/></svg>',
     },
     {
       id: 'referencias',
@@ -145,7 +173,7 @@
       categoryLabel: 'Bibliografia',
       accent: '#FACC15',
       description:
-        'Fontes científicas bibliográficas (padrão ABNT) do pôster Biotecnologia Vermelha — DNA e Diagnóstico.',
+        'Referências bibliográficas no padrão ABNT usadas no pôster "Biotecnologia Vermelha: DNA e Diagnóstico".',
       icon:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>',
     },
@@ -250,26 +278,26 @@
     },
     'folder.html': {
       colorScheme: 'light',
-      bg: 'rgba(252, 254, 252, 0.88)',
-      border: 'rgba(36, 85, 38, 0.28)',
-      borderHover: 'rgba(36, 85, 38, 0.62)',
-      text: '#143316',
-      textMuted: '#2F5E32',
-      sep: 'rgba(36, 85, 38, 0.18)',
-      pillHover: 'rgba(36, 85, 38, 0.10)',
-      accent: '#245526',
-      accentHover: '#1B411D',
+      bg: 'rgba(253, 251, 251, 0.90)',
+      border: 'rgba(122, 22, 29, 0.28)',
+      borderHover: 'rgba(122, 22, 29, 0.62)',
+      text: '#3A0A0E',
+      textMuted: '#6B2A30',
+      sep: 'rgba(122, 22, 29, 0.18)',
+      pillHover: 'rgba(122, 22, 29, 0.10)',
+      accent: '#7A161D',
+      accentHover: '#5A0F15',
       accentContrast: '#FFFFFF',
-      accentSecondary: '#245526',
+      accentSecondary: '#7A161D',
       chipBg: 'rgba(255, 255, 255, 0.22)',
-      shadow: '0 10px 28px rgba(24, 58, 26, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85)',
-      dialogBg: '#F7FBF7',
+      shadow: '0 10px 28px rgba(74, 12, 17, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85)',
+      dialogBg: '#FDF9F9',
       dialogSurface: '#FFFFFF',
-      dialogSurfaceAlt: '#EAF2EA',
-      dialogBorder: '#C5DBC6',
-      dialogText: '#143316',
-      dialogMuted: '#2F5E32',
-      cardHover: '#EFF6EF',
+      dialogSurfaceAlt: '#F5ECEC',
+      dialogBorder: '#DFC5C8',
+      dialogText: '#3A0A0E',
+      dialogMuted: '#6B2A30',
+      cardHover: '#FAF1F2',
       seenColor: '#185C39',
     },
     'mistery.html': {
@@ -369,6 +397,54 @@
       seenColor: '#15803D',
       backdrop: 'rgba(74, 21, 43, 0.48)',
       cardFootBorder: 'rgba(219, 39, 119, 0.14)',
+    },
+    'simula_o_interativa_de_pcr_rea_o_em_cadeia_da_polimerase.html': {
+      colorScheme: 'dark',
+      bg: 'rgba(8, 15, 30, 0.88)',
+      border: 'rgba(56, 189, 248, 0.38)',
+      borderHover: 'rgba(56, 189, 248, 0.80)',
+      text: '#F1F5F9',
+      textMuted: '#94A3B8',
+      sep: 'rgba(148, 163, 184, 0.20)',
+      pillHover: 'rgba(56, 189, 248, 0.14)',
+      accent: '#38BDF8',
+      accentHover: '#7DD3FC',
+      accentContrast: '#04131D',
+      accentSecondary: '#10B981',
+      chipBg: 'rgba(4, 19, 29, 0.24)',
+      shadow: '0 12px 32px rgba(2, 8, 20, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.08) inset',
+      dialogBg: '#060B16',
+      dialogSurface: '#0D172A',
+      dialogSurfaceAlt: '#050912',
+      dialogBorder: '#1E3A5F',
+      dialogText: '#F1F5F9',
+      dialogMuted: '#94A3B8',
+      cardHover: '#13223B',
+      seenColor: '#34D399',
+    },
+    'laborat_rio_virtual_3d_replica_o_do_dna.html': {
+      colorScheme: 'dark',
+      bg: 'rgba(9, 19, 43, 0.90)',
+      border: 'rgba(96, 165, 250, 0.40)',
+      borderHover: 'rgba(56, 189, 248, 0.82)',
+      text: '#F8FAFC',
+      textMuted: '#94A3B8',
+      sep: 'rgba(148, 163, 184, 0.20)',
+      pillHover: 'rgba(56, 189, 248, 0.14)',
+      accent: '#38BDF8',
+      accentHover: '#7DD3FC',
+      accentContrast: '#04131D',
+      accentSecondary: '#F59E0B',
+      chipBg: 'rgba(4, 19, 29, 0.28)',
+      shadow: '0 12px 32px rgba(2, 6, 23, 0.68), 0 0 0 1px rgba(56, 189, 248, 0.10) inset',
+      dialogBg: '#060D1E',
+      dialogSurface: '#0D1833',
+      dialogSurfaceAlt: '#040915',
+      dialogBorder: '#1E3356',
+      dialogText: '#F8FAFC',
+      dialogMuted: '#94A3B8',
+      cardHover: '#142347',
+      seenColor: '#34D399',
     },
     'referencias.html': {
       colorScheme: 'dark',
@@ -586,7 +662,7 @@
             <p class="eco-card-desc">${p.description}</p>
             <div class="eco-card-foot">
               <span class="eco-status ${isCurrent ? 'is-now' : isVisited ? 'is-seen' : ''}">
-                ${isCurrent ? '● VOCÊ ESTÁ AQUI' : isVisited ? '✓ VISITADO' : 'EXPLORAR'}
+                ${isCurrent ? '● VOCÊ ESTÁ AQUI' : isVisited ? '✓ VISITADO' : 'NÃO VISITADO'}
               </span>
               <span class="eco-arrow">${isCurrent ? 'ATIVO' : 'ABRIR →'}</span>
             </div>
@@ -1347,9 +1423,9 @@
             <div class="eco-head-brand">
               <div class="eco-ufpa-box" aria-hidden="true">UFPA</div>
               <div style="min-width:0;">
-                <div class="eco-eyebrow">ECOSSISTEMA INTERATIVO • BIOTECNOLOGIA VERMELHA</div>
+                <div class="eco-eyebrow">BIOTECNOLOGIA VERMELHA • UFPA</div>
                 <div id="eco-dialog-title" class="eco-title">
-                  Mapa de Experiências — Atual: ${current.title}
+                  Páginas do projeto: ${current.title}
                 </div>
               </div>
             </div>
@@ -1367,10 +1443,10 @@
                 Portal (${ECOSYSTEM_PAGES.filter((p) => p.category === 'portal').length})
               </button>
               <button type="button" class="eco-filter-btn" data-filter-cat="3d" aria-pressed="false">
-                Experiências 3D (${ECOSYSTEM_PAGES.filter((p) => p.category === '3d').length})
+                Modelos 3D (${ECOSYSTEM_PAGES.filter((p) => p.category === '3d').length})
               </button>
               <button type="button" class="eco-filter-btn" data-filter-cat="interativo" aria-pressed="false">
-                Jogos &amp; Arte (${ECOSYSTEM_PAGES.filter((p) => p.category === 'interativo').length})
+                Jogos e arte (${ECOSYSTEM_PAGES.filter((p) => p.category === 'interativo').length})
               </button>
             </div>
 
@@ -1390,7 +1466,7 @@
               <a href="./index.html" class="eco-home-banner">
                 <div>
                   <strong>← Voltar ao Portal Principal</strong>
-                  <span>Acesse os 6 módulos educacionais completos, caixinhas ilustradas, jogos e dossiês da extensão UFPA.</span>
+                  <span>Volte para os 6 módulos de conteúdo, jogos e casos da extensão da UFPA.</span>
                 </div>
                 <span class="eco-home-cta">IR AO PORTAL</span>
               </a>
@@ -1405,7 +1481,7 @@
 
           <div class="eco-foot">
             <div class="eco-progress">
-              EXPLORAÇÃO DA SESSÃO: <strong>${visitedCount}/${ECOSYSTEM_PAGES.length}</strong> AMBIENTES VISITADOS
+              Nesta sessão: <strong>${visitedCount} de ${ECOSYSTEM_PAGES.length}</strong> páginas visitadas
             </div>
             <div>
               Atalhos: <kbd>Alt</kbd>+<kbd>E</kbd> Ecossistema

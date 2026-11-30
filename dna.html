@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070d1a" />
-    <title>Dupla-Hélice de B-DNA 3D — Visualizador Molecular Interativo</title>
+    <title>Dupla-hélice de B-DNA 3D: visualizador molecular interativo</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23070d1a'/><path d='M8 7c5 0 5 18 16 18' stroke='%2322d3ee' stroke-width='2.4' fill='none' stroke-linecap='round'/><path d='M8 25c5 0 5-18 16-18' stroke='%2334d399' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>" />
 
     <!-- Fontes científicas modernas: Space Grotesk + Inter + JetBrains Mono -->
@@ -182,11 +182,13 @@
 
             0%,
             100% {
-                box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45);
+                opacity: 1;
+                transform: scale(1);
             }
 
             50% {
-                box-shadow: 0 0 14px 3px rgba(34, 211, 238, 0.6);
+                opacity: 0.82;
+                transform: scale(1.03);
             }
         }
 
@@ -326,7 +328,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <h1 class="font-display text-xs sm:text-base font-bold tracking-[-0.02em] text-slate-100 truncate [text-wrap:balance]">
-                                Dupla-Hélice B-DNA 3D</h1>
+                                Dupla-hélice B-DNA 3D</h1>
                             <span
                                 class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">
                                 Forma B
@@ -394,8 +396,8 @@
             </div>
             <div class="mt-1.5 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
                 <div id="visible-progress-bar"
-                    class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"
-                    style="width: 100%"></div>
+                    class="w-full h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400"
+                    style="transform-origin: left center; transform: scaleX(1); transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);"></div>
             </div>
         </div>
 
@@ -609,7 +611,7 @@
                         class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold border border-cyan-500/35 bg-cyan-500/10 text-cyan-200 hover:bg-cyan-500/20 transition cursor-pointer flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#22d3ee]"></span>
                         <span class="sm:hidden">Ligações H</span>
-                        <span class="hidden sm:inline">Destacar Ligações de H</span>
+                        <span class="hidden sm:inline">Destacar ligações de H</span>
                     </button>
 
                     <button id="btn-toggle-rotate" type="button" title="Pausar ou retomar rotação"
@@ -629,7 +631,7 @@
                             <polyline points="23 4 23 10 17 10" />
                             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
                         </svg>
-                        <span class="hidden md:inline">Nova Sequência</span>
+                        <span class="hidden md:inline">Nova sequência</span>
                     </button>
 
                     <button id="btn-reset-cam" type="button" title="Resetar posição da câmera"
@@ -639,7 +641,7 @@
                             <circle cx="12" cy="12" r="3" />
                             <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
                         </svg>
-                        <span class="hidden md:inline">Resetar Câmera</span>
+                        <span class="hidden md:inline">Centralizar câmera</span>
                     </button>
 
                     <button id="btn-toggle-sliders" type="button" title="Mostrar ou ocultar sliders de controle"
@@ -710,6 +712,7 @@
     <script type="module">
         import * as THREE from 'three';
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
         /* -----------------------------------------------------------------------
            1. CONSTANTES CIENTÍFICAS E PALETA MOLECULAR (B-DNA)
@@ -742,7 +745,7 @@
                 key: 'adenine',
                 name: 'Adenina',
                 code: 'A',
-                type: 'Purina (Anel Duplo)',
+                type: 'Purina (anel duplo)',
                 partner: 'T',
                 hbonds: 2,
                 pairSymbol: 'A=T',
@@ -754,7 +757,7 @@
                 key: 'thymine',
                 name: 'Timina',
                 code: 'T',
-                type: 'Pirimidina (Anel Simples)',
+                type: 'Pirimidina (anel simples)',
                 partner: 'A',
                 hbonds: 2,
                 pairSymbol: 'T=A',
@@ -766,7 +769,7 @@
                 key: 'cytosine',
                 name: 'Citosina',
                 code: 'C',
-                type: 'Pirimidina (Anel Simples)',
+                type: 'Pirimidina (anel simples)',
                 partner: 'G',
                 hbonds: 3,
                 pairSymbol: 'C≡G',
@@ -778,7 +781,7 @@
                 key: 'guanine',
                 name: 'Guanina',
                 code: 'G',
-                type: 'Purina (Anel Duplo)',
+                type: 'Purina (anel duplo)',
                 partner: 'C',
                 hbonds: 3,
                 pairSymbol: 'G≡C',
@@ -820,30 +823,55 @@
         };
 
         /* -----------------------------------------------------------------------
-           3. OBJETOS THREE.JS E REGISTRO DE PEÇAS MOLECULARES
+           3. OBJETOS THREE.JS E REGISTRO DE PEÇAS MOLECULARES (INSTANCED)
            ----------------------------------------------------------------------- */
-        let scene, camera, renderer, controls;
+        const isMobileDevice =
+            window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        let prefersReducedMotion = !!(motionQuery && motionQuery.matches);
+
+        let scene, camera, renderer, controls, envRT = null;
         let dnaRootGroup;                // Grupo principal que gira suavemente
         let explosionGuideLines = null;  // Linhas sutis de alinhamento no modo explodido
         let particleField = null;        // Partículas sutis de laboratório ao fundo
+        let hudBoundsObserver = null;
+        let isDisposed = false;
+        let isTabHidden = document.hidden;
+        let rafId = null;
 
-        // Registro de todas as peças moleculares individuais para animação, filtro e contagem
-        let molecularParts = [];         // { id, category, object, basePos, radialDir, radialDist, axialScale, pairIndex, meta, meshes }
-        let raycastTargets = [];         // Meshes clicáveis/inspecionáveis (apontam para userData.partRef)
-        let hbondParts = [];             // Referência rápida às ligações de hidrogênio
+        // Registros lógicos e de instâncias
+        let molecularParts = [];         // Partes lógicas para contagem e filtros
+        let instancedGroups = [];        // Lista de InstancedMesh criados para a molécula atual
+        let sharedMaterials = {};        // Pool único de materiais por categoria
+        let pickableMeshes = [];         // Lista explícita de InstancedMesh clicáveis
+        let hbondInstMesh = null;        // InstancedMesh das pontes de H (dashes)
+        let hbondHaloInstMesh = null;    // InstancedMesh do halo das pontes de H
+        let hbondHaloBaseColor = new THREE.Color(COLORS.hbondGlow);
 
-        // Geometrias compartilhadas (criadas uma vez para altíssima performance)
+        // Geometrias compartilhadas (criadas uma vez)
         const sharedGeos = {};
 
         // Estado de animação suave da câmera ao resetar
         let cameraResetAnim = null;
 
-        // Raycaster e ponteiro
+        // Raycaster e ponteiro (event-driven, zero raycast em frame ocioso)
         const raycaster = new THREE.Raycaster();
         const pointerNDC = new THREE.Vector2(-99, -99);
         const pointerScreen = { x: 0, y: 0 };
         let isPointerInsideCanvas = false;
+        let pointerDirty = false;
         let pointerDownPos = { x: 0, y: 0 };
+        let canvasRect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+
+        // Scratch objects pré-alocados (zero alocações no loop)
+        const UP_VEC = new THREE.Vector3(0, 1, 0);
+        const _dummy = new THREE.Object3D();
+        const _tmpVecA = new THREE.Vector3();
+        const _tmpVecB = new THREE.Vector3();
+        const _tmpDir = new THREE.Vector3();
+        const _tmpQuat = new THREE.Quaternion();
+        const _tmpColor = new THREE.Color();
+        const _hoverTint = new THREE.Color(0xffffff);
 
         /* -----------------------------------------------------------------------
            4. CONSTRUTORES DE GEOMETRIA MOLECULAR REALISTA (3D)
@@ -926,7 +954,7 @@
             const extrudeSettings = {
                 depth: 0.16,
                 bevelEnabled: true,
-                bevelSegments: 3,
+                bevelSegments: isMobileDevice ? 1 : 3,
                 steps: 1,
                 bevelSize: 0.04,
                 bevelThickness: 0.045,
@@ -980,7 +1008,7 @@
             const geo = new THREE.ExtrudeGeometry(shape, {
                 depth: 0.16,
                 bevelEnabled: true,
-                bevelSegments: 3,
+                bevelSegments: isMobileDevice ? 1 : 3,
                 steps: 1,
                 bevelSize: 0.04,
                 bevelThickness: 0.045,
@@ -1019,7 +1047,7 @@
             const geo = new THREE.ExtrudeGeometry(shape, {
                 depth: 0.16,
                 bevelEnabled: true,
-                bevelSegments: 3,
+                bevelSegments: isMobileDevice ? 1 : 3,
                 steps: 1,
                 bevelSize: 0.045,
                 bevelThickness: 0.05,
@@ -1030,19 +1058,42 @@
         }
 
         /**
-         * Inicializa todas as geometrias compartilhadas uma única vez.
+         * Inicializa todas as geometrias e materiais compartilhados uma única vez.
          */
         function initSharedGeometries() {
             sharedGeos.purine = createPurineGeometry();
             sharedGeos.pyrimidine = createPyrimidineGeometry();
             sharedGeos.sugar = createSugarGeometry();
-            sharedGeos.phosphorusCore = new THREE.SphereGeometry(0.25, 20, 16);
-            sharedGeos.oxygenAtom = new THREE.SphereGeometry(0.135, 14, 12);
-            sharedGeos.poBond = new THREE.CylinderGeometry(0.045, 0.045, 0.30, 8);
-            sharedGeos.unitCylinder = new THREE.CylinderGeometry(1, 1, 1, 12, 1);
-            sharedGeos.hbondDash = new THREE.CapsuleGeometry(0.055, 0.06, 6, 10);
-            sharedGeos.hbondHalo = new THREE.CylinderGeometry(0.11, 0.11, 1, 12, 1, true);
-            sharedGeos.funcGroupAtom = new THREE.SphereGeometry(0.095, 12, 10);
+            const sphDetail = isMobileDevice ? [14, 10] : [20, 16];
+            sharedGeos.phosphorusCore = new THREE.SphereGeometry(0.25, sphDetail[0], sphDetail[1]);
+            sharedGeos.oxygenAtom = new THREE.SphereGeometry(0.135, isMobileDevice ? 10 : 14, isMobileDevice ? 8 : 12);
+            sharedGeos.unitCylinder = new THREE.CylinderGeometry(1, 1, 1, isMobileDevice ? 8 : 12, 1);
+            sharedGeos.hbondDash = new THREE.CapsuleGeometry(0.055, 0.06, isMobileDevice ? 4 : 6, isMobileDevice ? 8 : 10);
+            sharedGeos.hbondHalo = new THREE.CylinderGeometry(0.11, 0.11, 1, isMobileDevice ? 8 : 12, 1, true);
+            sharedGeos.funcGroupAtom = new THREE.SphereGeometry(0.095, isMobileDevice ? 8 : 12, isMobileDevice ? 8 : 10);
+
+            // Materiais compartilhados opacos por padrão (sem sorting transparente desnecessário)
+            sharedMaterials.phosphate = createSolidMaterial(0xffffff, { roughness: 0.24, metalness: 0.45, clearcoat: 0.6 });
+            sharedMaterials.oxygen = createSolidMaterial(0xffffff, { roughness: 0.3, metalness: 0.25 });
+            sharedMaterials.sugar = createSolidMaterial(0xffffff, { roughness: 0.28, metalness: 0.32, clearcoat: 0.5 });
+            sharedMaterials.phosphodiester = createSolidMaterial(0xffffff, { roughness: 0.28, metalness: 0.55, clearcoat: 0.4 });
+            sharedMaterials.glycosidic = createSolidMaterial(0xffffff, { roughness: 0.35, metalness: 0.4 });
+            sharedMaterials.base = createSolidMaterial(0xffffff, { roughness: 0.28, metalness: 0.16, clearcoat: 0.48, emissiveIntensity: 0.08 });
+            sharedMaterials.hbond = new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                emissive: new THREE.Color(COLORS.hbond),
+                emissiveIntensity: 1.5,
+                roughness: 0.15,
+                metalness: 0.1,
+            });
+            sharedMaterials.hbondHalo = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.18,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                side: THREE.DoubleSide,
+            });
         }
 
         /* -----------------------------------------------------------------------
@@ -1050,44 +1101,27 @@
            ----------------------------------------------------------------------- */
 
         /**
-         * Cria material físico PBR de laboratório para cada componente.
+         * Cria material físico PBR de laboratório (opaco por padrão; MeshStandard em mobile).
          */
         function createSolidMaterial(hexColor, options = {}) {
-            return new THREE.MeshPhysicalMaterial({
+            const baseOpts = {
                 color: hexColor,
                 roughness: options.roughness ?? 0.32,
                 metalness: options.metalness ?? 0.18,
+                emissive: new THREE.Color(options.emissive ?? 0x0f172a),
+                emissiveIntensity: options.emissiveIntensity ?? 0.12,
+                envMapIntensity: 0.65,
+                transparent: false,
+                opacity: 1.0,
+            };
+            if (isMobileDevice) {
+                return new THREE.MeshStandardMaterial(baseOpts);
+            }
+            return new THREE.MeshPhysicalMaterial({
+                ...baseOpts,
                 clearcoat: options.clearcoat ?? 0.42,
                 clearcoatRoughness: 0.22,
-                emissive: new THREE.Color(options.emissive ?? hexColor),
-                emissiveIntensity: options.emissiveIntensity ?? 0.06,
-                transparent: true,
-                opacity: 1.0,
             });
-        }
-
-        /**
-         * Helper: cria um Mesh molecular PBR e registra para raycasting e controle visual.
-         */
-        function createMolecularMesh(geometry, solidMat, partRef) {
-            const mesh = new THREE.Mesh(geometry, solidMat);
-            mesh.userData.partRef = partRef;
-            mesh.userData.solidMat = solidMat;
-
-            partRef.meshes.push(mesh);
-            raycastTargets.push(mesh);
-            return mesh;
-        }
-
-        /**
-         * Helper: posiciona um cilindro unitário entre dois pontos 3D.
-         */
-        function orientCylinderBetween(mesh, p1, p2, radius) {
-            const dir = new THREE.Vector3().subVectors(p2, p1);
-            const len = dir.length();
-            mesh.position.copy(p1).addScaledVector(dir, 0.5);
-            mesh.scale.set(radius, len, radius);
-            mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
         }
 
         /* -----------------------------------------------------------------------
@@ -1124,65 +1158,34 @@
         }
 
         /**
-         * Limpa e descarta materiais da molécula anterior para evitar vazamento de memória.
+         * Limpa e descarta instâncias e linhas da molécula anterior para evitar vazamento de memória.
          */
         function clearCurrentDNA() {
             if (dnaRootGroup) {
-                dnaRootGroup.traverse((obj) => {
-                    if (obj.isMesh || obj.isLineSegments) {
-                        if (obj.userData.solidMat) obj.userData.solidMat.dispose();
-                        if (obj.material) {
-                            if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
-                            else obj.material.dispose();
-                        }
-                        if (obj.isLineSegments && obj.geometry) {
-                            obj.geometry.dispose();
-                        }
+                for (let i = 0; i < dnaRootGroup.children.length; i++) {
+                    const obj = dnaRootGroup.children[i];
+                    if (obj.isInstancedMesh && obj.dispose) obj.dispose();
+                    if (obj.isLineSegments) {
+                        if (obj.geometry) obj.geometry.dispose();
+                        if (obj.material) obj.material.dispose();
                     }
-                });
+                }
                 while (dnaRootGroup.children.length > 0) {
                     dnaRootGroup.remove(dnaRootGroup.children[0]);
                 }
             }
             molecularParts = [];
-            raycastTargets = [];
-            hbondParts = [];
+            instancedGroups = [];
+            pickableMeshes = [];
+            hbondInstMesh = null;
+            hbondHaloInstMesh = null;
             explosionGuideLines = null;
             state.hoveredPairIndex = -1;
             state.lockedPairIndex = -1;
         }
 
         /**
-         * Registra uma nova peça molecular no sistema (animação de explosão + contagem + filtros).
-         */
-        function registerPart({
-            category,
-            object,
-            basePos,
-            radialDir,
-            radialDist,
-            pairIndex,
-            meta,
-        }) {
-            const partRef = {
-                id: molecularParts.length + 1,
-                category,
-                object,
-                basePos: basePos.clone(),
-                radialDir: radialDir.clone().normalize(),
-                radialDist,
-                pairIndex,
-                meta,
-                meshes: [],
-            };
-            object.position.copy(basePos);
-            dnaRootGroup.add(object);
-            molecularParts.push(partRef);
-            return partRef;
-        }
-
-        /**
-         * Constrói toda a molécula de B-DNA 3D a partir de `state.sequence`.
+         * Constrói toda a molécula de B-DNA 3D em InstancedMeshes a partir de `state.sequence`.
          */
         function buildDNAMolecule() {
             clearCurrentDNA();
@@ -1191,7 +1194,6 @@
             const totalHeight = (N - 1) * DNA_CONFIG.RISE_PER_BP;
             const yOffset = -totalHeight / 2;
 
-            // Vetores tetraédricos unitários para os 4 oxigênios ao redor do fósforo (PO4)
             const tetraDirs = [
                 new THREE.Vector3(1, 1, 1).normalize(),
                 new THREE.Vector3(1, -1, -1).normalize(),
@@ -1199,20 +1201,42 @@
                 new THREE.Vector3(-1, -1, 1).normalize(),
             ];
 
-            // Armazena posições dos açúcares e fosfatos de cada fita para conectar as ligações fosfodiéster
             const sugarPosA = [];
             const sugarPosB = [];
             const phosPosA = [];
             const phosPosB = [];
 
-            // Vetor auxiliar para orientação
-            const UP = new THREE.Vector3(0, 1, 0);
+            // Coleta listas de descritores por tipo de geometria antes de alocar InstancedMeshes
+            const items = {
+                phosphorus: [],
+                oxygen: [],
+                sugar: [],
+                phosphodiester: [],
+                glycosidic: [],
+                purine: [],
+                pyrimidine: [],
+                funcNub: [],
+                hbondDash: [],
+                hbondHalo: [],
+            };
+
+            const registerLogicalPart = (category, pairIndex, meta, bondType = null) => {
+                const part = {
+                    id: molecularParts.length + 1,
+                    category,
+                    pairIndex,
+                    meta,
+                    bondType,
+                    visible: !!state.visibility[category],
+                    instances: [],
+                };
+                molecularParts.push(part);
+                return part;
+            };
 
             for (let i = 0; i < N; i++) {
                 const pairNum = i + 1;
                 const y = yOffset + i * DNA_CONFIG.RISE_PER_BP;
-
-                // Ângulos assimétricos (~140°) formando Sulco Menor (140°) e Sulco Maior (220°)
                 const angleA = i * DNA_CONFIG.TWIST_PER_BP;
                 const angleB = angleA + DNA_CONFIG.STRAND_OFFSET_ANGLE;
 
@@ -1226,14 +1250,11 @@
                 const hbondCount = baseInfoA.hbonds;
                 const pairLabel = `Par #${pairNum} (${baseCodeA}${hbondCount === 3 ? '≡' : '='}${baseCodeB})`;
 
-                // Posições dos dois açúcares desoxirribose neste par de bases
                 const posSugarA = dirA.clone().multiplyScalar(DNA_CONFIG.RADIUS_SUGAR).setY(y);
                 const posSugarB = dirB.clone().multiplyScalar(DNA_CONFIG.RADIUS_SUGAR).setY(y);
                 sugarPosA.push(posSugarA);
                 sugarPosB.push(posSugarB);
 
-                // Posições dos dois grupos fosfato (deslocados no passo helicoidal para o lado 5' de cada fita)
-                // Fita A (5'→3' de cima para baixo ou baixo para cima): fosfato ligeiramente deslocado -0.45*twist e -0.48*rise
                 const pAngleA = angleA - DNA_CONFIG.TWIST_PER_BP * 0.46;
                 const posPhosA = new THREE.Vector3(
                     Math.cos(pAngleA) * DNA_CONFIG.RADIUS_PHOSPHATE,
@@ -1242,7 +1263,6 @@
                 );
                 phosPosA.push(posPhosA);
 
-                // Fita B (antiparalela 3'→5'): fosfato deslocado no sentido oposto (+0.46*twist e +0.48*rise)
                 const pAngleB = angleB + DNA_CONFIG.TWIST_PER_BP * 0.46;
                 const posPhosB = new THREE.Vector3(
                     Math.cos(pAngleB) * DNA_CONFIG.RADIUS_PHOSPHATE,
@@ -1251,115 +1271,93 @@
                 );
                 phosPosB.push(posPhosB);
 
-                // ===================================================================
-                // A. GRUPOS FOSFATO (PO4) — Fita A e Fita B
-                // ===================================================================
+                // A. GRUPOS FOSFATO
                 [
                     { pos: posPhosA, dir: new THREE.Vector3(Math.cos(pAngleA), 0, Math.sin(pAngleA)), strand: "Fita 5'→3'" },
                     { pos: posPhosB, dir: new THREE.Vector3(Math.cos(pAngleB), 0, Math.sin(pAngleB)), strand: "Fita 3'→5'" },
                 ].forEach((ph) => {
-                    const group = new THREE.Group();
-                    const partRef = registerPart({
-                        category: 'phosphate',
-                        object: group,
-                        basePos: ph.pos,
-                        radialDir: ph.dir,
-                        radialDist: 6.4, // Camada mais externa na explosão
-                        pairIndex: i,
-                        meta: {
-                            title: 'Grupo Fosfato (PO₄)',
-                            subtitle: 'Esqueleto Açúcar-Fosfato • Carga Negativa',
-                            pairLabel,
-                            strand: ph.strand,
-                            hbondsText: `${hbondCount} Ligações de Hidrogênio no par`,
-                            colorHex: '#f59e0b',
-                        },
+                    const part = registerLogicalPart('phosphate', i, {
+                        title: 'Grupo fosfato (PO₄)',
+                        subtitle: 'Esqueleto açúcar-fosfato • Carga negativa',
+                        pairLabel,
+                        strand: ph.strand,
+                        hbondsText: `${hbondCount} ligações de hidrogênio no par`,
+                        colorHex: '#f59e0b',
                     });
-
-                    // Núcleo de Fósforo (P)
-                    const pSolid = createSolidMaterial(COLORS.phosphate, { roughness: 0.24, metalness: 0.45, clearcoat: 0.6 });
-                    const pCore = createMolecularMesh(sharedGeos.phosphorusCore, pSolid, partRef);
-                    group.add(pCore);
-
-                    // 4 Átomos de Oxigênio tetraédricos (O)
-                    tetraDirs.forEach((td) => {
-                        const oSolid = createSolidMaterial(COLORS.oxygen, { roughness: 0.3, metalness: 0.25 });
-                        const oMesh = createMolecularMesh(sharedGeos.oxygenAtom, oSolid, partRef);
-                        oMesh.position.copy(td).multiplyScalar(0.31);
-                        group.add(oMesh);
+                    const rDir = ph.dir.clone().normalize();
+                    const baseQuat = new THREE.Quaternion();
+                    items.phosphorus.push({
+                        part,
+                        basePos: ph.pos.clone(),
+                        radialDir: rDir,
+                        radialDist: 6.4,
+                        quat: baseQuat,
+                        scale: new THREE.Vector3(1, 1, 1),
+                        colorHex: COLORS.phosphate,
                     });
+                    for (let k = 0; k < tetraDirs.length; k++) {
+                        items.oxygen.push({
+                            part,
+                            basePos: ph.pos.clone().addScaledVector(tetraDirs[k], 0.31),
+                            radialDir: rDir,
+                            radialDist: 6.4,
+                            quat: baseQuat,
+                            scale: new THREE.Vector3(1, 1, 1),
+                            colorHex: COLORS.oxygen,
+                        });
+                    }
                 });
 
-                // ===================================================================
-                // B. AÇÚCARES DESOXIRRIBOSE (Pentose 3D) — Fita A e Fita B
-                // ===================================================================
+                // B. AÇÚCARES DESOXIRRIBOSE
                 [
                     { pos: posSugarA, dir: dirA, angle: angleA, strand: "Fita 5'→3'", flip: 1 },
                     { pos: posSugarB, dir: dirB, angle: angleB, strand: "Fita 3'→5'", flip: -1 },
                 ].forEach((sg) => {
-                    const group = new THREE.Group();
-                    const partRef = registerPart({
-                        category: 'sugar',
-                        object: group,
-                        basePos: sg.pos,
-                        radialDir: sg.dir,
-                        radialDist: 4.5, // Camada intermediária externa
-                        pairIndex: i,
-                        meta: {
-                            title: 'Açúcar Desoxirribose (C₅H₁₀O₄)',
-                            subtitle: 'Anel Pentose • Esqueleto Açúcar-Fosfato',
-                            pairLabel,
-                            strand: sg.strand,
-                            hbondsText: `${hbondCount} Ligações de Hidrogênio no par`,
-                            colorHex: '#38bdf8',
-                        },
+                    const part = registerLogicalPart('sugar', i, {
+                        title: 'Açúcar desoxirribose (C₅H₁₀O₄)',
+                        subtitle: 'Anel pentose • Esqueleto açúcar-fosfato',
+                        pairLabel,
+                        strand: sg.strand,
+                        hbondsText: `${hbondCount} ligações de hidrogênio no par`,
+                        colorHex: '#38bdf8',
                     });
-
-                    const sSolid = createSolidMaterial(COLORS.sugar, { roughness: 0.28, metalness: 0.32, clearcoat: 0.5 });
-                    const sMesh = createMolecularMesh(sharedGeos.sugar, sSolid, partRef);
-
-                    // Orientação realista tangente à hélice e invertida na fita antiparalela
-                    sMesh.rotation.y = -sg.angle + Math.PI * 0.5;
-                    sMesh.rotation.x = sg.flip * 0.32;
-                    sMesh.rotation.z = sg.flip * 0.22;
-                    group.add(sMesh);
+                    const sEuler = new THREE.Euler(sg.flip * 0.32, -sg.angle + Math.PI * 0.5, sg.flip * 0.22, 'XYZ');
+                    items.sugar.push({
+                        part,
+                        basePos: sg.pos.clone(),
+                        radialDir: sg.dir.clone().normalize(),
+                        radialDist: 4.5,
+                        quat: new THREE.Quaternion().setFromEuler(sEuler),
+                        scale: new THREE.Vector3(1, 1, 1),
+                        colorHex: COLORS.sugar,
+                    });
                 });
 
-                // ===================================================================
-                // C. BASES NITROGENADAS (Purinas 2 anéis / Pirimidinas 1 anel)
-                //    + LIGAÇÕES GLICOSÍDICAS + LIGAÇÕES DE HIDROGÊNIO (2 vs 3)
-                // ===================================================================
+                // C. BASES NITROGENADAS + LIGAÇÕES GLICOSÍDICAS
                 const chordVec = new THREE.Vector3().subVectors(posSugarB, posSugarA);
-                const chordLen = chordVec.length();
-                const uDir = chordVec.clone().normalize(); // De A para B no plano XZ
-                const vDir = new THREE.Vector3().crossVectors(UP, uDir).normalize(); // Eixo transversal (Sulco Menor ↔ Sulco Maior)
+                const uDir = chordVec.clone().normalize();
+                const vDir = new THREE.Vector3().crossVectors(UP_VEC, uDir).normalize();
 
-                // Pontos de início das bases após a ligação glicosídica
                 const glycoOffset = 0.78;
                 const baseStartA = posSugarA.clone().addScaledVector(uDir, glycoOffset);
                 const baseStartB = posSugarB.clone().addScaledVector(uDir, -glycoOffset);
 
-                // Comprimentos exatos das geometrias criadas (Purina ≈ 1.88, Pirimidina ≈ 0.97)
                 const lenPurine = 1.88;
                 const lenPyrimidine = 0.97;
-
                 const lenA = baseInfoA.isPurine ? lenPurine : lenPyrimidine;
                 const lenB = baseInfoB.isPurine ? lenPurine : lenPyrimidine;
 
-                // Faces voltadas para o centro onde conectam as Ligações de Hidrogênio
                 const hStartA = baseStartA.clone().addScaledVector(uDir, lenA + 0.06);
                 const hEndB = baseStartB.clone().addScaledVector(uDir, -(lenB + 0.06));
 
-                // Constrói Base A e Base B
                 const pairBases = [
                     {
                         info: baseInfoA,
                         sugarPos: posSugarA,
                         startPos: baseStartA,
                         axisDir: uDir.clone(),
-                        explodeDir: uDir.clone().negate(), // Afasta do eixo central mantendo o alinhamento do par!
+                        explodeDir: uDir.clone().negate(),
                         strand: "Fita 5'→3'",
-                        hFacePoint: hStartA,
                     },
                     {
                         info: baseInfoB,
@@ -1368,216 +1366,194 @@
                         axisDir: uDir.clone().negate(),
                         explodeDir: uDir.clone(),
                         strand: "Fita 3'→5'",
-                        hFacePoint: hEndB,
                     },
                 ];
 
                 pairBases.forEach((b) => {
-                    // 1) Ligação Glicosídica (conecta o açúcar C1' à base nitrogenada)
-                    const glycoGroup = new THREE.Group();
                     const glycoMid = b.sugarPos.clone().lerp(b.startPos, 0.5);
-                    const glycoRef = registerPart({
-                        category: 'glycosidic',
-                        object: glycoGroup,
+                    const glycoPart = registerLogicalPart('glycosidic', i, {
+                        title: 'Ligação N-glicosídica',
+                        subtitle: `Conecta a desoxirribose à ${b.info.name} (${b.info.code})`,
+                        pairLabel,
+                        strand: b.strand,
+                        hbondsText: `${hbondCount} ligações de hidrogênio no par`,
+                        colorHex: '#94a3b8',
+                    });
+                    const gDir = new THREE.Vector3().subVectors(b.startPos, b.sugarPos);
+                    const gLen = gDir.length();
+                    items.glycosidic.push({
+                        part: glycoPart,
                         basePos: glycoMid,
-                        radialDir: b.explodeDir,
-                        radialDist: 3.35, // Fica entre a Base e o Açúcar na explosão
-                        pairIndex: i,
-                        meta: {
-                            title: 'Ligação N-Glicosídica',
-                            subtitle: `Conecta Desoxirribose à ${b.info.name} (${b.info.code})`,
-                            pairLabel,
-                            strand: b.strand,
-                            hbondsText: `${hbondCount} Ligações de Hidrogênio no par`,
-                            colorHex: '#94a3b8',
-                        },
+                        radialDir: b.explodeDir.clone().normalize(),
+                        radialDist: 3.35,
+                        quat: new THREE.Quaternion().setFromUnitVectors(UP_VEC, gDir.normalize()),
+                        scale: new THREE.Vector3(0.085, gLen, 0.085),
+                        colorHex: COLORS.glycosidic,
                     });
 
-                    const gSolid = createSolidMaterial(COLORS.glycosidic, { roughness: 0.35, metalness: 0.4 });
-                    const gMesh = createMolecularMesh(sharedGeos.unitCylinder, gSolid, glycoRef);
-                    const localP1 = b.sugarPos.clone().sub(glycoMid);
-                    const localP2 = b.startPos.clone().sub(glycoMid);
-                    orientCylinderBetween(gMesh, localP1, localP2, 0.085);
-                    glycoGroup.add(gMesh);
-
-                    // 2) Base Nitrogenada (Anel Duplo Purina ou Anel Simples Pirimidina)
-                    const baseGroup = new THREE.Group();
-                    const baseRef = registerPart({
-                        category: b.info.key,
-                        object: baseGroup,
-                        basePos: b.startPos,
-                        radialDir: b.explodeDir,
-                        radialDist: 2.15, // Afasta do centro preservando a leitura do pareamento
-                        pairIndex: i,
-                        meta: {
-                            title: `${b.info.name} (${b.info.code})`,
-                            subtitle: b.info.type,
-                            pairLabel,
-                            strand: b.strand,
-                            hbondsText: `${hbondCount} Ligações de Hidrogênio (${b.info.pairSymbol})`,
-                            colorHex: b.info.colorHex,
-                        },
+                    const basePart = registerLogicalPart(b.info.key, i, {
+                        title: `${b.info.name} (${b.info.code})`,
+                        subtitle: b.info.type,
+                        pairLabel,
+                        strand: b.strand,
+                        hbondsText: `${hbondCount} ligações de hidrogênio (${b.info.pairSymbol})`,
+                        colorHex: b.info.colorHex,
                     });
-
-                    const bGeo = b.info.isPurine ? sharedGeos.purine : sharedGeos.pyrimidine;
-                    const bSolid = createSolidMaterial(b.info.colorInt, {
-                        roughness: 0.28,
-                        metalness: 0.16,
-                        clearcoat: 0.48,
-                        emissiveIntensity: 0.08,
-                    });
-                    const bMesh = createMolecularMesh(bGeo, bSolid, baseRef);
-
-                    // Alinha o eixo +X da geometria do anel ao longo de `b.axisDir` (apontando para a base parceira)
                     const yaw = Math.atan2(-b.axisDir.z, b.axisDir.x);
-                    bMesh.rotation.y = yaw;
-                    baseGroup.add(bMesh);
+                    const ringQuat = new THREE.Quaternion().setFromAxisAngle(UP_VEC, yaw);
+                    const ringList = b.info.isPurine ? items.purine : items.pyrimidine;
+                    ringList.push({
+                        part: basePart,
+                        basePos: b.startPos.clone(),
+                        radialDir: b.explodeDir.clone().normalize(),
+                        radialDist: 2.15,
+                        quat: ringQuat,
+                        scale: new THREE.Vector3(1, 1, 1),
+                        colorHex: b.info.colorInt,
+                    });
 
-                    // Pequenos átomos funcionais (doador/aceptor) na face de ligação de H para rigor visual
                     const nubOffsets = hbondCount === 3 ? [-0.34, 0, 0.34] : [-0.23, 0.23];
                     const faceDist = b.info.isPurine ? lenPurine : lenPyrimidine;
-                    nubOffsets.forEach((vOff) => {
-                        const nubSolid = createSolidMaterial(b.info.colorInt, {
-                            roughness: 0.25,
-                            metalness: 0.2,
-                            emissiveIntensity: 0.18,
+                    for (let k = 0; k < nubOffsets.length; k++) {
+                        const nubPos = b.startPos.clone()
+                            .addScaledVector(b.axisDir, faceDist)
+                            .addScaledVector(vDir, nubOffsets[k]);
+                        items.funcNub.push({
+                            part: basePart,
+                            basePos: nubPos,
+                            radialDir: b.explodeDir.clone().normalize(),
+                            radialDist: 2.15,
+                            quat: new THREE.Quaternion(),
+                            scale: new THREE.Vector3(1, 1, 1),
+                            colorHex: b.info.colorInt,
                         });
-                        const nub = createMolecularMesh(sharedGeos.funcGroupAtom, nubSolid, baseRef);
-                        const localPos = b.axisDir.clone().multiplyScalar(faceDist).addScaledVector(vDir, vOff);
-                        nub.position.copy(localPos);
-                        baseGroup.add(nub);
-                    });
+                    }
                 });
 
-                // ===================================================================
-                // D. LIGAÇÕES DE HIDROGÊNIO (2 paralelas para A=T, 3 paralelas para C≡G)
-                // ===================================================================
+                // D. LIGAÇÕES DE HIDROGÊNIO
                 const hOffsets = hbondCount === 3 ? [-0.34, 0, 0.34] : [-0.23, 0.23];
                 const hSpan = hStartA.distanceTo(hEndB);
                 const hMidCenter = hStartA.clone().lerp(hEndB, 0.5);
+                const dashQuat = new THREE.Quaternion().setFromUnitVectors(UP_VEC, uDir);
 
                 hOffsets.forEach((vOff, hIdx) => {
-                    const bondGroup = new THREE.Group();
                     const bondCenter = hMidCenter.clone().addScaledVector(vDir, vOff);
+                    const hExplodeDir = vOff === 0 ? UP_VEC.clone() : vDir.clone().multiplyScalar(Math.sign(vOff)).normalize();
+                    const hRadialDist = vOff === 0 ? 0 : 0.22;
 
-                    // Direção de leve abertura transversal no modo explodido para evidenciar 2 vs 3 ligações
-                    const hExplodeDir = vOff === 0 ? new THREE.Vector3(0, 0, 0) : vDir.clone().multiplyScalar(Math.sign(vOff));
-
-                    const hRef = registerPart({
-                        category: 'hbond',
-                        object: bondGroup,
-                        basePos: bondCenter,
-                        radialDir: hExplodeDir.lengthSq() > 0 ? hExplodeDir : UP,
-                        radialDist: vOff === 0 ? 0 : 0.22, // Permanece no núcleo central, ligeiramente aberto
-                        pairIndex: i,
-                        meta: {
-                            title: `Ligação de Hidrogênio (${hIdx + 1}ª de ${hbondCount})`,
-                            subtitle: `Ponte Eletrostática • ${baseCodeA}${hbondCount === 3 ? '≡' : '='}${baseCodeB}`,
+                    const hPart = registerLogicalPart(
+                        'hbond',
+                        i,
+                        {
+                            title: `Ligação de hidrogênio (${hIdx + 1}ª de ${hbondCount})`,
+                            subtitle: `Ponte eletrostática • ${baseCodeA}${hbondCount === 3 ? '≡' : '='}${baseCodeB}`,
                             pairLabel,
-                            strand: 'Eixo Central (Entre Fitas)',
+                            strand: 'Eixo central (entre fitas)',
                             hbondsText: hbondCount === 3
-                                ? 'Par C≡G possui 3 ligações de hidrogênio (maior estabilidade)'
-                                : 'Par A=T possui 2 ligações de hidrogênio',
+                                ? 'Par C≡G tem 3 ligações de hidrogênio (maior estabilidade)'
+                                : 'Par A=T tem 2 ligações de hidrogênio',
                             colorHex: '#22d3ee',
                             bondType: hbondCount === 3 ? 'CG' : 'AT',
                         },
-                    });
+                        hbondCount === 3 ? 'CG' : 'AT'
+                    );
 
-                    // 5 segmentos/pontinhos luminosos (tracejado 3D) ao longo da ponte de hidrogênio
                     const dashCount = 5;
-                    const dashQuat = new THREE.Quaternion().setFromUnitVectors(UP, uDir);
                     for (let d = 0; d < dashCount; d++) {
-                        const t = (d + 0.5) / dashCount - 0.5; // [-0.4 .. +0.4]
-                        const dashSolid = new THREE.MeshStandardMaterial({
-                            color: 0xe0f2fe,
-                            emissive: new THREE.Color(COLORS.hbond),
-                            emissiveIntensity: 1.55,
-                            roughness: 0.15,
-                            metalness: 0.1,
-                            transparent: true,
-                            opacity: 0.96,
+                        const tDash = (d + 0.5) / dashCount - 0.5;
+                        items.hbondDash.push({
+                            part: hPart,
+                            basePos: bondCenter.clone().addScaledVector(uDir, tDash * (hSpan * 0.92)),
+                            radialDir: hExplodeDir,
+                            radialDist: hRadialDist,
+                            quat: dashQuat,
+                            scale: new THREE.Vector3(1, 1, 1),
+                            colorHex: 0xe0f2fe,
                         });
-                        const dashMesh = createMolecularMesh(sharedGeos.hbondDash, dashSolid, hRef);
-                        dashMesh.position.copy(uDir).multiplyScalar(t * (hSpan * 0.92));
-                        dashMesh.quaternion.copy(dashQuat);
-                        bondGroup.add(dashMesh);
                     }
 
-                    // Halo luminoso suave envolvendo os pontinhos
-                    const haloMat = new THREE.MeshBasicMaterial({
-                        color: COLORS.hbondGlow,
-                        transparent: true,
-                        opacity: 0.18,
-                        blending: THREE.AdditiveBlending,
-                        depthWrite: false,
-                        side: THREE.DoubleSide,
+                    items.hbondHalo.push({
+                        part: hPart,
+                        basePos: bondCenter.clone(),
+                        radialDir: hExplodeDir,
+                        radialDist: hRadialDist,
+                        quat: dashQuat,
+                        scale: new THREE.Vector3(1, hSpan * 0.96, 1),
+                        colorHex: COLORS.hbondGlow,
+                        isHalo: true,
                     });
-                    const haloMesh = new THREE.Mesh(sharedGeos.hbondHalo, haloMat);
-                    haloMesh.scale.set(1, hSpan * 0.96, 1);
-                    haloMesh.quaternion.copy(dashQuat);
-                    haloMesh.raycast = () => { };
-                    bondGroup.add(haloMesh);
-                    hRef.haloMesh = haloMesh;
-
-                    hbondParts.push(hRef);
                 });
             }
 
-            // =====================================================================
-            // E. LIGAÇÕES FOSFODIÉSTER (Conectando Fosfato ↔ Desoxirribose nas 2 fitas)
-            // =====================================================================
-            const buildPhosphodiesterBridge = (pStart, pEnd, pairIdx, strandLabel, desc) => {
-                const group = new THREE.Group();
+            // E. LIGAÇÕES FOSFODIÉSTER
+            const addPhosphodiesterBridge = (pStart, pEnd, pairIdx, strandLabel, desc) => {
                 const mid = pStart.clone().lerp(pEnd, 0.5);
                 const radialDir = new THREE.Vector3(mid.x, 0, mid.z).normalize();
-
-                const bRef = registerPart({
-                    category: 'phosphodiester',
-                    object: group,
+                const part = registerLogicalPart('phosphodiester', pairIdx, {
+                    title: 'Ligação fosfodiéster',
+                    subtitle: `${desc} • Esqueleto açúcar-fosfato`,
+                    pairLabel: `Nível do par #${pairIdx + 1}`,
+                    strand: strandLabel,
+                    hbondsText: 'Ligação covalente que dá resistência estrutural à fita',
+                    colorHex: '#94a3b8',
+                });
+                const bDir = new THREE.Vector3().subVectors(pEnd, pStart);
+                const bLen = bDir.length();
+                items.phosphodiester.push({
+                    part,
                     basePos: mid,
                     radialDir,
-                    radialDist: 5.45, // Camada entre Desoxirribose (4.5) e Fosfato (6.4)
-                    pairIndex: pairIdx,
-                    meta: {
-                        title: 'Ligação Fosfodiéster',
-                        subtitle: `${desc} • Esqueleto Açúcar-Fosfato`,
-                        pairLabel: `Nível do Par #${pairIdx + 1}`,
-                        strand: strandLabel,
-                        hbondsText: 'Ligação covalente que confere resistência estrutural à fita',
-                        colorHex: '#94a3b8',
-                    },
+                    radialDist: 5.45,
+                    quat: new THREE.Quaternion().setFromUnitVectors(UP_VEC, bDir.normalize()),
+                    scale: new THREE.Vector3(0.105, bLen, 0.105),
+                    colorHex: COLORS.phosphodiester,
                 });
-
-                const solidMat = createSolidMaterial(COLORS.phosphodiester, {
-                    roughness: 0.28,
-                    metalness: 0.55,
-                    clearcoat: 0.4,
-                });
-                const cyl = createMolecularMesh(sharedGeos.unitCylinder, solidMat, bRef);
-                orientCylinderBetween(cyl, pStart.clone().sub(mid), pEnd.clone().sub(mid), 0.105);
-                group.add(cyl);
             };
 
             for (let i = 0; i < N; i++) {
-                // Ligação C5'-Fosfato do próprio nucleotídeo (em ambas as fitas)
-                buildPhosphodiesterBridge(sugarPosA[i], phosPosA[i], i, "Fita 5'→3'", "Ligação 5'-O-P");
-                buildPhosphodiesterBridge(sugarPosB[i], phosPosB[i], i, "Fita 3'→5'", "Ligação 5'-O-P");
-
-                // Ligação C3'-Fosfato conectando ao nucleotídeo adjacente na fita antiparalela
+                addPhosphodiesterBridge(sugarPosA[i], phosPosA[i], i, "Fita 5'→3'", "Ligação 5'-O-P");
+                addPhosphodiesterBridge(sugarPosB[i], phosPosB[i], i, "Fita 3'→5'", "Ligação 5'-O-P");
                 if (i > 0) {
-                    buildPhosphodiesterBridge(sugarPosA[i - 1], phosPosA[i], i, "Fita 5'→3'", "Ponte 3'→5' Fosfodiéster");
+                    addPhosphodiesterBridge(sugarPosA[i - 1], phosPosA[i], i, "Fita 5'→3'", "Ponte 3'→5' Fosfodiéster");
                 }
                 if (i < N - 1) {
-                    buildPhosphodiesterBridge(sugarPosB[i + 1], phosPosB[i], i, "Fita 3'→5'", "Ponte 3'→5' Fosfodiéster");
+                    addPhosphodiesterBridge(sugarPosB[i + 1], phosPosB[i], i, "Fita 3'→5'", "Ponte 3'→5' Fosfodiéster");
                 }
             }
 
-            // =====================================================================
+            // Instancia 10 grupos consolidados (reduz ~640–1.120 draw calls para 10–11)
+            const buildInstancedGroup = (geo, mat, list, pickable = true) => {
+                if (list.length === 0) return null;
+                const im = new THREE.InstancedMesh(geo, mat, list.length);
+                im.userData.records = list;
+                for (let idx = 0; idx < list.length; idx++) {
+                    const rec = list[idx];
+                    rec.instMesh = im;
+                    rec.instanceId = idx;
+                    rec.part.instances.push(rec);
+                    im.setColorAt(idx, _tmpColor.setHex(rec.colorHex));
+                }
+                if (im.instanceColor) im.instanceColor.needsUpdate = true;
+                dnaRootGroup.add(im);
+                instancedGroups.push(im);
+                if (pickable) pickableMeshes.push(im);
+                return im;
+            };
+
+            buildInstancedGroup(sharedGeos.phosphorusCore, sharedMaterials.phosphate, items.phosphorus, true);
+            buildInstancedGroup(sharedGeos.oxygenAtom, sharedMaterials.oxygen, items.oxygen, true);
+            buildInstancedGroup(sharedGeos.sugar, sharedMaterials.sugar, items.sugar, true);
+            buildInstancedGroup(sharedGeos.unitCylinder, sharedMaterials.phosphodiester, items.phosphodiester, true);
+            buildInstancedGroup(sharedGeos.unitCylinder, sharedMaterials.glycosidic, items.glycosidic, true);
+            buildInstancedGroup(sharedGeos.purine, sharedMaterials.base, items.purine, true);
+            buildInstancedGroup(sharedGeos.pyrimidine, sharedMaterials.base, items.pyrimidine, true);
+            buildInstancedGroup(sharedGeos.funcGroupAtom, sharedMaterials.base, items.funcNub, true);
+            hbondInstMesh = buildInstancedGroup(sharedGeos.hbondDash, sharedMaterials.hbond, items.hbondDash, true);
+            hbondHaloInstMesh = buildInstancedGroup(sharedGeos.hbondHalo, sharedMaterials.hbondHalo, items.hbondHalo, false);
+
             // F. LINHAS-GUIA DISCRETAS PARA O MODO EXPLODIDO
-            // =====================================================================
             buildExplosionGuideLines(N, yOffset);
 
-            // Aplica estado visual atual (modo, filtros, explosão, destaque H)
             applyVisibilityFilters();
             applyVisualModeMaterials();
             updateExplodedPositions(state.explodeFactor);
@@ -1619,21 +1595,38 @@
         /**
          * Atualiza as posições de cada parte molecular conforme o fator de explosão [0..1].
          */
-        function updateExplodedPositions(factor) {
-            const axialStretch = 1 + factor * 0.28; // Leve espaçamento vertical para clareza das camadas
+        function updateExplodedPositions(factor, haloPulseScale = 1) {
+            const axialStretch = 1 + factor * 0.28;
 
             for (let i = 0; i < molecularParts.length; i++) {
                 const part = molecularParts[i];
-                const bx = part.basePos.x;
-                const by = part.basePos.y * axialStretch;
-                const bz = part.basePos.z;
+                const isVis = part.visible;
+                for (let j = 0; j < part.instances.length; j++) {
+                    const rec = part.instances[j];
+                    if (!isVis) {
+                        _dummy.position.set(0, 0, 0);
+                        _dummy.scale.setScalar(0);
+                    } else {
+                        const offset = rec.radialDist * factor;
+                        _dummy.position.set(
+                            rec.basePos.x + rec.radialDir.x * offset,
+                            rec.basePos.y * axialStretch + rec.radialDir.y * offset,
+                            rec.basePos.z + rec.radialDir.z * offset
+                        );
+                        _dummy.quaternion.copy(rec.quat);
+                        if (rec.isHalo) {
+                            _dummy.scale.set(rec.scale.x * haloPulseScale, rec.scale.y, rec.scale.z * haloPulseScale);
+                        } else {
+                            _dummy.scale.copy(rec.scale);
+                        }
+                    }
+                    _dummy.updateMatrix();
+                    rec.instMesh.setMatrixAt(rec.instanceId, _dummy.matrix);
+                }
+            }
 
-                const offset = part.radialDist * factor;
-                part.object.position.set(
-                    bx + part.radialDir.x * offset,
-                    by + part.radialDir.y * offset,
-                    bz + part.radialDir.z * offset
-                );
+            for (let i = 0; i < instancedGroups.length; i++) {
+                instancedGroups[i].instanceMatrix.needsUpdate = true;
             }
 
             if (explosionGuideLines) {
@@ -1643,8 +1636,8 @@
         }
 
         /**
-         * Aplica materiais PBR correspondentes ao estado de destaque das Ligações de Hidrogênio
-         * e do par de bases selecionado/inspecionado.
+         * Aplica realce cromático nas instâncias conforme destaque de Ligações de H e par selecionado.
+         * Materiais sólidos permanecem opacos (sem custo de ordenação transparente).
          */
         function applyVisualModeMaterials() {
             const dimOthers = state.highlightHBonds;
@@ -1655,32 +1648,35 @@
                 const isHBond = part.category === 'hbond';
                 const isHighlightedPair = activePair !== -1 && part.pairIndex === activePair;
 
-                for (let j = 0; j < part.meshes.length; j++) {
-                    const mesh = part.meshes[j];
-                    const solidMat = mesh.userData.solidMat;
-                    mesh.material = solidMat;
-
+                for (let j = 0; j < part.instances.length; j++) {
+                    const rec = part.instances[j];
+                    _tmpColor.setHex(rec.colorHex);
                     if (isHBond) {
-                        solidMat.opacity = 1.0;
-                        solidMat.emissiveIntensity = isHighlightedPair ? 3.8 : (dimOthers ? 3.2 : 1.5);
-                    } else if (dimOthers && !isHighlightedPair) {
-                        solidMat.opacity = 0.26;
-                        solidMat.depthWrite = false;
-                        solidMat.emissiveIntensity = 0.02;
-                    } else {
-                        solidMat.opacity = 1.0;
-                        solidMat.depthWrite = true;
-                        solidMat.emissiveIntensity = isHighlightedPair ? 0.58 : (part.category === 'phosphate' ? 0.08 : 0.06);
+                        if (rec.isHalo) {
+                            const scaleGlow = isHighlightedPair ? 2.2 : (dimOthers ? 1.85 : 0.85);
+                            _tmpColor.multiplyScalar(scaleGlow);
+                        } else if (isHighlightedPair) {
+                            _tmpColor.lerp(_hoverTint, 0.35).multiplyScalar(1.55);
+                        } else if (dimOthers) {
+                            _tmpColor.multiplyScalar(1.35);
+                        }
+                    } else if (isHighlightedPair) {
+                        _tmpColor.lerp(_hoverTint, 0.28).multiplyScalar(1.35);
+                    } else if (dimOthers) {
+                        _tmpColor.multiplyScalar(0.18);
                     }
-                }
-
-                // Halo luminoso das ligações de hidrogênio
-                if (isHBond && part.haloMesh) {
-                    part.haloMesh.material.opacity = isHighlightedPair
-                        ? 0.55
-                        : (dimOthers ? 0.44 : 0.16);
+                    rec.instMesh.setColorAt(rec.instanceId, _tmpColor);
                 }
             }
+
+            for (let i = 0; i < instancedGroups.length; i++) {
+                if (instancedGroups[i].instanceColor) {
+                    instancedGroups[i].instanceColor.needsUpdate = true;
+                }
+            }
+
+            sharedMaterials.hbond.emissiveIntensity = dimOthers ? 2.8 : 1.45;
+            sharedMaterials.hbondHalo.opacity = dimOthers ? 0.36 : 0.16;
         }
 
         /**
@@ -1689,8 +1685,9 @@
         function applyVisibilityFilters() {
             for (let i = 0; i < molecularParts.length; i++) {
                 const part = molecularParts[i];
-                part.object.visible = !!state.visibility[part.category];
+                part.visible = !!state.visibility[part.category];
             }
+            updateExplodedPositions(state.explodeFactor);
             updatePartsCounterUI();
         }
 
@@ -1719,12 +1716,12 @@
             for (let i = 0; i < molecularParts.length; i++) {
                 const part = molecularParts[i];
                 totalParts++;
-                const isVis = part.object.visible;
+                const isVis = part.visible;
                 if (isVis) visibleParts++;
 
                 counts[part.category]++;
                 if (part.category === 'hbond') {
-                    if (part.meta.bondType === 'AT') counts.hbondAT++;
+                    if (part.bondType === 'AT') counts.hbondAT++;
                     else counts.hbondCG++;
                 }
             }
@@ -1736,8 +1733,8 @@
             document.getElementById('count-total').textContent = totalParts;
             document.getElementById('badge-visible-mini').textContent = `${visibleParts}/${totalParts}`;
 
-            const pct = totalParts > 0 ? Math.round((visibleParts / totalParts) * 100) : 0;
-            document.getElementById('visible-progress-bar').style.width = `${pct}%`;
+            const ratio = totalParts > 0 ? visibleParts / totalParts : 0;
+            document.getElementById('visible-progress-bar').style.transform = `scaleX(${ratio.toFixed(4)})`;
 
             document.getElementById('cnt-backbone').textContent = backboneTotal;
             document.getElementById('cnt-phosphate').textContent = counts.phosphate;
@@ -1841,23 +1838,29 @@
         const ttTitle = document.getElementById('tt-title');
         const ttSubtitle = document.getElementById('tt-subtitle');
         const ttDetails = document.getElementById('tt-details');
+        let lastTooltipKey = '';
+        let cachedTooltipSize = { w: 240, h: 95 };
 
         function showTooltip(meta, clientX, clientY) {
-            ttDot.style.backgroundColor = meta.colorHex;
-            ttDot.style.boxShadow = `0 0 8px ${meta.colorHex}`;
-            ttTitle.textContent = meta.title;
-            ttSubtitle.textContent = meta.subtitle;
-            ttDetails.innerHTML = `
+            const key = `${meta.title}|${meta.pairLabel}|${meta.strand}|${meta.hbondsText}`;
+            if (key !== lastTooltipKey) {
+                lastTooltipKey = key;
+                ttDot.style.backgroundColor = meta.colorHex;
+                ttDot.style.boxShadow = `0 0 8px ${meta.colorHex}`;
+                ttTitle.textContent = meta.title;
+                ttSubtitle.textContent = meta.subtitle;
+                ttDetails.innerHTML = `
         <div>• ${meta.pairLabel}</div>
         <div>• ${meta.strand}</div>
         <div class="text-cyan-300/90">• ${meta.hbondsText}</div>
       `;
+                cachedTooltipSize.w = tooltipEl.offsetWidth || 240;
+                cachedTooltipSize.h = tooltipEl.offsetHeight || 95;
+            }
 
-            // Posiciona com segurança dentro da viewport
             const pad = 16;
-            const rect = tooltipEl.getBoundingClientRect();
-            const ttW = rect.width || 240;
-            const ttH = rect.height || 95;
+            const ttW = cachedTooltipSize.w;
+            const ttH = cachedTooltipSize.h;
 
             let left = clientX + pad;
             let top = clientY + pad;
@@ -1867,15 +1870,14 @@
             left = Math.max(12, left);
             top = Math.max(12, top);
 
-            tooltipEl.style.left = `${left}px`;
-            tooltipEl.style.top = `${top}px`;
+            tooltipEl.style.left = '0px';
+            tooltipEl.style.top = '0px';
             tooltipEl.style.opacity = '1';
-            tooltipEl.style.transform = 'translateY(0)';
+            tooltipEl.style.transform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)`;
         }
 
         function hideTooltip() {
             tooltipEl.style.opacity = '0';
-            tooltipEl.style.transform = 'translateY(4px)';
         }
 
         function performRaycast(isClick = false) {
@@ -1890,30 +1892,39 @@
             }
 
             raycaster.setFromCamera(pointerNDC, camera);
-            const visibleTargets = raycastTargets.filter((m) => m.userData.partRef.object.visible);
-            const hits = raycaster.intersectObjects(visibleTargets, false);
+            const hits = raycaster.intersectObjects(pickableMeshes, false);
 
-            if (hits.length > 0) {
-                const partRef = hits[0].object.userData.partRef;
-                document.body.style.cursor = 'pointer';
+            let hitPart = null;
+            for (let i = 0; i < hits.length; i++) {
+                const h = hits[i];
+                const records = h.object.userData.records;
+                const rec = records && h.instanceId !== undefined ? records[h.instanceId] : null;
+                if (rec && rec.part && rec.part.visible) {
+                    hitPart = rec.part;
+                    break;
+                }
+            }
+
+            if (hitPart) {
+                if (renderer && renderer.domElement) renderer.domElement.style.cursor = 'pointer';
 
                 if (isClick) {
-                    state.lockedPairIndex = state.lockedPairIndex === partRef.pairIndex ? -1 : partRef.pairIndex;
+                    state.lockedPairIndex = state.lockedPairIndex === hitPart.pairIndex ? -1 : hitPart.pairIndex;
                     showToast(
                         state.lockedPairIndex !== -1
-                            ? `Par #${partRef.pairIndex + 1} fixado: ${partRef.meta.title}`
+                            ? `Par #${hitPart.pairIndex + 1} fixado: ${hitPart.meta.title}`
                             : 'Seleção liberada'
                     );
                 }
 
-                if (state.hoveredPairIndex !== partRef.pairIndex) {
-                    state.hoveredPairIndex = partRef.pairIndex;
+                if (state.hoveredPairIndex !== hitPart.pairIndex) {
+                    state.hoveredPairIndex = hitPart.pairIndex;
                     applyVisualModeMaterials();
                     highlightSequencePill();
                 }
-                showTooltip(partRef.meta, pointerScreen.x, pointerScreen.y);
+                showTooltip(hitPart.meta, pointerScreen.x, pointerScreen.y);
             } else {
-                document.body.style.cursor = 'grab';
+                if (renderer && renderer.domElement) renderer.domElement.style.cursor = 'grab';
                 if (isClick && state.lockedPairIndex !== -1) {
                     state.lockedPairIndex = -1;
                     applyVisualModeMaterials();
@@ -1955,15 +1966,25 @@
             camera.position.set(0, 2.5, 24.5);
 
             renderer = new THREE.WebGLRenderer({
-                antialias: true,
+                antialias: !isMobileDevice,
                 alpha: true,
                 powerPreference: 'high-performance',
             });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.18;
+            renderer.toneMappingExposure = 1.12;
             container.appendChild(renderer.domElement);
+            canvasRect = renderer.domElement.getBoundingClientRect();
+
+            // Ambiente IBL leve via PMREM + RoomEnvironment para reflexos PBR limpos
+            const pmrem = new THREE.PMREMGenerator(renderer);
+            const room = new RoomEnvironment();
+            envRT = pmrem.fromScene(room, 0.04);
+            scene.environment = envRT.texture;
+            room.dispose();
+            pmrem.dispose();
 
             // OrbitControls com amortecimento suave
             controls = new OrbitControls(camera, renderer.domElement);
@@ -1974,24 +1995,27 @@
             controls.minDistance = 7;
             controls.maxDistance = 60;
             controls.target.set(0, 0, 0);
+            controls.addEventListener('start', () => {
+                cameraResetAnim = null;
+            });
 
             // Iluminação de estúdio/laboratório PBR (Key + Fill + Rim + Hemisphere)
-            const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.95);
+            const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.85);
             scene.add(hemiLight);
 
-            const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
+            const keyLight = new THREE.DirectionalLight(0xffffff, 1.75);
             keyLight.position.set(14, 18, 16);
             scene.add(keyLight);
 
-            const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+            const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.8);
             fillLight.position.set(-16, -6, 12);
             scene.add(fillLight);
 
-            const rimLight = new THREE.DirectionalLight(0xa855f7, 0.9);
+            const rimLight = new THREE.DirectionalLight(0xa855f7, 0.85);
             rimLight.position.set(0, 10, -18);
             scene.add(rimLight);
 
-            const coreLight = new THREE.PointLight(0x22d3ee, 1.1, 30);
+            const coreLight = new THREE.PointLight(0x22d3ee, 1.0, 30);
             coreLight.position.set(0, 0, 0);
             scene.add(coreLight);
 
@@ -2000,7 +2024,7 @@
             scene.add(dnaRootGroup);
 
             // Campo sutil de partículas laboratoriais no fundo
-            const pCount = 260;
+            const pCount = isMobileDevice ? 120 : 260;
             const pPos = new Float32Array(pCount * 3);
             for (let i = 0; i < pCount; i++) {
                 pPos[i * 3] = (Math.random() - 0.5) * 65;
@@ -2144,7 +2168,7 @@
                 applyVisualModeMaterials();
                 showToast(
                     state.highlightHBonds
-                        ? 'Ligações de Hidrogênio em destaque (2× A=T vs 3× C≡G)'
+                        ? 'Ligações de hidrogênio em destaque (2× A=T vs 3× C≡G)'
                         : 'Destaque de ligações de hidrogênio desativado'
                 );
             });
@@ -2268,7 +2292,7 @@
             }
 
             if (typeof ResizeObserver === 'function') {
-                const hudBoundsObserver = new ResizeObserver(() => updateMobileHudBounds());
+                hudBoundsObserver = new ResizeObserver(() => updateMobileHudBounds());
                 if (headerEl) hudBoundsObserver.observe(headerEl);
                 if (bottomDockEl) hudBoundsObserver.observe(bottomDockEl);
             }
@@ -2278,16 +2302,18 @@
 
             domEl.addEventListener('pointermove', (e) => {
                 if (e.pointerType === 'touch') return;
-                const rect = domEl.getBoundingClientRect();
-                pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-                pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                pointerNDC.x = ((e.clientX - canvasRect.left) / Math.max(1, canvasRect.width)) * 2 - 1;
+                pointerNDC.y = -((e.clientY - canvasRect.top) / Math.max(1, canvasRect.height)) * 2 + 1;
                 pointerScreen.x = e.clientX;
                 pointerScreen.y = e.clientY;
                 isPointerInsideCanvas = true;
+                pointerDirty = true;
             });
 
             domEl.addEventListener('pointerleave', () => {
                 isPointerInsideCanvas = false;
+                pointerDirty = false;
+                domEl.style.cursor = 'grab';
                 hideTooltip();
                 if (state.hoveredPairIndex !== -1) {
                     state.hoveredPairIndex = -1;
@@ -2304,12 +2330,11 @@
             domEl.addEventListener('pointerup', (e) => {
                 const dx = e.clientX - pointerDownPos.x;
                 const dy = e.clientY - pointerDownPos.y;
-                const tapLimit = e.pointerType === 'touch' ? 12 : 6;
+                const tapLimit = e.pointerType === 'touch' ? 14 : 6;
                 // Apenas considera clique se o usuário não arrastou a câmera
                 if (Math.hypot(dx, dy) < tapLimit) {
-                    const rect = domEl.getBoundingClientRect();
-                    pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-                    pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                    pointerNDC.x = ((e.clientX - canvasRect.left) / Math.max(1, canvasRect.width)) * 2 - 1;
+                    pointerNDC.y = -((e.clientY - canvasRect.top) / Math.max(1, canvasRect.height)) * 2 + 1;
                     pointerScreen.x = e.clientX;
                     pointerScreen.y = e.clientY;
                     performRaycast(true);
@@ -2318,13 +2343,78 @@
 
             // Responsividade no redimensionamento e rotação da janela
             function handleDnaResize() {
+                if (!renderer || isDisposed) return;
+                const mobileNow = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileNow ? 1.5 : 2));
                 camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
                 camera.updateProjectionMatrix();
                 renderer.setSize(window.innerWidth, window.innerHeight);
+                canvasRect = renderer.domElement.getBoundingClientRect();
                 updateMobileHudBounds();
             }
             window.addEventListener('resize', handleDnaResize);
             window.addEventListener('orientationchange', () => setTimeout(handleDnaResize, 120));
+
+            document.addEventListener('visibilitychange', () => {
+                isTabHidden = document.hidden;
+                if (isTabHidden) {
+                    if (rafId !== null) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                } else if (!isDisposed) {
+                    clock.getDelta();
+                    if (rafId === null) rafId = requestAnimationFrame(animate);
+                }
+            });
+
+            if (motionQuery && motionQuery.addEventListener) {
+                motionQuery.addEventListener('change', (ev) => {
+                    prefersReducedMotion = !!ev.matches;
+                });
+            }
+
+            renderer.domElement.addEventListener('webglcontextlost', (e) => {
+                e.preventDefault();
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            });
+            renderer.domElement.addEventListener('webglcontextrestored', () => {
+                if (!isTabHidden && !isDisposed && rafId === null) {
+                    clock.getDelta();
+                    rafId = requestAnimationFrame(animate);
+                }
+            });
+
+            window.addEventListener('pagehide', disposeDnaViewer);
+        }
+
+        function disposeDnaViewer() {
+            if (isDisposed) return;
+            isDisposed = true;
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            if (hudBoundsObserver) {
+                hudBoundsObserver.disconnect();
+                hudBoundsObserver = null;
+            }
+            clearCurrentDNA();
+            Object.values(sharedGeos).forEach((g) => g && g.dispose && g.dispose());
+            Object.values(sharedMaterials).forEach((m) => m && m.dispose && m.dispose());
+            if (particleField) {
+                if (particleField.geometry) particleField.geometry.dispose();
+                if (particleField.material) particleField.material.dispose();
+            }
+            if (envRT) {
+                envRT.dispose();
+                envRT = null;
+            }
+            if (controls && controls.dispose) controls.dispose();
+            if (renderer && renderer.dispose) renderer.dispose();
         }
 
         /* -----------------------------------------------------------------------
@@ -2333,71 +2423,83 @@
         const clock = new THREE.Clock();
 
         function animate() {
-            requestAnimationFrame(animate);
+            if (isDisposed || isTabHidden) {
+                rafId = null;
+                return;
+            }
+            rafId = requestAnimationFrame(animate);
 
             const delta = Math.min(clock.getDelta(), 0.05);
             const elapsed = clock.getElapsedTime();
+            const motionAllowed = !prefersReducedMotion;
 
             // 1. Rotação suave contínua da dupla-hélice
-            if (state.isRotating && dnaRootGroup) {
+            if (state.isRotating && dnaRootGroup && motionAllowed) {
                 dnaRootGroup.rotation.y += delta * 0.55 * state.rotationSpeed;
             }
 
-            // 2. Interpolação suave do Fator de Explosão
+            // 2. Pulso luminoso nas Ligações de Hidrogênio + Interpolação suave do Fator de Explosão
+            const pulse = motionAllowed
+                ? 0.5 + 0.5 * Math.sin(elapsed * (state.highlightHBonds ? 4.8 : 2.6))
+                : 0.5;
+            const haloPulseScale = 1 + pulse * (state.highlightHBonds ? 0.22 : 0.08);
+
             const diffExplode = state.targetExplodeFactor - state.explodeFactor;
             if (Math.abs(diffExplode) > 0.0005) {
-                state.explodeFactor += diffExplode * Math.min(1, delta * 7.5);
-                updateExplodedPositions(state.explodeFactor);
+                if (motionAllowed) {
+                    state.explodeFactor += diffExplode * (1 - Math.exp(-7.5 * delta));
+                } else {
+                    state.explodeFactor = state.targetExplodeFactor;
+                }
+                updateExplodedPositions(state.explodeFactor, haloPulseScale);
             } else if (state.explodeFactor !== state.targetExplodeFactor) {
                 state.explodeFactor = state.targetExplodeFactor;
-                updateExplodedPositions(state.explodeFactor);
+                updateExplodedPositions(state.explodeFactor, haloPulseScale);
+            } else if (motionAllowed && hbondHaloInstMesh && state.visibility.hbond) {
+                // Atualiza suavemente apenas o halo pulsante das pontes de H
+                const haloRecords = hbondHaloInstMesh.userData.records;
+                const axialStretch = 1 + state.explodeFactor * 0.28;
+                for (let i = 0; i < haloRecords.length; i++) {
+                    const rec = haloRecords[i];
+                    if (!rec.part.visible) continue;
+                    const offset = rec.radialDist * state.explodeFactor;
+                    _dummy.position.set(
+                        rec.basePos.x + rec.radialDir.x * offset,
+                        rec.basePos.y * axialStretch + rec.radialDir.y * offset,
+                        rec.basePos.z + rec.radialDir.z * offset
+                    );
+                    _dummy.quaternion.copy(rec.quat);
+                    _dummy.scale.set(rec.scale.x * haloPulseScale, rec.scale.y, rec.scale.z * haloPulseScale);
+                    _dummy.updateMatrix();
+                    hbondHaloInstMesh.setMatrixAt(rec.instanceId, _dummy.matrix);
+                }
+                hbondHaloInstMesh.instanceMatrix.needsUpdate = true;
             }
 
-            // 3. Pulso luminoso animado nas Ligações de Hidrogênio
-            const pulse = 0.5 + 0.5 * Math.sin(elapsed * (state.highlightHBonds ? 4.8 : 2.6));
-            const activePair = state.hoveredPairIndex !== -1 ? state.hoveredPairIndex : state.lockedPairIndex;
-
-            for (let i = 0; i < hbondParts.length; i++) {
-                const hPart = hbondParts[i];
-                if (!hPart.object.visible) continue;
-
-                const isPairActive = activePair !== -1 && hPart.pairIndex === activePair;
-                const baseEmissive = state.highlightHBonds ? 3.0 : 1.45;
-                const pulseAmp = state.highlightHBonds || isPairActive ? 1.15 : 0.35;
-                const finalEmissive = baseEmissive + pulse * pulseAmp + (isPairActive ? 1.2 : 0);
-
-                for (let m = 0; m < hPart.meshes.length; m++) {
-                    const mat = hPart.meshes[m].material;
-                    if (mat && 'emissiveIntensity' in mat) {
-                        mat.emissiveIntensity = finalEmissive;
-                    }
-                }
-
-                if (hPart.haloMesh) {
-                    const baseHalo = isPairActive ? 0.52 : (state.highlightHBonds ? 0.40 : 0.14);
-                    hPart.haloMesh.material.opacity = baseHalo + pulse * (state.highlightHBonds ? 0.18 : 0.07);
-                    const scalePulse = 1 + pulse * (state.highlightHBonds ? 0.22 : 0.08);
-                    hPart.haloMesh.scale.x = scalePulse;
-                    hPart.haloMesh.scale.z = scalePulse;
-                }
+            if (state.visibility.hbond) {
+                const baseEmissive = state.highlightHBonds ? 2.8 : 1.35;
+                const pulseAmp = state.highlightHBonds ? 0.9 : 0.3;
+                sharedMaterials.hbond.emissiveIntensity = baseEmissive + pulse * pulseAmp;
+                sharedMaterials.hbondHalo.opacity = (state.highlightHBonds ? 0.34 : 0.14) + pulse * (state.highlightHBonds ? 0.14 : 0.06);
             }
 
             // 4. Movimento sutil das partículas de fundo
-            if (particleField) {
+            if (particleField && motionAllowed) {
                 particleField.rotation.y = elapsed * 0.018;
             }
 
             // 5. Animação suave de reset de câmera
             if (cameraResetAnim) {
-                cameraResetAnim.t += delta * 2.4;
+                cameraResetAnim.t += motionAllowed ? delta * 2.4 : 1;
                 const ease = 1 - Math.pow(1 - Math.min(cameraResetAnim.t, 1), 3);
                 camera.position.lerpVectors(cameraResetAnim.startPos, cameraResetAnim.endPos, ease);
                 controls.target.lerpVectors(cameraResetAnim.startTarget, cameraResetAnim.endTarget, ease);
                 if (cameraResetAnim.t >= 1) cameraResetAnim = null;
             }
 
-            // 6. Raycasting contínuo suave no hover
-            if (isPointerInsideCanvas) {
+            // 6. Raycasting sob demanda (apenas quando ponteiro moveu)
+            if (isPointerInsideCanvas && pointerDirty) {
+                pointerDirty = false;
                 performRaycast(false);
             }
 

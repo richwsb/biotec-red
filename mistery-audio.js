@@ -41,7 +41,7 @@
         // Normalized [0..1] user slider levels per bus
         const busLevels = {
             ambience: 0.62,
-            music: 0.58,
+            music: 0.78,
             sfx: 0.85,
             ui: 0.72
         };
@@ -49,7 +49,7 @@
         // Base headroom multipliers per bus (keeps mix below -1 dBTP)
         const BUS_HEADROOM = {
             ambience: 0.55,
-            music: 0.52,
+            music: 0.95,
             sfx: 0.92,
             ui: 0.82
         };
@@ -366,7 +366,7 @@
                     bassFilter.type = 'lowpass';
                     bassFilter.frequency.value = 250;
                     bassGain.gain.setValueAtTime(0.001, now);
-                    bassGain.gain.linearRampToValueAtTime(0.24, now + 0.055);
+                    bassGain.gain.linearRampToValueAtTime(0.36, now + 0.055);
                     bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.25);
                     bassOsc.connect(bassFilter).connect(bassGain).connect(musicBus);
                     bassOsc.onended = () => {
@@ -378,7 +378,7 @@
                     // Muffled Rhodes-like chord
                     const padFilter = ctx.createBiquadFilter();
                     padFilter.type = 'lowpass';
-                    padFilter.frequency.value = 600;
+                    padFilter.frequency.value = 850;
                     padFilter.connect(musicBus);
 
                     let remaining = ch.notes.length;
@@ -389,7 +389,7 @@
                         osc.type = 'sine';
                         osc.frequency.setValueAtTime(freq, startAt);
                         g.gain.setValueAtTime(0.001, startAt);
-                        g.gain.linearRampToValueAtTime(0.046, startAt + 0.16);
+                        g.gain.linearRampToValueAtTime(0.095, startAt + 0.16);
                         g.gain.exponentialRampToValueAtTime(0.001, startAt + 2.7);
                         osc.connect(g).connect(padFilter);
                         osc.onended = () => {

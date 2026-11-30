@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1220" />
-    <title>BioForense 3D — Laboratório Interativo de Análise de DNA</title>
+    <title>BioForense 3D: laboratório interativo de análise de DNA</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1220'/><path d='M12 6h8M14 6v6l-5 10a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-10V6' stroke='%2322d3ee' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
 
     <!-- Tipografia Científica: Space Grotesk + Inter + JetBrains Mono -->
@@ -192,7 +192,7 @@
             font-weight: 600;
             white-space: nowrap;
             cursor: not-allowed;
-            transition: all 0.25s ease;
+            transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
         }
 
         .step-pill .step-num {
@@ -207,7 +207,7 @@
             font-variant-numeric: tabular-nums;
             background: rgba(148, 163, 184, 0.14);
             color: var(--text-secondary);
-            transition: all 0.25s var(--ease-out);
+            transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
         }
 
         .step-pill.unlocked {
@@ -367,7 +367,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
         }
 
         .collapse-btn:hover {
@@ -459,7 +459,7 @@
             justify-content: center;
             gap: 8px;
             box-shadow: 0 6px 18px rgba(8, 145, 178, 0.32);
-            transition: all 0.2s ease;
+            transition: transform 0.2s var(--ease-out), filter 0.2s ease, opacity 0.2s ease;
         }
 
         @media (hover: hover) and (pointer: fine) {
@@ -508,7 +508,7 @@
             font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
 
         .btn-secondary:hover:not(:disabled) {
@@ -603,7 +603,7 @@
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
 
         .suspect-choice-btn:hover {
@@ -721,7 +721,7 @@
             line-height: 1.45;
             opacity: 0;
             pointer-events: none;
-            transition: all 0.28s ease;
+            transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
         }
 
         #feedback-toast.show {
@@ -1183,7 +1183,7 @@
 
             <div class="panel-body">
                 <div>
-                    <h1 class="stage-title" id="hud-stage-title">Coleta da Evidência Biológica</h1>
+                    <h1 class="stage-title" id="hud-stage-title">1. Coleta da evidência biológica</h1>
                     <p class="stage-objective" id="hud-stage-objective">
                         Coletar o vestígio biológico da lâmina forense com swab estéril e transferi-lo para o microtubo
                         sem contaminação.
@@ -1258,7 +1258,7 @@
             <div class="report-header">
                 <div>
                     <span class="report-badge">CORRESPONDÊNCIA CONFIRMADA • CODIS STR</span>
-                    <h2 class="report-title">Laudo Pericial de Genética Forense</h2>
+                    <h2 class="report-title">Laudo pericial de genética forense</h2>
                 </div>
                 <button id="btn-close-report" class="collapse-btn" title="Fechar visualização do laudo">✕</button>
             </div>
@@ -1332,16 +1332,15 @@
             </table>
 
             <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 18px;">
-                <strong>Conclusão Pericial:</strong> Os perfis genéticos obtidos a partir da amostra biológica
-                <strong>EV-01</strong> e da amostra de referência do <strong>Suspeito B</strong> apresentam identidade
-                completa em todos os seis marcadores autossômicos STR analisados. Os perfis dos Suspeitos A e C foram
-                excluídos por divergência alélica.
+                <strong>Conclusão pericial:</strong> Os perfis genéticos da amostra biológica EV-01 e da amostra de
+                referência do Suspeito B coincidem nos seis marcadores autossômicos STR analisados. Os Suspeitos A e C
+                foram excluídos por divergência alélica.
             </p>
 
             <div class="report-actions">
-                <button id="btn-inspect-3d" class="btn-secondary" style="flex: 1;">Inspecionar Mesa 3D</button>
+                <button id="btn-inspect-3d" class="btn-secondary" style="flex: 1;">Inspecionar mesa 3D</button>
                 <button id="btn-restart-exp" class="btn-primary btn-emerald" style="flex: 1.4;">↻ Reiniciar
-                    Experimento</button>
+                    experimento</button>
             </div>
         </div>
     </div>
@@ -1352,6 +1351,7 @@
     <script type="module">
         import * as THREE from 'three';
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
         // =========================================================================
         // 1. MOTOR DE ÁUDIO PROCEDURAL (WEB AUDIO API)
@@ -1622,6 +1622,15 @@
         // =========================================================================
         // 3. UTILITÁRIOS PROCEDURAIS (CANVAS TEXTURES & HELPERS)
         // =========================================================================
+        const isMobileDevice =
+            window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        let prefersReducedMotion = !!(motionQuery && motionQuery.matches);
+        let isTabHidden = document.hidden;
+        let isDisposed = false;
+        let rafId = null;
+        const activeTimeouts = new Set();
+
         function createCanvasTexture(width, height, drawFn) {
             const canvas = document.createElement('canvas');
             canvas.width = width;
@@ -1630,7 +1639,7 @@
             drawFn(ctx, width, height);
             const tex = new THREE.CanvasTexture(canvas);
             tex.colorSpace = THREE.SRGBColorSpace;
-            tex.anisotropy = 4;
+            tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
             tex.needsUpdate = true;
             return { tex, canvas, ctx };
         }
@@ -1650,14 +1659,22 @@
         const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
         camera.position.set(-12.2, 3.1, 4.9);
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        const renderer = new THREE.WebGLRenderer({ antialias: !isMobileDevice, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
+        renderer.toneMappingExposure = 1.12;
         container.appendChild(renderer.domElement);
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const roomEnv = new RoomEnvironment();
+        const envRT = pmrem.fromScene(roomEnv, 0.04);
+        scene.environment = envRT.texture;
+        roomEnv.dispose();
+        pmrem.dispose();
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
@@ -1687,24 +1704,27 @@
             5: { pos: new THREE.Vector3(12.0, 2.25, 4.45), look: new THREE.Vector3(12.0, 1.45, -0.35) }
         };
 
+        let stationSpotTargetX = STATION_X[1];
+        const _focusOffset = new THREE.Vector3();
+
         function focusStation(stageNum) {
             const preset = CAMERA_PRESETS[stageNum];
             if (!preset) return;
+            stationSpotTargetX = STATION_X[stageNum] ?? 0;
             const aspect = window.innerWidth / Math.max(1, window.innerHeight);
             cameraTransition.targetLook.copy(preset.look);
             if (aspect < 0.85) {
-                // Em celulares retrato, afasta levemente a câmera para enquadrar toda a estação 3D
                 const pullFactor = Math.min(1.52, Math.max(1.12, 0.92 / aspect));
-                const offset = preset.pos.clone().sub(preset.look).multiplyScalar(pullFactor);
-                offset.y += 0.25;
-                cameraTransition.targetPos.copy(preset.look).add(offset);
+                _focusOffset.copy(preset.pos).sub(preset.look).multiplyScalar(pullFactor);
+                _focusOffset.y += 0.25;
+                cameraTransition.targetPos.copy(preset.look).add(_focusOffset);
             } else {
                 cameraTransition.targetPos.copy(preset.pos);
             }
             cameraTransition.active = true;
         }
 
-        // Iluminação Base (Controlada para transição UV suave na Etapa 4)
+        // Iluminação Base + 1 SpotLight dinâmico acompanhando a estação ativa
         const ambientLight = new THREE.AmbientLight(0xcbe4ff, 0.55);
         scene.add(ambientLight);
 
@@ -1714,7 +1734,8 @@
         const mainDirLight = new THREE.DirectionalLight(0xffffff, 1.35);
         mainDirLight.position.set(4, 12, 8);
         mainDirLight.castShadow = true;
-        mainDirLight.shadow.mapSize.set(2048, 2048);
+        const shadowSize = isMobileDevice ? 1024 : 2048;
+        mainDirLight.shadow.mapSize.set(shadowSize, shadowSize);
         mainDirLight.shadow.camera.left = -20;
         mainDirLight.shadow.camera.right = 20;
         mainDirLight.shadow.camera.top = 8;
@@ -1722,56 +1743,57 @@
         mainDirLight.shadow.camera.near = 1;
         mainDirLight.shadow.camera.far = 30;
         mainDirLight.shadow.bias = -0.0005;
+        mainDirLight.shadow.normalBias = 0.025;
         scene.add(mainDirLight);
 
-        // Spots focados em cada uma das 5 estações
-        const stationLights = [];
-        Object.values(STATION_X).forEach((sx) => {
-            const spot = new THREE.SpotLight(0xe0f2fe, 2.2, 12, Math.PI / 4, 0.55, 1.2);
-            spot.position.set(sx, 5.2, 1.8);
-            spot.target.position.set(sx, 0, 0);
-            scene.add(spot);
-            scene.add(spot.target);
-            stationLights.push(spot);
-        });
+        const stationSpotLight = new THREE.SpotLight(0xe0f2fe, 2.3, 13, Math.PI / 4, 0.55, 1.2);
+        stationSpotLight.position.set(STATION_X[1], 5.2, 1.8);
+        stationSpotLight.target.position.set(STATION_X[1], 0, 0);
+        scene.add(stationSpotLight);
+        scene.add(stationSpotLight.target);
 
         // =========================================================================
-        // 5. MATERIAIS COMPARTILHADOS (REUTILIZAÇÃO PARA 60 FPS)
+        // 5. MATERIAIS COMPARTILHADOS (OTIMIZADOS SEM TRANSMISSION PASS DUPLO)
         // =========================================================================
         const MAT = {
-            labMetalDark: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.38, metalness: 0.65 }),
-            labMetalLight: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.8 }),
-            labWhitePlastic: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.08 }),
-            labSlateBody: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45, metalness: 0.25 }),
-            labAccentBlue: new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.32, metalness: 0.15 }),
-            labAccentCyan: new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.25, metalness: 0.2, emissive: 0x0891b2, emissiveIntensity: 0.35 }),
+            labMetalDark: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.38, metalness: 0.65, envMapIntensity: 0.75 }),
+            labMetalLight: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.8, envMapIntensity: 0.85 }),
+            labWhitePlastic: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.08, envMapIntensity: 0.5 }),
+            labSlateBody: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45, metalness: 0.25, envMapIntensity: 0.6 }),
+            labAccentBlue: new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.32, metalness: 0.15, envMapIntensity: 0.5 }),
+            labAccentCyan: new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.25, metalness: 0.2, emissive: 0x0891b2, emissiveIntensity: 0.35, envMapIntensity: 0.55 }),
             glassClear: new THREE.MeshPhysicalMaterial({
                 color: 0xe0f2fe,
                 roughness: 0.08,
-                metalness: 0.0,
-                transmission: 0.82,
+                metalness: 0.05,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.06,
                 transparent: true,
-                opacity: 0.55,
-                ior: 1.48,
-                thickness: 0.25
+                opacity: 0.32,
+                depthWrite: false,
+                envMapIntensity: 1.05
             }),
             glassAmber: new THREE.MeshPhysicalMaterial({
                 color: 0xd97706,
                 roughness: 0.12,
-                metalness: 0.05,
-                transmission: 0.62,
+                metalness: 0.08,
+                clearcoat: 0.9,
+                clearcoatRoughness: 0.08,
                 transparent: true,
-                opacity: 0.78,
-                ior: 1.5
+                opacity: 0.68,
+                depthWrite: false,
+                envMapIntensity: 0.95
             }),
             tubePlastic: new THREE.MeshPhysicalMaterial({
                 color: 0xf1f5f9,
                 roughness: 0.15,
-                metalness: 0.0,
-                transmission: 0.68,
+                metalness: 0.04,
+                clearcoat: 0.85,
+                clearcoatRoughness: 0.08,
                 transparent: true,
-                opacity: 0.62,
-                ior: 1.45
+                opacity: 0.42,
+                depthWrite: false,
+                envMapIntensity: 0.95
             }),
             bloodSample: new THREE.MeshPhysicalMaterial({
                 color: 0x881337,
@@ -1779,16 +1801,18 @@
                 metalness: 0.05,
                 clearcoat: 0.9,
                 emissive: 0x4c0519,
-                emissiveIntensity: 0.25
+                emissiveIntensity: 0.25,
+                envMapIntensity: 0.75
             }),
             reagentLiquid: new THREE.MeshPhysicalMaterial({
                 color: 0x38bdf8,
                 roughness: 0.1,
-                transmission: 0.6,
+                clearcoat: 0.9,
                 transparent: true,
-                opacity: 0.72,
+                opacity: 0.62,
                 emissive: 0x0284c7,
-                emissiveIntensity: 0.25
+                emissiveIntensity: 0.25,
+                envMapIntensity: 0.9
             }),
             loadingDye: new THREE.MeshStandardMaterial({
                 color: 0x2563eb,
@@ -1965,90 +1989,83 @@
         }
 
         // =========================================================================
-        // 8. CONSTRUTORES PROCEDURAIS REUTILIZÁVEIS (MICROTUBO, MICROPIPETA, DNA)
+        // 8. CONSTRUTORES PROCEDURAIS REUTILIZÁVEIS (GEOMETRIAS COMPARTILHADAS)
         // =========================================================================
+        const SHARED_GEO = {
+            tubeCone: new THREE.CylinderGeometry(0.11, 0.032, 0.28, 20, 1, false),
+            tubeBody: new THREE.CylinderGeometry(0.115, 0.11, 0.34, 20, 1, true),
+            tubeRim: new THREE.TorusGeometry(0.118, 0.014, 10, 24),
+            tubeLiquid: new THREE.CylinderGeometry(0.092, 0.028, 0.25, 16),
+            tubePellet: new THREE.SphereGeometry(0.042, 12, 10),
+            tubeSupernatant: new THREE.CylinderGeometry(0.095, 0.048, 0.32, 16),
+            tubeCap: new THREE.CylinderGeometry(0.12, 0.12, 0.045, 20),
+            tubeTab: new THREE.BoxGeometry(0.07, 0.025, 0.06),
+            rackBase: new THREE.BoxGeometry(0.95, 0.06, 0.55),
+            rackTop: new THREE.BoxGeometry(0.95, 0.05, 0.55),
+            rackPost: new THREE.CylinderGeometry(0.025, 0.025, 0.32, 10),
+            pipHandle: new THREE.CylinderGeometry(0.055, 0.048, 0.62, 16),
+            pipGrip: new THREE.CylinderGeometry(0.06, 0.058, 0.18, 16),
+            pipHook: new THREE.BoxGeometry(0.04, 0.035, 0.14),
+            pipPlunger: new THREE.CylinderGeometry(0.032, 0.032, 0.14, 14),
+            pipShaft: new THREE.CylinderGeometry(0.036, 0.018, 0.38, 14),
+            pipTip: new THREE.CylinderGeometry(0.022, 0.006, 0.26, 12),
+            pipTipLiquid: new THREE.CylinderGeometry(0.016, 0.005, 0.18, 10),
+        };
+        const supernatantSharedMat = new THREE.MeshPhysicalMaterial({
+            color: 0x38bdf8,
+            roughness: 0.08,
+            clearcoat: 0.9,
+            transparent: true,
+            opacity: 0.62,
+            emissive: 0x06b6d4,
+            emissiveIntensity: 0.42,
+            envMapIntensity: 0.9
+        });
+        const pelletSharedMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6, emissive: 0x94a3b8, emissiveIntensity: 0.2 });
+
         function createMicrotube({ hasSample = false, liquidLevel = 0, closed = false } = {}) {
             const group = new THREE.Group();
 
-            // Parte cônica inferior
-            const cone = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.11, 0.032, 0.28, 20, 1, false),
-                MAT.tubePlastic.clone()
-            );
+            const cone = new THREE.Mesh(SHARED_GEO.tubeCone, MAT.tubePlastic);
             cone.position.y = 0.14;
             cone.castShadow = true;
             group.add(cone);
 
-            // Corpo cilíndrico superior
-            const body = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.115, 0.11, 0.34, 20, 1, true),
-                MAT.tubePlastic.clone()
-            );
+            const body = new THREE.Mesh(SHARED_GEO.tubeBody, MAT.tubePlastic);
             body.position.y = 0.45;
             body.castShadow = true;
             group.add(body);
 
-            // Aro superior
-            const rim = new THREE.Mesh(
-                new THREE.TorusGeometry(0.118, 0.014, 10, 24),
-                MAT.labWhitePlastic
-            );
+            const rim = new THREE.Mesh(SHARED_GEO.tubeRim, MAT.labWhitePlastic);
             rim.rotation.x = Math.PI / 2;
             rim.position.y = 0.62;
             group.add(rim);
 
-            // Líquido interno ajustável
             const liquidMat = hasSample ? MAT.bloodSample.clone() : MAT.reagentLiquid.clone();
-            const liquid = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.092, 0.028, 0.25, 16),
-                liquidMat
-            );
+            const liquid = new THREE.Mesh(SHARED_GEO.tubeLiquid, liquidMat);
             liquid.position.y = 0.14;
             liquid.scale.y = Math.max(0.001, liquidLevel);
             liquid.visible = liquidLevel > 0.01;
             group.add(liquid);
 
-            // Pellet de restos celulares (visível após centrifugação)
-            const pellet = new THREE.Mesh(
-                new THREE.SphereGeometry(0.042, 12, 10),
-                new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6, emissive: 0x94a3b8, emissiveIntensity: 0.2 })
-            );
+            const pellet = new THREE.Mesh(SHARED_GEO.tubePellet, pelletSharedMat);
             pellet.scale.set(1, 0.65, 1);
             pellet.position.y = 0.055;
             pellet.visible = false;
             group.add(pellet);
 
-            // Sobrenadante aquoso purificado (azul-ciano translúcido)
-            const supernatant = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.095, 0.048, 0.32, 16),
-                new THREE.MeshPhysicalMaterial({
-                    color: 0x38bdf8,
-                    roughness: 0.08,
-                    transmission: 0.65,
-                    transparent: true,
-                    opacity: 0.72,
-                    emissive: 0x06b6d4,
-                    emissiveIntensity: 0.42
-                })
-            );
+            const supernatant = new THREE.Mesh(SHARED_GEO.tubeSupernatant, supernatantSharedMat);
             supernatant.position.y = 0.25;
             supernatant.visible = false;
             group.add(supernatant);
 
-            // Tampa articulada
             const capPivot = new THREE.Group();
             capPivot.position.set(0, 0.62, -0.115);
-            const capMesh = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.12, 0.12, 0.045, 20),
-                MAT.tubePlastic.clone()
-            );
+            const capMesh = new THREE.Mesh(SHARED_GEO.tubeCap, MAT.tubePlastic);
             capMesh.position.set(0, 0.02, 0.115);
             capPivot.add(capMesh);
 
-            const capTab = new THREE.Mesh(
-                new THREE.BoxGeometry(0.07, 0.025, 0.06),
-                MAT.labWhitePlastic
-            );
+            const capTab = new THREE.Mesh(SHARED_GEO.tubeTab, MAT.labWhitePlastic);
             capTab.position.set(0, 0.02, 0.24);
             capPivot.add(capTab);
 
@@ -2060,19 +2077,19 @@
 
         function createTubeRack() {
             const rack = new THREE.Group();
-            const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.06, 0.55), MAT.labAccentBlue);
+            const base = new THREE.Mesh(SHARED_GEO.rackBase, MAT.labAccentBlue);
             base.position.y = 0.03;
             base.receiveShadow = true;
             base.castShadow = true;
             rack.add(base);
 
-            const topPlate = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.05, 0.55), MAT.labAccentBlue);
+            const topPlate = new THREE.Mesh(SHARED_GEO.rackTop, MAT.labAccentBlue);
             topPlate.position.y = 0.34;
             topPlate.castShadow = true;
             rack.add(topPlate);
 
             [[-0.42, -0.22], [0.42, -0.22], [-0.42, 0.22], [0.42, 0.22]].forEach(([px, pz]) => {
-                const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.32, 10), MAT.labWhitePlastic);
+                const post = new THREE.Mesh(SHARED_GEO.rackPost, MAT.labWhitePlastic);
                 post.position.set(px, 0.18, pz);
                 rack.add(post);
             });
@@ -2081,42 +2098,32 @@
 
         function createMicropipette() {
             const group = new THREE.Group();
-            // Corpo ergonômico
-            const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.62, 16), MAT.labWhitePlastic);
+            const handle = new THREE.Mesh(SHARED_GEO.pipHandle, MAT.labWhitePlastic);
             handle.position.y = 0.85;
             handle.castShadow = true;
             group.add(handle);
 
-            // Faixa azul identificadora
-            const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.058, 0.18, 16), MAT.labAccentBlue);
+            const grip = new THREE.Mesh(SHARED_GEO.pipGrip, MAT.labAccentBlue);
             grip.position.y = 0.98;
             group.add(grip);
 
-            // Gancho de apoio para dedo
-            const hook = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.035, 0.14), MAT.labAccentBlue);
+            const hook = new THREE.Mesh(SHARED_GEO.pipHook, MAT.labAccentBlue);
             hook.position.set(0, 1.12, -0.08);
             group.add(hook);
 
-            // Botão êmbolo superior
-            const plunger = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.14, 14), MAT.labAccentCyan);
+            const plunger = new THREE.Mesh(SHARED_GEO.pipPlunger, MAT.labAccentCyan);
             plunger.position.y = 1.22;
             group.add(plunger);
 
-            // Haste inferior
-            const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.018, 0.38, 14), MAT.labSlateBody);
+            const shaft = new THREE.Mesh(SHARED_GEO.pipShaft, MAT.labSlateBody);
             shaft.position.y = 0.36;
             group.add(shaft);
 
-            // Ponteira descartável amarela translúcida
-            const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.006, 0.26, 12), MAT.yellowTip);
+            const tip = new THREE.Mesh(SHARED_GEO.pipTip, MAT.yellowTip);
             tip.position.y = 0.06;
             group.add(tip);
 
-            // Líquido dentro da ponteira
-            const tipLiquid = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.016, 0.005, 0.18, 10),
-                MAT.reagentLiquid.clone()
-            );
+            const tipLiquid = new THREE.Mesh(SHARED_GEO.pipTipLiquid, MAT.reagentLiquid);
             tipLiquid.position.y = 0.03;
             tipLiquid.visible = false;
             group.add(tipLiquid);
@@ -2124,7 +2131,7 @@
             return { group, plunger, tipLiquid };
         }
 
-        // Constrói uma dupla-hélice de DNA 3D modulável (para Etapa 2 e Etapa 3 PCR)
+        // Constrói uma dupla-hélice de DNA 3D modulável (com pool compartilhado de materiais de bases)
         function createInteractiveDNAHelix(pairsCount = 14) {
             const root = new THREE.Group();
             const leftStrand = new THREE.Group();
@@ -2142,13 +2149,14 @@
             const backboneMatL = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65, roughness: 0.25 });
             const backboneMatR = new THREE.MeshStandardMaterial({ color: 0x818cf8, emissive: 0x4f46e5, emissiveIntensity: 0.65, roughness: 0.25 });
             const newBackboneMat = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.85, roughness: 0.2 });
+            const sharedBaseBarMats = baseColors.map(
+                (col) => new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.5 })
+            );
 
             const sphereGeo = new THREE.SphereGeometry(0.042, 10, 10);
             const barGeo = new THREE.CylinderGeometry(0.017, 0.017, radius, 8);
             barGeo.rotateZ(Math.PI / 2);
 
-            const leftBaseBars = [];
-            const rightBaseBars = [];
             const newPairsList = [];
 
             for (let i = 0; i < pairsCount; i++) {
@@ -2157,33 +2165,24 @@
                 const cx = Math.cos(angle) * radius;
                 const cz = Math.sin(angle) * radius;
 
-                // Nó esqueleto Esquerdo
                 const nodeL = new THREE.Mesh(sphereGeo, backboneMatL);
                 nodeL.position.set(cx, y, cz);
                 leftStrand.add(nodeL);
 
-                // Nó esqueleto Direito
                 const nodeR = new THREE.Mesh(sphereGeo, backboneMatR);
                 nodeR.position.set(-cx, y, -cz);
                 rightStrand.add(nodeR);
 
-                // Semi-base esquerda
-                const bColorA = baseColors[i % 4];
-                const bColorB = baseColors[(i + 2) % 4];
-                const barL = new THREE.Mesh(barGeo, new THREE.MeshStandardMaterial({ color: bColorA, emissive: bColorA, emissiveIntensity: 0.5 }));
+                const barL = new THREE.Mesh(barGeo, sharedBaseBarMats[i % 4]);
                 barL.position.set(cx * 0.5, y, cz * 0.5);
                 barL.rotation.y = -angle;
                 leftStrand.add(barL);
-                leftBaseBars.push(barL);
 
-                // Semi-base direita
-                const barR = new THREE.Mesh(barGeo, new THREE.MeshStandardMaterial({ color: bColorB, emissive: bColorB, emissiveIntensity: 0.5 }));
+                const barR = new THREE.Mesh(barGeo, sharedBaseBarMats[(i + 2) % 4]);
                 barR.position.set(-cx * 0.5, y, -cz * 0.5);
                 barR.rotation.y = -angle;
                 rightStrand.add(barR);
-                rightBaseBars.push(barR);
 
-                // Fitas complementares recém-sintetizadas (Extensão 72°C)
                 const compNodeForL = new THREE.Mesh(sphereGeo, newBackboneMat);
                 compNodeForL.position.set(-cx, y, -cz);
                 const compBarForL = new THREE.Mesh(barGeo, newBackboneMat);
@@ -2207,11 +2206,11 @@
                 newPairsList.push({ pairL, pairR });
             }
 
-            // Primers (pequenos fragmentos brilhantes ciano/amarelo que acoplam no Anelamento 58°C)
             const primerMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 1.2 });
-            const primerA = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.24, 6, 12), primerMat);
+            const primerGeo = new THREE.CapsuleGeometry(0.045, 0.24, 6, 12);
+            const primerA = new THREE.Mesh(primerGeo, primerMat);
             primerA.position.set(-0.65, -0.52, 0.25);
-            const primerB = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.24, 6, 12), primerMat);
+            const primerB = new THREE.Mesh(primerGeo, primerMat);
             primerB.position.set(0.65, 0.52, -0.25);
             primersGroup.add(primerA, primerB);
             primersGroup.visible = false;
@@ -2419,9 +2418,14 @@
         cfFrontPanel.rotation.x = -0.35;
         centrifugeGroup.add(cfFrontPanel);
 
-        // Visor digital RPM (CanvasTexture dinâmica)
+        // Visor digital RPM (CanvasTexture dinâmica com cache)
         const cfDisplayObj = createCanvasTexture(256, 128, () => { });
+        let lastCfDisplayKey = '';
         function updateCentrifugeDisplay(rpm, statusText = 'PRONTO') {
+            const rpmRounded = Math.round(rpm);
+            const key = `${rpmRounded}|${statusText}`;
+            if (key === lastCfDisplayKey) return;
+            lastCfDisplayKey = key;
             const { ctx, canvas, tex } = cfDisplayObj;
             ctx.fillStyle = '#04121f';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -2431,7 +2435,7 @@
             ctx.fillStyle = rpm > 100 ? '#34d399' : '#38bdf8';
             ctx.font = 'bold 46px monospace';
             ctx.textAlign = 'center';
-            ctx.fillText(`${Math.round(rpm).toLocaleString('pt-BR')}`, canvas.width / 2, 62);
+            ctx.fillText(`${rpmRounded.toLocaleString('pt-BR')}`, canvas.width / 2, 62);
             ctx.fillStyle = '#94a3b8';
             ctx.font = 'bold 20px monospace';
             ctx.fillText(`RPM  •  ${statusText}`, canvas.width / 2, 102);
@@ -2462,9 +2466,10 @@
         const rotorHub = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.18, 16), MAT.labAccentCyan);
         rotorHub.position.y = 0.04;
         cfRotor.add(rotorHub);
+        const cfHoleGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.13, 12);
         for (let i = 0; i < 8; i++) {
             const a = (i / 8) * Math.PI * 2;
-            const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.13, 12), MAT.blackRubber);
+            const hole = new THREE.Mesh(cfHoleGeo, MAT.blackRubber);
             hole.position.set(Math.cos(a) * 0.29, 0.01, Math.sin(a) * 0.29);
             cfRotor.add(hole);
         }
@@ -2516,7 +2521,7 @@
         lysisHoloGroup.add(lysisCellSphere);
 
         // InstancedMesh para fragmentos da membrana celular rompendo
-        const MEMBRANE_COUNT = 72;
+        const MEMBRANE_COUNT = isMobileDevice ? 40 : 72;
         const membraneInstanced = new THREE.InstancedMesh(
             new THREE.IcosahedronGeometry(0.045, 0),
             new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0ea5e9, emissiveIntensity: 0.8, transparent: true, opacity: 0.85 }),
@@ -2584,9 +2589,10 @@
         thermalBlock.position.set(0, 0.58, -0.08);
         pcrMachine.add(thermalBlock);
 
+        const pcrWellGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.17, 12);
         for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 4; c++) {
-                const well = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.17, 12), MAT.blackRubber);
+                const well = new THREE.Mesh(pcrWellGeo, MAT.blackRubber);
                 well.position.set(-0.27 + c * 0.18, 0.585, -0.24 + r * 0.16);
                 pcrMachine.add(well);
             }
@@ -2610,9 +2616,13 @@
         pcrLed.position.set(0.58, 0.34, 0.81);
         pcrMachine.add(pcrLed);
 
-        // Visor digital dinâmico do Termociclador
+        // Visor digital dinâmico do Termociclador (com cache)
         const pcrDisplayObj = createCanvasTexture(512, 224, () => { });
+        let lastPcrDisplayKey = '';
         function updatePCRDisplay(tempC, phaseLabel, cycle, copiesText = '2¹ = 2 cópias', accent = '#38bdf8') {
+            const key = `${tempC}|${phaseLabel}|${cycle}|${copiesText}|${accent}`;
+            if (key === lastPcrDisplayKey) return;
+            lastPcrDisplayKey = key;
             const { ctx, canvas, tex } = pcrDisplayObj;
             ctx.fillStyle = '#040d19';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -2679,7 +2689,7 @@
         st3.add(pcrDNA.root);
 
         // InstancedMesh para nuvem de cópias exponenciais de DNA (até 30 ciclos)
-        const PCR_CLOUD_MAX = 96;
+        const PCR_CLOUD_MAX = isMobileDevice ? 48 : 96;
         const pcrCloudMesh = new THREE.InstancedMesh(
             new THREE.CapsuleGeometry(0.028, 0.14, 4, 8),
             new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 1.15 }),
@@ -2761,9 +2771,11 @@
             new THREE.MeshPhysicalMaterial({
                 color: 0xbae6fd,
                 transparent: true,
-                opacity: 0.26,
-                roughness: 0.05,
-                transmission: 0.8
+                opacity: 0.22,
+                roughness: 0.06,
+                clearcoat: 0.9,
+                depthWrite: false,
+                envMapIntensity: 0.95
             })
         );
         bufferMesh.position.y = 0.1;
@@ -2773,10 +2785,11 @@
         const gelMat = new THREE.MeshPhysicalMaterial({
             color: 0xdbeafe,
             roughness: 0.14,
-            transmission: 0.72,
+            clearcoat: 0.85,
             transparent: true,
-            opacity: 0.54,
-            ior: 1.38
+            opacity: 0.44,
+            depthWrite: false,
+            envMapIntensity: 0.9
         });
         const gelBlock = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.11, 0.92), gelMat);
         gelBlock.position.set(0, 0.085, 0);
@@ -2815,36 +2828,40 @@
             DNA_PROFILES.C.bands
         ];
 
+        const wellRimGeo = new THREE.BoxGeometry(0.055, 0.03, 0.11);
+        const wellRimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+        const wellFillGeo = new THREE.BoxGeometry(0.045, 0.035, 0.095);
+        const gelBandGeo = new THREE.BoxGeometry(0.022, 0.024, 0.105);
+        const gelLadderMat = new THREE.MeshStandardMaterial({
+            color: 0x93c5fd,
+            emissive: 0x38bdf8,
+            emissiveIntensity: 0.15,
+            transparent: true,
+            opacity: 0.0
+        });
+        const gelSampleMat = new THREE.MeshStandardMaterial({
+            color: 0x3b82f6,
+            emissive: 0x2dd4bf,
+            emissiveIntensity: 0.15,
+            transparent: true,
+            opacity: 0.0
+        });
+
         LANE_Z.forEach((lz, laneIdx) => {
-            // Cavidade do poço
-            const wellRim = new THREE.Mesh(
-                new THREE.BoxGeometry(0.055, 0.03, 0.11),
-                new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
-            );
+            const wellRim = new THREE.Mesh(wellRimGeo, wellRimMat);
             wellRim.position.set(WELL_X, 0.132, lz);
             tankGroup.add(wellRim);
 
-            // Corante de carregamento dentro do poço
-            const fill = new THREE.Mesh(
-                new THREE.BoxGeometry(0.045, 0.035, 0.095),
-                MAT.loadingDye.clone()
-            );
+            const fill = new THREE.Mesh(wellFillGeo, MAT.loadingDye);
             fill.position.set(WELL_X, 0.134, lz);
             fill.visible = false;
             tankGroup.add(fill);
             wellFillMeshes.push(fill);
 
-            // Bandas de DNA que migrarão da esquerda (-0.50) para direita (+0.58)
+            const isLadder = laneIdx === 0;
+            const bandMat = isLadder ? gelLadderMat : gelSampleMat;
             laneBandConfigs[laneIdx].forEach((normPos) => {
-                const isLadder = laneIdx === 0;
-                const bandMat = new THREE.MeshStandardMaterial({
-                    color: isLadder ? 0x93c5fd : 0x3b82f6,
-                    emissive: isLadder ? 0x38bdf8 : 0x2dd4bf,
-                    emissiveIntensity: 0.15,
-                    transparent: true,
-                    opacity: 0.0
-                });
-                const bandMesh = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.024, 0.105), bandMat);
+                const bandMesh = new THREE.Mesh(gelBandGeo, bandMat);
                 bandMesh.position.set(WELL_X + 0.04, 0.118, lz);
                 tankGroup.add(bandMesh);
                 gelBands.push({
@@ -2858,7 +2875,7 @@
         });
 
         // InstancedMesh de Bolhas subindo nos eletrodos quando a tensão está ligada
-        const BUBBLE_COUNT = 80;
+        const BUBBLE_COUNT = isMobileDevice ? 40 : 80;
         const bubbleInstanced = new THREE.InstancedMesh(
             new THREE.SphereGeometry(0.015, 8, 8),
             new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.72 }),
@@ -2899,7 +2916,11 @@
         powerSupply.add(psBox);
 
         const psDisplayObj = createCanvasTexture(256, 128, () => { });
+        let lastPsDisplayKey = '';
         function updatePowerDisplay(volts, timeStr, isOn) {
+            const key = `${volts}|${timeStr}|${isOn ? 1 : 0}`;
+            if (key === lastPsDisplayKey) return;
+            lastPsDisplayKey = key;
             const { ctx, canvas, tex } = psDisplayObj;
             ctx.fillStyle = '#04101d';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -3054,16 +3075,19 @@
             return 0.75 - normPos * 1.70;
         }
 
-        // Colunas 3D clicáveis + Bandas Fluorescentes 3D
+        // Colunas 3D clicáveis + Bandas Fluorescentes 3D (geometrias e materiais compartilhados por coluna)
         const suspectColumnMeshes = {};
         const suspectBandGroups = {};
+        const colHitGeo = new THREE.BoxGeometry(0.48, 1.88, 0.03);
+        const strBandGeo = new THREE.BoxGeometry(0.36, 0.042, 0.025);
+        const strColMats = {};
 
         ['evidence', 'A', 'B', 'C'].forEach((key) => {
             const colX = STR_COL_X[key];
             const isEv = key === 'evidence';
 
             const colHitMesh = new THREE.Mesh(
-                new THREE.BoxGeometry(0.48, 1.88, 0.03),
+                colHitGeo,
                 new THREE.MeshBasicMaterial({
                     color: isEv ? 0x06b6d4 : 0x1e293b,
                     transparent: true,
@@ -3074,18 +3098,20 @@
             panelPivot.add(colHitMesh);
             suspectColumnMeshes[key] = colHitMesh;
 
+            const colMat = new THREE.MeshStandardMaterial({
+                color: isEv ? 0x22d3ee : 0x38bdf8,
+                emissive: isEv ? 0x06b6d4 : 0x0ea5e9,
+                emissiveIntensity: 1.45,
+                roughness: 0.2
+            });
+            strColMats[key] = colMat;
+
             const bandsArr = [];
             DNA_PROFILES[key].bands.forEach((normPos) => {
-                const bMat = new THREE.MeshStandardMaterial({
-                    color: isEv ? 0x22d3ee : 0x38bdf8,
-                    emissive: isEv ? 0x06b6d4 : 0x0ea5e9,
-                    emissiveIntensity: 1.45,
-                    roughness: 0.2
-                });
-                const bMesh = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.042, 0.025), bMat);
+                const bMesh = new THREE.Mesh(strBandGeo, colMat);
                 bMesh.position.set(colX, normBandToPanelY(normPos), 0.112);
                 panelPivot.add(bMesh);
-                bandsArr.push({ mesh: bMesh, mat: bMat, normPos });
+                bandsArr.push({ mesh: bMesh, mat: colMat, normPos });
             });
             suspectBandGroups[key] = bandsArr;
         });
@@ -3111,13 +3137,12 @@
         overlayBorder.position.y = -0.1;
         evidenceOverlayGroup.add(overlayBorder);
 
-        // Bandas guia do overlay + linhas horizontais finas
+        // Bandas guia do overlay + linhas horizontais finas (geometria e material compartilhados)
+        const ovBandGeo = new THREE.BoxGeometry(0.38, 0.026, 0.014);
+        const ovBandMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.92 });
         DNA_PROFILES.evidence.bands.forEach((normPos) => {
             const y = normBandToPanelY(normPos);
-            const ovBand = new THREE.Mesh(
-                new THREE.BoxGeometry(0.38, 0.026, 0.014),
-                new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.92 })
-            );
+            const ovBand = new THREE.Mesh(ovBandGeo, ovBandMat);
             ovBand.position.set(0, y, 0.008);
             evidenceOverlayGroup.add(ovBand);
         });
@@ -3125,13 +3150,12 @@
         // Linhas conectoras verdes brilhantes (exibidas quando Suspeito B é confirmado!)
         const matchLinesGroup = new THREE.Group();
         matchLinesGroup.visible = false;
+        const connLen = STR_COL_X.B - STR_COL_X.evidence;
+        const connGeo = new THREE.BoxGeometry(connLen, 0.014, 0.014);
+        const connMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
         DNA_PROFILES.evidence.bands.forEach((normPos) => {
             const y = normBandToPanelY(normPos);
-            const len = STR_COL_X.B - STR_COL_X.evidence;
-            const conn = new THREE.Mesh(
-                new THREE.BoxGeometry(len, 0.014, 0.014),
-                new THREE.MeshBasicMaterial({ color: 0x34d399 })
-            );
+            const conn = new THREE.Mesh(connGeo, connMat);
             conn.position.set((STR_COL_X.evidence + STR_COL_X.B) / 2, y, 0.13);
             matchLinesGroup.add(conn);
         });
@@ -3171,6 +3195,10 @@
         };
 
         const activeTweens = [];
+        const _tweenVecA = new THREE.Vector3();
+        const _tweenVecB = new THREE.Vector3();
+        const _tweenColA = new THREE.Color();
+        const _tweenColB = new THREE.Color();
 
         function addTween(duration, onUpdate, onComplete) {
             activeTweens.push({ elapsed: 0, duration, onUpdate, onComplete });
@@ -3178,6 +3206,15 @@
 
         function clearTweens() {
             activeTweens.length = 0;
+        }
+
+        function scheduleSafeTimeout(fn, delayMs) {
+            const id = setTimeout(() => {
+                activeTimeouts.delete(id);
+                fn();
+            }, delayMs);
+            activeTimeouts.add(id);
+            return id;
         }
 
         // =========================================================================
@@ -3190,14 +3227,17 @@
             state.busy = true;
             audio.playSwab();
 
-            const stainPos = new THREE.Vector3(-0.46, 0.16, 0.24);
+            const stainX = -0.46;
+            const stainY = 0.16;
+            const stainZ = 0.24;
             const startPos = swabGroup.position.clone();
             const startRot = swabGroup.rotation.clone();
+            _tweenVecA.set(stainX, stainY + 0.08, stainZ);
 
             // 1. Mover swab até a lâmina EV-01
             addTween(0.65, (t) => {
                 const e = easeInOutCubic(t);
-                swabGroup.position.lerpVectors(startPos, new THREE.Vector3(stainPos.x, stainPos.y + 0.08, stainPos.z), e);
+                swabGroup.position.lerpVectors(startPos, _tweenVecA, e);
                 swabGroup.rotation.set(
                     THREE.MathUtils.lerp(startRot.x, 0.35, e),
                     0,
@@ -3206,19 +3246,23 @@
             }, () => {
                 // 2. Esfregar em movimento circular sobre a mancha biológica
                 audio.playSwab();
+                _tweenColA.setHex(0xf8fafc);
+                _tweenColB.setHex(0x9f1239);
                 addTween(1.15, (t) => {
                     const angle = t * Math.PI * 6;
                     swabGroup.position.set(
-                        stainPos.x + Math.cos(angle) * 0.09,
-                        stainPos.y + 0.04,
-                        stainPos.z + Math.sin(angle) * 0.07
+                        stainX + Math.cos(angle) * 0.09,
+                        stainY + 0.04,
+                        stainZ + Math.sin(angle) * 0.07
                     );
-                    swabTipMat.color.lerpColors(new THREE.Color(0xf8fafc), new THREE.Color(0x9f1239), t);
+                    swabTipMat.color.lerpColors(_tweenColA, _tweenColB, t);
                 }, () => {
-                    // 3. Elevar swab pronto para transferência
+                    // 3. Elevar swab pronto para transferência (posição inicial fixa)
+                    const liftStart = swabGroup.position.clone();
+                    _tweenVecB.set(0.2, 1.05, 0.2);
                     addTween(0.45, (t) => {
                         const e = easeInOutCubic(t);
-                        swabGroup.position.lerpVectors(swabGroup.position, new THREE.Vector3(0.2, 1.05, 0.2), e);
+                        swabGroup.position.lerpVectors(liftStart, _tweenVecB, e);
                         swabGroup.rotation.set(0.05, 0, 0);
                     }, () => {
                         state.st1SwabCollected = true;
@@ -3266,9 +3310,9 @@
                         state.st1Transferred = true;
                         state.maxUnlockedStage = Math.max(state.maxUnlockedStage, 2);
                         state.busy = false;
-                        showToast('Amostra transferida e microtubo lacrado! Avançando para Extração...', 'success');
+                        showToast('Amostra transferida e microtubo lacrado. Avançando para a extração...', 'success');
                         refreshUIAndGuide();
-                        setTimeout(() => {
+                        scheduleSafeTimeout(() => {
                             if (state.stage === 1 && state.st1Transferred) goToStage(2);
                         }, 1250);
                     });
@@ -3311,13 +3355,15 @@
                         st2Pipette.plunger.position.y = THREE.MathUtils.lerp(1.14, 1.22, e);
                     }, () => {
                         // 4. Dispensar reagente no microtubo (nível de líquido sobe)
+                        _tweenColA.setHex(0x881337);
+                        _tweenColB.setHex(0x0ea5e9);
                         addTween(0.85, (t) => {
                             const e = easeInOutCubic(t);
                             st2Pipette.group.position.lerpVectors(tubeHover, tubeDip, Math.min(1, e * 2));
                             st2Pipette.plunger.position.y = THREE.MathUtils.lerp(1.22, 1.12, e);
                             st2Tube.liquid.visible = true;
                             st2Tube.liquid.scale.y = THREE.MathUtils.lerp(0.22, 1.25, e);
-                            st2Tube.liquidMat.color.lerpColors(new THREE.Color(0x881337), new THREE.Color(0x0ea5e9), e * 0.72);
+                            st2Tube.liquidMat.color.lerpColors(_tweenColA, _tweenColB, e * 0.72);
                         }, () => {
                             audio.playPipette();
                             st2Pipette.tipLiquid.visible = false;
@@ -3332,7 +3378,7 @@
                             }, () => {
                                 state.st2Pipetted = true;
                                 state.busy = false;
-                                showToast('Tampão de Lise + Proteinase K adicionados! Agora centrifugue a amostra.', 'success');
+                                showToast('Tampão de Lise e Proteinase K adicionados. Agora centrifugue a amostra.', 'success');
                                 refreshUIAndGuide();
                             });
                         });
@@ -3347,6 +3393,7 @@
             audio.playClick(540);
 
             const cfSlotPos = new THREE.Vector3(0.95 + 0.29, 0.54, 0.05);
+            const arcMid = new THREE.Vector3(-0.15, 1.45, 0.25);
 
             // 1. Abrir tampa da centrífuga e mover tubo para o rotor
             addTween(0.7, (t) => {
@@ -3355,21 +3402,20 @@
             }, () => {
                 addTween(0.75, (t) => {
                     const e = easeInOutCubic(t);
-                    const mid = new THREE.Vector3(-0.15, 1.45, 0.25);
                     if (e < 0.5) {
-                        st2Tube.group.position.lerpVectors(ST2_TUBE_HOME, mid, e * 2);
+                        st2Tube.group.position.lerpVectors(ST2_TUBE_HOME, arcMid, e * 2);
                     } else {
-                        st2Tube.group.position.lerpVectors(mid, cfSlotPos, (e - 0.5) * 2);
+                        st2Tube.group.position.lerpVectors(arcMid, cfSlotPos, (e - 0.5) * 2);
                     }
                 }, () => {
-                    // 2. Fechar tampa e iniciar centrifugação a 14.000 RPM
+                    // 2. Fechar tampa e iniciar centrifugação a 14.000 RPM (rotação independente de framerate)
                     addTween(0.45, (t) => {
                         cfLidPivot.rotation.x = THREE.MathUtils.lerp(-1.28, 0, easeInOutCubic(t));
                     }, () => {
                         audio.playCentrifuge(4.0);
                         const origCfX = centrifugeGroup.position.x;
 
-                        addTween(4.0, (t) => {
+                        addTween(4.0, (t, dtStep) => {
                             let rpm = 0;
                             if (t < 0.35) {
                                 rpm = 14000 * easeInOutCubic(t / 0.35);
@@ -3378,15 +3424,13 @@
                             } else {
                                 rpm = 14000 * (1 - easeInOutCubic((t - 0.72) / 0.28));
                             }
-                            cfRotor.rotation.y += (rpm / 14000) * 0.65;
-                            // Posiciona tubo girando junto ao rotor
+                            cfRotor.rotation.y += (rpm / 14000) * 39 * (dtStep || 0.016);
                             const a = -cfRotor.rotation.y;
                             st2Tube.group.position.set(
                                 0.95 + Math.cos(a) * 0.29,
                                 0.54,
                                 0.05 + Math.sin(a) * 0.29
                             );
-                            // Vibração sutil da centrífuga
                             const vib = (rpm / 14000) * 0.009;
                             centrifugeGroup.position.x = origCfX + Math.sin(t * 140) * vib;
                             updateCentrifugeDisplay(rpm, rpm > 200 ? 'CENTRIFUG.' : 'FINALIZANDO');
@@ -3399,7 +3443,6 @@
                             addTween(0.5, (t) => {
                                 cfLidPivot.rotation.x = THREE.MathUtils.lerp(0, -1.2, easeInOutCubic(t));
                             }, () => {
-                                // Exibe separação de fases: pellet branco + sobrenadante aquoso com DNA
                                 st2Tube.liquid.visible = false;
                                 st2Tube.pellet.visible = true;
                                 st2Tube.supernatant.visible = true;
@@ -3414,7 +3457,7 @@
                                     state.st2Centrifuged = true;
                                     state.maxUnlockedStage = Math.max(state.maxUnlockedStage, 3);
                                     state.busy = false;
-                                    showToast('Separação concluída! Pellet celular no fundo e DNA purificado no sobrenadante.', 'success');
+                                    showToast('Separação concluída: pellet celular no fundo e DNA purificado no sobrenadante.', 'success');
                                     refreshUIAndGuide();
                                 });
                             });
@@ -3433,11 +3476,11 @@
                 state.busy = true;
                 audio.playClick(680);
                 const blockPos = new THREE.Vector3(-0.25, 0.56, 0.0);
+                const mid = new THREE.Vector3(-0.8, 1.32, 0.3);
                 const startPos = st3Tube.group.position.clone();
 
                 addTween(0.75, (t) => {
                     const e = easeInOutCubic(t);
-                    const mid = new THREE.Vector3(-0.8, 1.32, 0.3);
                     if (e < 0.5) {
                         st3Tube.group.position.lerpVectors(startPos, mid, e * 2);
                     } else {
@@ -3528,7 +3571,7 @@
                 }, () => {
                     state.st3Step = 4;
                     state.busy = false;
-                    showToast('Ciclo 1 completo: 1 dupla-hélice originou 2 cópias idênticas!', 'success');
+                    showToast('Ciclo 1 completo: 1 dupla-hélice gerou 2 cópias idênticas.', 'success');
                     refreshUIAndGuide();
                 });
                 return;
@@ -3581,7 +3624,7 @@
                     audio.playSuccessChord();
                     state.maxUnlockedStage = Math.max(state.maxUnlockedStage, 4);
                     state.busy = false;
-                    showToast('Amplificação exponencial concluída: 1.073.741.824 cópias dos loci STR!', 'success');
+                    showToast('Amplificação concluída: 1.073.741.824 cópias dos loci STR.', 'success');
                     refreshUIAndGuide();
                 });
             }
@@ -3603,12 +3646,13 @@
             let currentWell = 0;
             const loadNextWell = () => {
                 if (currentWell >= LANE_Z.length) {
+                    const retStart = st4Pipette.group.position.clone();
                     addTween(0.45, (t) => {
-                        st4Pipette.group.position.lerpVectors(st4Pipette.group.position, ST4_PIP_HOME, easeInOutCubic(t));
+                        st4Pipette.group.position.lerpVectors(retStart, ST4_PIP_HOME, easeInOutCubic(t));
                     }, () => {
                         state.st4WellsLoaded = true;
                         state.busy = false;
-                        showToast('Ladder e amostras de DNA carregados nos 5 poços do gel!', 'success');
+                        showToast('Ladder e amostras de DNA carregados nos 5 poços do gel.', 'success');
                         refreshUIAndGuide();
                     });
                     return;
@@ -3650,9 +3694,10 @@
                 const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
                 updatePowerDisplay(120, timeStr, true);
 
+                gelLadderMat.opacity = Math.min(0.45, e * 0.7);
+                gelSampleMat.opacity = Math.min(0.45, e * 0.7);
                 gelBands.forEach((b) => {
                     b.mesh.position.x = THREE.MathUtils.lerp(b.startX, b.targetX, e);
-                    b.mat.opacity = Math.min(0.45, e * 0.7);
                 });
             }, () => {
                 state.st4PowerOn = false;
@@ -3661,7 +3706,7 @@
                 updatePowerDisplay(0, '45:00 FIM', false);
                 audio.playThermalBeep('high');
                 state.busy = false;
-                showToast('Corrida eletroforética finalizada! Ative a Luz UV para revelar as bandas de DNA.', 'success');
+                showToast('Corrida eletroforética finalizada. Ative a luz UV para revelar as bandas de DNA.', 'success');
                 refreshUIAndGuide();
             });
         }
@@ -3673,7 +3718,7 @@
 
             if (state.st4UVActive) {
                 state.maxUnlockedStage = Math.max(state.maxUnlockedStage, 5);
-                showToast('Transiluminador UV ativado! Bandas fluorescentes de DNA reveladas (SYBR Safe).', 'success');
+                showToast('Transiluminador UV ativado. Bandas de DNA reveladas com SYBR Safe.', 'success');
             }
             refreshUIAndGuide();
         }
@@ -3721,28 +3766,26 @@
 
                 // Destaca bandas coincidentes em verde esmeralda brilhante + linhas conectoras
                 ['evidence', 'B'].forEach((k) => {
-                    suspectBandGroups[k].forEach((b) => {
-                        b.mat.color.setHex(0x34d399);
-                        b.mat.emissive.setHex(0x10b981);
-                        b.mat.emissiveIntensity = 2.4;
-                    });
+                    strColMats[k].color.setHex(0x34d399);
+                    strColMats[k].emissive.setHex(0x10b981);
+                    strColMats[k].emissiveIntensity = 2.4;
                 });
                 matchLinesGroup.visible = true;
                 refreshUIAndGuide();
-                showToast('Correspondência 100% confirmada nos 6 loci STR com o Suspeito B!', 'success');
-                setTimeout(() => openReportModal(), 700);
+                showToast('Correspondência confirmada nos 6 loci STR com o Suspeito B.', 'success');
+                scheduleSafeTimeout(() => openReportModal(), 700);
             } else {
                 audio.playError();
                 const div = DNA_PROFILES[suspectKey].divergentLoci.join(', ');
                 showToast(
-                    `Exclusão Forense (Suspeito ${suspectKey}): divergência alélica detectada nos loci ${div}. Alinhe a coluna de Evidência para encontrar 100% de correspondência.`,
+                    `Suspeito ${suspectKey} excluído: divergência alélica nos loci ${div}. Alinhe a coluna EV-01 aos outros perfis.`,
                     'error',
                     5600
                 );
                 const btn = document.querySelector(`.suspect-choice-btn[data-suspect="${suspectKey}"]`);
                 if (btn) {
                     btn.classList.add('wrong');
-                    setTimeout(() => btn.classList.remove('wrong'), 1800);
+                    scheduleSafeTimeout(() => btn.classList.remove('wrong'), 1800);
                 }
             }
         }
@@ -3753,7 +3796,7 @@
         registerInteractable({
             id: 'st1-swab',
             object: swabGroup,
-            label: 'Swab Estéril',
+            label: 'Swab estéril',
             hint: 'Clique para coletar a mancha biológica na lâmina EV-01',
             enabledFn: () => state.stage === 1 && !state.st1SwabCollected && !state.busy,
             onClick: actionSwabCollect
@@ -3762,7 +3805,7 @@
         registerInteractable({
             id: 'st1-tube',
             object: st1Tube.group,
-            label: 'Microtubo Eppendorf (Aberto)',
+            label: 'Microtubo Eppendorf (aberto)',
             hint: 'Clique para transferir a amostra do swab e lacrar o tubo',
             enabledFn: () => state.stage === 1 && state.st1SwabCollected && !state.st1Transferred && !state.busy,
             onClick: actionTransferToTube
@@ -3789,7 +3832,7 @@
         registerInteractable({
             id: 'st2-centrifuge',
             object: centrifugeGroup,
-            label: 'Microcentrífuga de Bancada',
+            label: 'Microcentrífuga de bancada',
             hint: 'Clique para inserir o microtubo e centrifugar a 14.000 RPM',
             enabledFn: () => state.stage === 2 && state.st2Pipetted && !state.st2Centrifuged && !state.busy,
             onClick: actionRunCentrifuge
@@ -3798,7 +3841,7 @@
         registerInteractable({
             id: 'st3-tube',
             object: st3Tube.group,
-            label: 'Microtubo com DNA Purificado',
+            label: 'Microtubo com DNA purificado',
             hint: 'Clique para inserir no bloco térmico do Termociclador',
             enabledFn: () => state.stage === 3 && !state.st3TubeInserted && !state.busy,
             onClick: actionPCRNextStep
@@ -3816,7 +3859,7 @@
         registerInteractable({
             id: 'st4-pipette',
             object: st4Pipette.group,
-            label: 'Micropipeta (Carregamento de Gel)',
+            label: 'Micropipeta (carregamento do gel)',
             hint: 'Clique para aplicar o Ladder e as amostras nos poços do gel',
             enabledFn: () => state.stage === 4 && !state.st4WellsLoaded && !state.busy,
             onClick: actionLoadGelWells
@@ -3825,7 +3868,7 @@
         registerInteractable({
             id: 'st4-gel',
             object: gelBlock,
-            label: 'Gel de Agarose (Poços)',
+            label: 'Gel de agarose (poços)',
             hint: 'Clique para carregar as amostras de DNA nos poços',
             enabledFn: () => state.stage === 4 && !state.st4WellsLoaded && !state.busy,
             onClick: actionLoadGelWells
@@ -3834,7 +3877,7 @@
         registerInteractable({
             id: 'st4-power',
             object: powerSupply,
-            label: 'Fonte de Energia (120 V)',
+            label: 'Fonte de energia (120 V)',
             hint: 'Clique para ligar a corrente elétrica e iniciar a migração do DNA',
             enabledFn: () => state.stage === 4 && state.st4WellsLoaded && !state.st4MigrationDone && !state.busy,
             onClick: actionRunElectrophoresis
@@ -3843,7 +3886,7 @@
         registerInteractable({
             id: 'st4-uv',
             object: uvSwitchGroup,
-            label: 'Botão Transiluminador UV',
+            label: 'Botão do transiluminador UV',
             hint: 'Clique para ligar/desligar a Luz UV fluorescente',
             enabledFn: () => state.stage === 4 && state.st4MigrationDone && !state.busy,
             onClick: () => actionToggleUV()
@@ -3853,7 +3896,7 @@
             registerInteractable({
                 id: `st5-col-${key}`,
                 object: suspectColumnMeshes[key],
-                label: `Perfil STR — Suspeito ${key}`,
+                label: `Perfil STR: Suspeito ${key}`,
                 hint: 'Clique para sobrepor a coluna da Evidência sobre este perfil',
                 enabledFn: () => state.stage === 5,
                 onClick: () => snapOverlayToColumn(key)
@@ -3866,71 +3909,90 @@
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2();
         let hoveredItem = null;
+        let pointerDirty = false;
+        let pointerClientX = 0;
+        let pointerClientY = 0;
         let pointerDownPos = { x: 0, y: 0 };
+        let canvasRect = renderer.domElement.getBoundingClientRect();
+        const tmpEnabledObjects = [];
+        const _hoverBox = new THREE.Box3();
+        const _hoverCenter = new THREE.Vector3();
+        const _hoverSize = new THREE.Vector3();
+
+        const hoverRing = new THREE.Mesh(
+            new THREE.TorusGeometry(0.45, 0.022, 8, 32),
+            new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.78, depthWrite: false })
+        );
+        hoverRing.rotation.x = Math.PI / 2;
+        hoverRing.visible = false;
+        scene.add(hoverRing);
 
         const tooltipEl = document.getElementById('hover-tooltip');
         const tooltipTitle = document.getElementById('tooltip-title');
         const tooltipSub = document.getElementById('tooltip-sub');
 
         function getHitInteractable(clientX, clientY) {
-            const rect = renderer.domElement.getBoundingClientRect();
-            pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-            pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+            pointer.x = ((clientX - canvasRect.left) / Math.max(1, canvasRect.width)) * 2 - 1;
+            pointer.y = -((clientY - canvasRect.top) / Math.max(1, canvasRect.height)) * 2 + 1;
             raycaster.setFromCamera(pointer, camera);
 
-            const enabledObjects = interactables
-                .filter((it) => it.enabledFn())
-                .map((it) => it.object);
+            tmpEnabledObjects.length = 0;
+            for (let i = 0; i < interactables.length; i++) {
+                if (interactables[i].enabledFn()) tmpEnabledObjects.push(interactables[i].object);
+            }
 
-            if (enabledObjects.length === 0) return null;
-            const hits = raycaster.intersectObjects(enabledObjects, true);
+            if (tmpEnabledObjects.length === 0) return null;
+            const hits = raycaster.intersectObjects(tmpEnabledObjects, true);
             if (hits.length === 0) return null;
 
             const hitId = hits[0].object.userData.interactId;
-            return interactables.find((it) => it.id === hitId) || null;
+            for (let i = 0; i < interactables.length; i++) {
+                if (interactables[i].id === hitId) return interactables[i];
+            }
+            return null;
         }
 
         function setHoverHighlight(item, active) {
             if (!item) return;
-            item.object.traverse((child) => {
-                if (child.isMesh && child.material && child.material.emissive) {
-                    if (active) {
-                        if (child.userData.origEmissiveHex === undefined) {
-                            child.userData.origEmissiveHex = child.material.emissive.getHex();
-                            child.userData.origEmissiveInt = child.material.emissiveIntensity;
-                        }
-                        child.material.emissive.setHex(0x22d3ee);
-                        child.material.emissiveIntensity = Math.max(0.45, child.userData.origEmissiveInt + 0.35);
-                    } else if (child.userData.origEmissiveHex !== undefined) {
-                        child.material.emissive.setHex(child.userData.origEmissiveHex);
-                        child.material.emissiveIntensity = child.userData.origEmissiveInt;
-                        delete child.userData.origEmissiveHex;
-                        delete child.userData.origEmissiveInt;
-                    }
-                }
-            });
+            if (active) {
+                item.object.scale.setScalar(1.03);
+                _hoverBox.setFromObject(item.object);
+                _hoverBox.getCenter(_hoverCenter);
+                _hoverBox.getSize(_hoverSize);
+                const r = Math.max(0.28, Math.min(1.1, Math.max(_hoverSize.x, _hoverSize.z) * 0.55));
+                hoverRing.position.set(_hoverCenter.x, Math.max(0.02, _hoverBox.min.y + 0.015), _hoverCenter.z);
+                hoverRing.scale.setScalar(r / 0.45);
+                hoverRing.visible = true;
+            } else {
+                item.object.scale.setScalar(1.0);
+                hoverRing.visible = false;
+            }
+        }
+
+        function positionHoverTooltip(cx, cy) {
+            const w = tooltipEl.offsetWidth || 180;
+            const h = tooltipEl.offsetHeight || 48;
+            const left = Math.max(10, Math.min(window.innerWidth - w - 20, cx));
+            const top = Math.max(20, Math.min(window.innerHeight - h - 10, cy));
+            tooltipEl.style.left = `${left}px`;
+            tooltipEl.style.top = `${top}px`;
         }
 
         renderer.domElement.addEventListener('pointermove', (e) => {
             if (e.pointerType === 'touch') return;
-            const hit = getHitInteractable(e.clientX, e.clientY);
-            if (hit !== hoveredItem) {
-                setHoverHighlight(hoveredItem, false);
-                hoveredItem = hit;
-                setHoverHighlight(hoveredItem, true);
-            }
+            pointerClientX = e.clientX;
+            pointerClientY = e.clientY;
+            pointerDirty = true;
+        });
 
+        renderer.domElement.addEventListener('pointerleave', () => {
+            pointerDirty = false;
             if (hoveredItem) {
-                renderer.domElement.style.cursor = 'pointer';
-                tooltipTitle.textContent = hoveredItem.label;
-                tooltipSub.textContent = hoveredItem.hint;
-                tooltipEl.style.left = `${e.clientX}px`;
-                tooltipEl.style.top = `${e.clientY}px`;
-                tooltipEl.classList.add('visible');
-            } else {
-                renderer.domElement.style.cursor = 'grab';
-                tooltipEl.classList.remove('visible');
+                setHoverHighlight(hoveredItem, false);
+                hoveredItem = null;
             }
+            renderer.domElement.style.cursor = 'grab';
+            tooltipEl.classList.remove('visible');
         });
 
         renderer.domElement.addEventListener('pointerdown', (e) => {
@@ -3941,7 +4003,7 @@
         renderer.domElement.addEventListener('pointerup', (e) => {
             const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
             const tapLimit = e.pointerType === 'touch' ? 14 : 7;
-            if (dist > tapLimit) return; // Ignora arrastes do OrbitControls
+            if (dist > tapLimit) return;
             const hit = getHitInteractable(e.clientX, e.clientY);
             if (hit && hit.enabledFn()) {
                 setHoverHighlight(hit, false);
@@ -4002,7 +4064,7 @@
 
             // --- ETAPA 1 ---
             if (state.stage === 1) {
-                hudStageTitle.textContent = '1. Coleta da Evidência Biológica';
+                hudStageTitle.textContent = '1. Coleta da evidência biológica';
                 hudStageObjective.textContent = 'Recolher o vestígio biológico da lâmina EV-01 com swab estéril e armazená-lo no microtubo.';
                 hudScienceText.textContent = 'Vestígios como sangue ou saliva preservam leucócitos e células epiteliais ricas em DNA nuclear. O uso de swab estéril e microtubo lacrado evita contaminação cruzada na cadeia de custódia.';
 
@@ -4013,16 +4075,16 @@
                     hudInstruction.textContent = 'Agora clique no microtubo aberto na estante para transferir a amostra e fechar a tampa.';
                     setGuideTarget(new THREE.Vector3(STATION_X[1] + 0.92, 0.08, 0.2), 0.85, 0.98);
                 } else {
-                    hudInstruction.textContent = 'Coleta finalizada com sucesso! Prossiga para a estação de Extração.';
+                    hudInstruction.textContent = 'Coleta concluída. Prossiga para a estação de extração.';
                     setGuideTarget(null);
-                    hudControls.innerHTML = `<button class="btn-primary btn-emerald" id="btn-go-st2">Avançar para Extração →</button>`;
+                    hudControls.innerHTML = `<button class="btn-primary btn-emerald" id="btn-go-st2">Avançar para extração</button>`;
                     document.getElementById('btn-go-st2').addEventListener('click', () => goToStage(2));
                 }
             }
 
             // --- ETAPA 2 ---
             else if (state.stage === 2) {
-                hudStageTitle.textContent = '2. Extração e Purificação do DNA';
+                hudStageTitle.textContent = '2. Extração e purificação do DNA';
                 hudStageObjective.textContent = 'Romper as membranas celulares (lise) e separar o DNA purificado dos detritos celulares por centrifugação.';
                 hudScienceText.textContent = 'O Tampão de Lise (com detergentes como SDS) dissolve a bicamada lipídica, enquanto a Proteinase K digere histonas e proteínas associadas. A centrifugação a 14.000 RPM sedimenta restos celulares no pellet, deixando o DNA solúvel no sobrenadante.';
 
@@ -4033,16 +4095,16 @@
                     hudInstruction.textContent = 'Clique na microcentrífuga de bancada para inserir o tubo e iniciar a rotação a 14.000 RPM.';
                     setGuideTarget(new THREE.Vector3(STATION_X[2] + 0.95, 0.08, 0.05), 1.9, 1.15);
                 } else {
-                    hudInstruction.textContent = 'DNA extraído e purificado! Observe a separação de fases no tubo e o holograma da lise celular.';
+                    hudInstruction.textContent = 'DNA extraído e purificado. Observe a separação de fases no tubo e o holograma da lise celular.';
                     setGuideTarget(null);
-                    hudControls.innerHTML = `<button class="btn-primary btn-emerald" id="btn-go-st3">Prosseguir para PCR (Amplificação) →</button>`;
+                    hudControls.innerHTML = `<button class="btn-primary btn-emerald" id="btn-go-st3">Prosseguir para PCR (amplificação)</button>`;
                     document.getElementById('btn-go-st3').addEventListener('click', () => goToStage(3));
                 }
             }
 
             // --- ETAPA 3 ---
             else if (state.stage === 3) {
-                hudStageTitle.textContent = '3. PCR — Amplificação de Loci STR';
+                hudStageTitle.textContent = '3. PCR: amplificação de loci STR';
                 hudStageObjective.textContent = 'Multiplicar exponencialmente regiões específicas do DNA (STRs) usando ciclos térmicos no termociclador.';
                 hudScienceText.textContent = 'A Reação em Cadeia da Polimerase (PCR) replica o DNA alvo em três temperaturas: Desnaturação (95 °C) abre a dupla-hélice; Anelamento (58 °C) liga os primers; Extensão (72 °C) permite à Taq polimerase sintetizar novas fitas (2ⁿ cópias).';
 
@@ -4050,7 +4112,7 @@
                 let btnLabel = '';
                 if (!state.st3TubeInserted) {
                     hudInstruction.textContent = 'Clique no microtubo (ou no termociclador) para inserir a amostra no bloco térmico e fechar a tampa.';
-                    btnLabel = 'Inserir Tubo no Termociclador';
+                    btnLabel = 'Inserir tubo no termociclador';
                     setGuideTarget(new THREE.Vector3(STATION_X[3] - 1.35, 0.08, 0.55), 0.85, 0.98);
                 } else if (state.st3Step === 1) {
                     hudInstruction.textContent = 'Inicie o Ciclo 1: aqueça o bloco a 95 °C (Desnaturação) para separar as duas fitas da dupla-hélice.';
@@ -4066,10 +4128,10 @@
                     setGuideTarget(new THREE.Vector3(STATION_X[3] - 0.25, 0.08, 0.05), 2.1, 1.25);
                 } else if (state.st3Step === 4) {
                     hudInstruction.textContent = 'Agora acelere a amplificação exponencial até completar os 30 ciclos térmicos (2³⁰ cópias).';
-                    btnLabel = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Acelerar até 30 Ciclos (2³⁰)</span>';
+                    btnLabel = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Acelerar até 30 ciclos (2³⁰)</span>';
                     setGuideTarget(new THREE.Vector3(STATION_X[3] - 0.25, 0.08, 0.05), 2.1, 1.25);
                 } else {
-                    hudInstruction.textContent = 'Amplificação concluída! Mais de 1 bilhão de cópias dos marcadores STR prontas para separação em gel.';
+                    hudInstruction.textContent = 'Amplificação concluída. Mais de 1 bilhão de cópias dos marcadores STR estão prontas para a eletroforese.';
                     setGuideTarget(null);
                 }
 
@@ -4086,7 +4148,7 @@
           </div>
           ${state.st3Step < 5
                         ? `<button class="btn-primary" id="btn-pcr-step" ${state.busy ? 'disabled' : ''}>${btnLabel}</button>`
-                        : `<button class="btn-primary btn-emerald" id="btn-go-st4">Prosseguir para Eletroforese →</button>`
+                        : `<button class="btn-primary btn-emerald" id="btn-go-st4">Prosseguir para eletroforese</button>`
                     }
         `;
                 const pcrBtn = document.getElementById('btn-pcr-step');
@@ -4097,32 +4159,32 @@
 
             // --- ETAPA 4 ---
             else if (state.stage === 4) {
-                hudStageTitle.textContent = '4. Análise — Eletroforese em Gel';
-                hudStageObjective.textContent = 'Separar os fragmentos de DNA amplificados por tamanho (pares de bases) sob campo elétrico e revelá-los sob Luz UV.';
+                hudStageTitle.textContent = '4. Análise: eletroforese em gel';
+                hudStageObjective.textContent = 'Separar os fragmentos de DNA amplificados por tamanho (pares de bases) sob campo elétrico e revelá-los sob luz UV.';
                 hudScienceText.textContent = 'Como o esqueleto açúcar-fosfato do DNA tem carga negativa, os fragmentos migram do cátodo (−) ao ânodo (+) através da malha de agarose. Fragmentos menores vencem menos atrito e avançam mais rápido.';
 
                 if (!state.st4WellsLoaded) {
                     hudInstruction.textContent = 'Clique na micropipeta (ou nos poços do gel) para carregar o marcador Ladder e as amostras amplificadas.';
                     setGuideTarget(new THREE.Vector3(STATION_X[4] - 1.62, 0.08, -0.32), 0.78, 1.48);
-                    hudControls.innerHTML = `<button class="btn-primary" id="btn-load-gel">Aplicar DNA nos Poços do Gel</button>`;
+                    hudControls.innerHTML = `<button class="btn-primary" id="btn-load-gel">Aplicar DNA nos poços do gel</button>`;
                     document.getElementById('btn-load-gel').addEventListener('click', actionLoadGelWells);
                 } else if (!state.st4MigrationDone) {
                     hudInstruction.textContent = 'Clique na fonte de energia digital (à direita da cuba) para aplicar 120 V e iniciar a migração.';
                     setGuideTarget(new THREE.Vector3(STATION_X[4] + 1.38, 0.08, -0.15), 1.45, 0.92);
-                    hudControls.innerHTML = `<button class="btn-primary" id="btn-run-electro" ${state.busy ? 'disabled' : ''}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Ligar Fonte (120 V)</span></button>`;
+                    hudControls.innerHTML = `<button class="btn-primary" id="btn-run-electro" ${state.busy ? 'disabled' : ''}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Ligar fonte (120 V)</span></button>`;
                     document.getElementById('btn-run-electro').addEventListener('click', actionRunElectrophoresis);
                 } else {
                     hudInstruction.textContent = state.st4UVActive
-                        ? 'Luz UV ativa! As bandas de DNA brilham em fluorescência verde-ciano. Avance para a Comparação Forense.'
-                        : 'Corrida concluída! Ative a Luz UV (Transiluminador) no botão abaixo ou no botão roxo da mesa.';
+                        ? 'Luz UV ligada. As bandas de DNA emitem fluorescência verde-ciano. Avance para a comparação forense.'
+                        : 'Corrida concluída. Ative a luz UV no botão abaixo ou no botão roxo da mesa.';
                     setGuideTarget(state.st4UVActive ? null : new THREE.Vector3(STATION_X[4] - 1.18, 0.16, 0.72), 0.52, 0.55);
 
                     hudControls.innerHTML = `
             <button class="btn-primary btn-uv ${state.st4UVActive ? 'uv-active' : ''}" id="btn-toggle-uv">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
-              <span>${state.st4UVActive ? 'Desligar Luz UV' : 'Ativar Luz UV (Transiluminador)'}</span>
+              <span>${state.st4UVActive ? 'Desligar luz UV' : 'Ativar luz UV (transiluminador)'}</span>
             </button>
-            ${state.st4UVActive ? `<button class="btn-primary btn-emerald" id="btn-go-st5">Prosseguir para Comparação STR →</button>` : ''}
+            ${state.st4UVActive ? `<button class="btn-primary btn-emerald" id="btn-go-st5">Prosseguir para comparação STR</button>` : ''}
           `;
                     document.getElementById('btn-toggle-uv').addEventListener('click', () => actionToggleUV());
                     const go5 = document.getElementById('btn-go-st5');
@@ -4132,19 +4194,19 @@
 
             // --- ETAPA 5 ---
             else if (state.stage === 5) {
-                hudStageTitle.textContent = '5. Comparação Forense (Perfil STR)';
+                hudStageTitle.textContent = '5. Comparação forense (perfil STR)';
                 hudStageObjective.textContent = 'Comparar o padrão de bandas dos 6 loci STR da amostra EV-01 com os perfis de referência dos Suspeitos A, B e C.';
                 hudScienceText.textContent = 'Short Tandem Repeats (STRs) são repetições curtas em tandem altamente polimórficas. Para confirmação positiva de identidade forense, todas as bandas alélicas da evidência precisam coincidir exatamente com o perfil de referência.';
                 setGuideTarget(null);
 
                 hudInstruction.textContent = state.st5Solved
-                    ? 'Identificação positiva concluída! O perfil do Suspeito B coincide em 100% dos 6 loci STR analisados.'
-                    : 'Deslize o controle abaixo (ou clique nas colunas em 3D) para sobrepor a Evidência EV-01 sobre os suspeitos e emita seu parecer.';
+                    ? 'Identificação concluída. O perfil do Suspeito B coincide nos 6 loci STR analisados.'
+                    : 'Deslize o controle abaixo (ou clique nas colunas 3D) para alinhar a amostra EV-01 aos suspeitos e emitir o parecer.';
 
                 hudControls.innerHTML = `
           <div class="slider-card">
             <div class="slider-header">
-              <span>Sobrepor Evidência EV-01</span>
+              <span>Sobrepor evidência EV-01</span>
               <span class="slider-target-badge" id="slider-target-label">Posição: Evidência</span>
             </div>
             <input type="range" id="str-overlay-slider" class="forensic-slider" min="0" max="3" step="0.02" value="${state.st5OverlayValue.toFixed(2)}" />
@@ -4152,14 +4214,14 @@
               <span>EV-01</span><span>Susp. A</span><span>Susp. B</span><span>Susp. C</span>
             </div>
           </div>
-          <div style="font-size:0.74rem; color:#94a3b8; font-weight:600; margin-top:2px;">Emitir Parecer Pericial:</div>
+          <div style="font-size:0.74rem; color:#94a3b8; font-weight:600; margin-top:2px;">Emitir parecer pericial:</div>
           <div class="suspect-btn-group">
             <button class="suspect-choice-btn" data-suspect="A">Suspeito A</button>
             <button class="suspect-choice-btn ${state.st5Solved ? 'correct' : ''}" data-suspect="B">Suspeito B</button>
             <button class="suspect-choice-btn" data-suspect="C">Suspeito C</button>
           </div>
           ${state.st5Solved
-                        ? `<button class="btn-primary btn-emerald" id="btn-open-report"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Ver Laudo Pericial Final</span></button>`
+                        ? `<button class="btn-primary btn-emerald" id="btn-open-report"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>Ver laudo pericial final</span></button>`
                         : ''
                     }
         `;
@@ -4191,6 +4253,12 @@
         function resetExperiment() {
             closeReportModal();
             clearTweens();
+            activeTimeouts.forEach((id) => clearTimeout(id));
+            activeTimeouts.clear();
+            if (hoveredItem) {
+                setHoverHighlight(hoveredItem, false);
+                hoveredItem = null;
+            }
             audio.stopCentrifuge();
             audio.stopElectrophoresisHum();
             audio.playClick(880);
@@ -4251,20 +4319,26 @@
             holoRingMat.color.setHex(0x22d3ee);
             holoBeamMat.color.setHex(0x06b6d4);
             pcrDNA.primersGroup.visible = false;
-            pcrDNA.newPairsList.forEach(({ pairL, pairR }) => {
-                pairL.visible = false;
-                pairR.visible = false;
-            });
+            for (let i = 0; i < pcrDNA.newPairsList.length; i++) {
+                pcrDNA.newPairsList[i].pairL.visible = false;
+                pcrDNA.newPairsList[i].pairR.visible = false;
+            }
             pcrCloudMesh.count = 0;
             updatePCRDisplay(25, 'INSIRA O MICROTUBO', 0, '1 molécula molde', '#38bdf8');
 
             // Reseta Estação 4
             st4Pipette.group.position.copy(ST4_PIP_HOME);
             wellFillMeshes.forEach((f) => { f.visible = false; });
+            gelLadderMat.opacity = 0;
+            gelLadderMat.emissiveIntensity = 0.15;
+            gelLadderMat.color.setHex(0x93c5fd);
+            gelLadderMat.emissive.setHex(0x38bdf8);
+            gelSampleMat.opacity = 0;
+            gelSampleMat.emissiveIntensity = 0.15;
+            gelSampleMat.color.setHex(0x3b82f6);
+            gelSampleMat.emissive.setHex(0x2dd4bf);
             gelBands.forEach((b) => {
                 b.mesh.position.x = b.startX;
-                b.mat.opacity = 0;
-                b.mat.emissiveIntensity = 0.15;
             });
             bubbleInstanced.visible = false;
             updatePowerDisplay(0, '00:00', false);
@@ -4274,16 +4348,14 @@
             matchLinesGroup.visible = false;
             ['evidence', 'A', 'B', 'C'].forEach((k) => {
                 const isEv = k === 'evidence';
-                suspectBandGroups[k].forEach((b) => {
-                    b.mat.color.setHex(isEv ? 0x22d3ee : 0x38bdf8);
-                    b.mat.emissive.setHex(isEv ? 0x06b6d4 : 0x0ea5e9);
-                    b.mat.emissiveIntensity = 1.45;
-                });
+                strColMats[k].color.setHex(isEv ? 0x22d3ee : 0x38bdf8);
+                strColMats[k].emissive.setHex(isEv ? 0x06b6d4 : 0x0ea5e9);
+                strColMats[k].emissiveIntensity = 1.45;
             });
 
             focusStation(1);
             refreshUIAndGuide();
-            showToast('Experimento reiniciado! Pronto para uma nova análise forense.', 'info');
+            showToast('Experimento reiniciado.', 'info');
         }
 
         // Bind de botões da interface
@@ -4346,27 +4418,33 @@
         // =========================================================================
         const clock = new THREE.Clock();
         const dummyObj = new THREE.Object3D();
+        let lastUvState = -1;
 
         function animate() {
-            requestAnimationFrame(animate);
+            if (isDisposed || isTabHidden) {
+                rafId = null;
+                return;
+            }
+            rafId = requestAnimationFrame(animate);
             const dt = Math.min(clock.getDelta(), 0.05);
             const elapsed = clock.getElapsedTime();
+            const motionAllowed = !prefersReducedMotion;
 
             // 1. Atualiza Tweens Ativos
             for (let i = activeTweens.length - 1; i >= 0; i--) {
                 const tw = activeTweens[i];
                 tw.elapsed += dt;
                 const progress = Math.min(1, tw.elapsed / tw.duration);
-                tw.onUpdate(progress);
+                tw.onUpdate(progress, dt);
                 if (progress >= 1) {
                     activeTweens.splice(i, 1);
                     if (tw.onComplete) tw.onComplete();
                 }
             }
 
-            // 2. Transição suave de Câmera (Lerp) mantendo OrbitControls ativo
+            // 2. Transição suave de Câmera + SpotLight acompanhando a estação ativa
             if (cameraTransition.active) {
-                const lerpAlpha = 1 - Math.exp(-5.2 * dt);
+                const lerpAlpha = motionAllowed ? 1 - Math.exp(-5.2 * dt) : 1;
                 camera.position.lerp(cameraTransition.targetPos, lerpAlpha);
                 controls.target.lerp(cameraTransition.targetLook, lerpAlpha);
                 if (
@@ -4376,21 +4454,31 @@
                     cameraTransition.active = false;
                 }
             }
+            if (Math.abs(stationSpotLight.position.x - stationSpotTargetX) > 0.005) {
+                const spotAlpha = motionAllowed ? 1 - Math.exp(-5.2 * dt) : 1;
+                stationSpotLight.position.x = THREE.MathUtils.lerp(stationSpotLight.position.x, stationSpotTargetX, spotAlpha);
+                stationSpotLight.target.position.x = stationSpotLight.position.x;
+            }
             controls.update();
 
             // 3. Indicador visual pulsante 3D
             if (guideGroup.visible) {
                 guideGroup.position.copy(guideTargetPos);
-                const pulse = 1 + Math.sin(elapsed * 4.5) * 0.12;
-                guideRing.scale.setScalar(guideRingRadius * pulse);
-                guideArrow.position.y = guideArrowOffsetY + Math.sin(elapsed * 5.2) * 0.09;
-                guideArrow.rotation.y = elapsed * 2.2;
+                if (motionAllowed) {
+                    const pulse = 1 + Math.sin(elapsed * 4.5) * 0.12;
+                    guideRing.scale.setScalar(guideRingRadius * pulse);
+                    guideArrow.position.y = guideArrowOffsetY + Math.sin(elapsed * 5.2) * 0.09;
+                    guideArrow.rotation.y = elapsed * 2.2;
+                } else {
+                    guideRing.scale.setScalar(guideRingRadius);
+                    guideArrow.position.y = guideArrowOffsetY;
+                }
             }
 
-            // 4. Animação contínua do Holograma de Lise Celular (Estação 2)
-            if (lysisHoloGroup.visible) {
-                const cycle = (elapsed * 0.45) % 1; // 0..1 membrana rompe e libera DNA
-                lysisDNA.root.rotation.y = elapsed * 1.1;
+            // 4. Animação do Holograma de Lise Celular (somente quando visível e na Estação 2)
+            if (lysisHoloGroup.visible && state.stage === 2) {
+                const cycle = motionAllowed ? (elapsed * 0.45) % 1 : 0.45;
+                if (motionAllowed) lysisDNA.root.rotation.y = elapsed * 1.1;
                 lysisCellSphere.scale.setScalar(1 + cycle * 0.25);
                 lysisCellSphere.material.opacity = Math.max(0.02, 0.38 * (1 - cycle));
 
@@ -4398,7 +4486,7 @@
                     const dir = membraneDirs[i];
                     const dist = 0.48 + cycle * 0.55;
                     dummyObj.position.set(dir.x * dist, dir.y * dist, dir.z * dist);
-                    dummyObj.rotation.set(elapsed + i, elapsed * 0.7, 0);
+                    dummyObj.rotation.set(motionAllowed ? elapsed + i : i, motionAllowed ? elapsed * 0.7 : 0, 0);
                     const sc = Math.max(0.01, (1 - cycle) * 1.1);
                     dummyObj.scale.setScalar(sc);
                     dummyObj.updateMatrix();
@@ -4407,58 +4495,60 @@
                 membraneInstanced.instanceMatrix.needsUpdate = true;
             }
 
-            // 5. Animação do DNA Holográfico na Estação 3 (PCR)
-            pcrDNA.root.rotation.y = elapsed * 0.55;
-            const sep = state.st3DnaSeparation * 0.42;
-            pcrDNA.leftStrand.position.x = -sep;
-            pcrDNA.rightStrand.position.x = sep;
-            pcrDNA.newLeftComplement.position.x = -sep;
-            pcrDNA.newRightComplement.position.x = sep;
+            // 5. Animação do DNA Holográfico na Estação 3 (somente na Estação 3)
+            if (state.stage === 3) {
+                if (motionAllowed) pcrDNA.root.rotation.y = elapsed * 0.55;
+                const sep = state.st3DnaSeparation * 0.42;
+                pcrDNA.leftStrand.position.x = -sep;
+                pcrDNA.rightStrand.position.x = sep;
+                pcrDNA.newLeftComplement.position.x = -sep;
+                pcrDNA.newRightComplement.position.x = sep;
 
-            if (pcrDNA.primersGroup.visible) {
-                const pProg = state.st3PrimerProgress;
-                pcrDNA.primerA.position.set(
-                    THREE.MathUtils.lerp(-0.95, -sep - 0.12, pProg),
-                    THREE.MathUtils.lerp(-0.95, -0.58, pProg),
-                    0.12
-                );
-                pcrDNA.primerB.position.set(
-                    THREE.MathUtils.lerp(0.95, sep + 0.12, pProg),
-                    THREE.MathUtils.lerp(0.95, 0.58, pProg),
-                    -0.12
-                );
-            }
-
-            if (state.st3ExtensionProgress > 0) {
-                const activeCount = Math.floor(state.st3ExtensionProgress * pcrDNA.newPairsList.length);
-                pcrDNA.newPairsList.forEach(({ pairL, pairR }, idx) => {
-                    const visible = idx < activeCount;
-                    pairL.visible = visible;
-                    pairR.visible = visible;
-                });
-            }
-
-            if (pcrCloudMesh.count > 0) {
-                for (let i = 0; i < pcrCloudMesh.count; i++) {
-                    const d = pcrCloudData[i];
-                    const a = d.angle + elapsed * d.speed;
-                    dummyObj.position.set(Math.cos(a) * d.rad, d.y + Math.sin(elapsed * 1.5 + i) * 0.05, Math.sin(a) * d.rad);
-                    dummyObj.rotation.set(a, elapsed * 0.8, 0.4);
-                    dummyObj.scale.setScalar(1);
-                    dummyObj.updateMatrix();
-                    pcrCloudMesh.setMatrixAt(i, dummyObj.matrix);
+                if (pcrDNA.primersGroup.visible) {
+                    const pProg = state.st3PrimerProgress;
+                    pcrDNA.primerA.position.set(
+                        THREE.MathUtils.lerp(-0.95, -sep - 0.12, pProg),
+                        THREE.MathUtils.lerp(-0.95, -0.58, pProg),
+                        0.12
+                    );
+                    pcrDNA.primerB.position.set(
+                        THREE.MathUtils.lerp(0.95, sep + 0.12, pProg),
+                        THREE.MathUtils.lerp(0.95, 0.58, pProg),
+                        -0.12
+                    );
                 }
-                pcrCloudMesh.instanceMatrix.needsUpdate = true;
+
+                if (state.st3ExtensionProgress > 0) {
+                    const activeCount = Math.floor(state.st3ExtensionProgress * pcrDNA.newPairsList.length);
+                    for (let i = 0; i < pcrDNA.newPairsList.length; i++) {
+                        const visible = i < activeCount;
+                        pcrDNA.newPairsList[i].pairL.visible = visible;
+                        pcrDNA.newPairsList[i].pairR.visible = visible;
+                    }
+                }
+
+                if (pcrCloudMesh.count > 0 && motionAllowed) {
+                    for (let i = 0; i < pcrCloudMesh.count; i++) {
+                        const d = pcrCloudData[i];
+                        const a = d.angle + elapsed * d.speed;
+                        dummyObj.position.set(Math.cos(a) * d.rad, d.y + Math.sin(elapsed * 1.5 + i) * 0.05, Math.sin(a) * d.rad);
+                        dummyObj.rotation.set(a, elapsed * 0.8, 0.4);
+                        dummyObj.scale.setScalar(1);
+                        dummyObj.updateMatrix();
+                        pcrCloudMesh.setMatrixAt(i, dummyObj.matrix);
+                    }
+                    pcrCloudMesh.instanceMatrix.needsUpdate = true;
+                }
             }
 
-            // 6. Bolhas dos eletrodos (InstancedMesh) + Transição de Iluminação UV (Estação 4)
-            if (bubbleInstanced.visible) {
+            // 6. Bolhas dos eletrodos + Transição de Iluminação UV (Estação 4)
+            if (bubbleInstanced.visible && state.stage === 4) {
                 for (let i = 0; i < BUBBLE_COUNT; i++) {
                     const b = bubbleData[i];
-                    b.y += b.speed * dt;
+                    if (motionAllowed) b.y += b.speed * dt;
                     if (b.y > 0.25) b.y = 0.07;
-                    dummyObj.position.set(b.x + Math.sin(elapsed * 6 + i) * 0.012, b.y, b.z);
-                    dummyObj.scale.setScalar(0.75 + Math.sin(elapsed * 8 + i) * 0.25);
+                    dummyObj.position.set(b.x + (motionAllowed ? Math.sin(elapsed * 6 + i) * 0.012 : 0), b.y, b.z);
+                    dummyObj.scale.setScalar(motionAllowed ? 0.75 + Math.sin(elapsed * 8 + i) * 0.25 : 0.85);
                     dummyObj.updateMatrix();
                     bubbleInstanced.setMatrixAt(i, dummyObj.matrix);
                 }
@@ -4466,44 +4556,156 @@
             }
 
             const uvTarget = (state.stage === 4 && state.st4UVActive) ? 1 : 0;
-            const uvLerp = 1 - Math.exp(-5 * dt);
-            ambientLight.intensity = THREE.MathUtils.lerp(ambientLight.intensity, uvTarget ? 0.1 : 0.55, uvLerp);
-            hemiLight.intensity = THREE.MathUtils.lerp(hemiLight.intensity, uvTarget ? 0.1 : 0.65, uvLerp);
-            mainDirLight.intensity = THREE.MathUtils.lerp(mainDirLight.intensity, uvTarget ? 0.14 : 1.35, uvLerp);
-            stationLights.forEach((s) => {
-                s.intensity = THREE.MathUtils.lerp(s.intensity, uvTarget ? 0.18 : 2.2, uvLerp);
-            });
-            uvPointLight.intensity = THREE.MathUtils.lerp(uvPointLight.intensity, uvTarget ? 6.5 : 0, uvLerp);
-            uvPlateMat.emissiveIntensity = THREE.MathUtils.lerp(uvPlateMat.emissiveIntensity, uvTarget ? 1.85 : 0.05, uvLerp);
+            const uvLerp = motionAllowed ? 1 - Math.exp(-5 * dt) : 1;
+            const needUvUpdate =
+                uvTarget !== lastUvState ||
+                Math.abs(uvPointLight.intensity - (uvTarget ? 6.5 : 0)) > 0.01 ||
+                Math.abs(ambientLight.intensity - (uvTarget ? 0.1 : 0.55)) > 0.005;
 
-            if (state.st4MigrationDone) {
-                gelBands.forEach((b) => {
+            if (needUvUpdate) {
+                ambientLight.intensity = THREE.MathUtils.lerp(ambientLight.intensity, uvTarget ? 0.1 : 0.55, uvLerp);
+                hemiLight.intensity = THREE.MathUtils.lerp(hemiLight.intensity, uvTarget ? 0.1 : 0.65, uvLerp);
+                mainDirLight.intensity = THREE.MathUtils.lerp(mainDirLight.intensity, uvTarget ? 0.14 : 1.35, uvLerp);
+                stationSpotLight.intensity = THREE.MathUtils.lerp(stationSpotLight.intensity, uvTarget ? 0.18 : 2.3, uvLerp);
+                uvPointLight.intensity = THREE.MathUtils.lerp(uvPointLight.intensity, uvTarget ? 6.5 : 0, uvLerp);
+                uvPlateMat.emissiveIntensity = THREE.MathUtils.lerp(uvPlateMat.emissiveIntensity, uvTarget ? 1.85 : 0.05, uvLerp);
+
+                if (state.st4MigrationDone) {
                     const targetOp = uvTarget ? 0.98 : 0.42;
                     const targetEm = uvTarget ? 2.6 : 0.15;
-                    b.mat.opacity = THREE.MathUtils.lerp(b.mat.opacity, targetOp, uvLerp);
-                    b.mat.emissiveIntensity = THREE.MathUtils.lerp(b.mat.emissiveIntensity, targetEm, uvLerp);
-                    if (uvTarget) {
-                        b.mat.color.setHex(b.isLadder ? 0x38bdf8 : 0x2dd4bf);
-                        b.mat.emissive.setHex(b.isLadder ? 0x0ea5e9 : 0x10b981);
-                    } else {
-                        b.mat.color.setHex(0x3b82f6);
-                        b.mat.emissive.setHex(0x1d4ed8);
+                    gelLadderMat.opacity = THREE.MathUtils.lerp(gelLadderMat.opacity, targetOp, uvLerp);
+                    gelLadderMat.emissiveIntensity = THREE.MathUtils.lerp(gelLadderMat.emissiveIntensity, targetEm, uvLerp);
+                    gelSampleMat.opacity = gelLadderMat.opacity;
+                    gelSampleMat.emissiveIntensity = gelLadderMat.emissiveIntensity;
+                    if (uvTarget !== lastUvState) {
+                        lastUvState = uvTarget;
+                        if (uvTarget) {
+                            gelLadderMat.color.setHex(0x38bdf8);
+                            gelLadderMat.emissive.setHex(0x0ea5e9);
+                            gelSampleMat.color.setHex(0x2dd4bf);
+                            gelSampleMat.emissive.setHex(0x10b981);
+                        } else {
+                            gelLadderMat.color.setHex(0x3b82f6);
+                            gelLadderMat.emissive.setHex(0x1d4ed8);
+                            gelSampleMat.color.setHex(0x3b82f6);
+                            gelSampleMat.emissive.setHex(0x1d4ed8);
+                        }
                     }
-                });
+                } else {
+                    lastUvState = uvTarget;
+                }
+            }
+
+            // 7. Raycasting sob demanda no hover
+            if (pointerDirty) {
+                pointerDirty = false;
+                const hit = getHitInteractable(pointerClientX, pointerClientY);
+                if (hit !== hoveredItem) {
+                    setHoverHighlight(hoveredItem, false);
+                    hoveredItem = hit;
+                    setHoverHighlight(hoveredItem, true);
+                }
+                if (hoveredItem) {
+                    renderer.domElement.style.cursor = 'pointer';
+                    tooltipTitle.textContent = hoveredItem.label;
+                    tooltipSub.textContent = hoveredItem.hint;
+                    positionHoverTooltip(pointerClientX, pointerClientY);
+                    tooltipEl.classList.add('visible');
+                } else {
+                    renderer.domElement.style.cursor = 'grab';
+                    tooltipEl.classList.remove('visible');
+                }
             }
 
             renderer.render(scene, camera);
         }
 
+        function disposePcrScene() {
+            if (isDisposed) return;
+            isDisposed = true;
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            activeTimeouts.forEach((id) => clearTimeout(id));
+            activeTimeouts.clear();
+            audio.stopCentrifuge();
+            audio.stopElectrophoresisHum();
+            if (audio.ctx && audio.ctx.close) {
+                try { audio.ctx.close(); } catch (_) {}
+            }
+            scene.traverse((obj) => {
+                if (obj.geometry && obj.geometry.dispose) obj.geometry.dispose();
+                if (obj.material) {
+                    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                    mats.forEach((m) => {
+                        if (!m) return;
+                        for (const val of Object.values(m)) {
+                            if (val && val.isTexture && val.dispose) val.dispose();
+                        }
+                        if (m.dispose) m.dispose();
+                    });
+                }
+                if (obj.isInstancedMesh && obj.dispose) obj.dispose();
+            });
+            if (envRT) envRT.dispose();
+            if (controls && controls.dispose) controls.dispose();
+            if (renderer && renderer.dispose) renderer.dispose();
+        }
+
         // Responsividade da janela e rotação de tela
         function handlePcrResize() {
+            if (isDisposed) return;
+            const mobileNow = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileNow ? 1.5 : 2));
             camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
+            canvasRect = renderer.domElement.getBoundingClientRect();
             syncCollapseChevron();
         }
         window.addEventListener('resize', handlePcrResize);
         window.addEventListener('orientationchange', () => setTimeout(handlePcrResize, 120));
+
+        document.addEventListener('visibilitychange', () => {
+            isTabHidden = document.hidden;
+            if (isTabHidden) {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                if (audio.ctx && audio.ctx.state === 'running' && audio.ctx.suspend) {
+                    audio.ctx.suspend().catch(() => {});
+                }
+            } else if (!isDisposed) {
+                clock.getDelta();
+                if (audio.ctx && audio.ctx.state === 'suspended' && !audio.muted) {
+                    audio.ctx.resume().catch(() => {});
+                }
+                if (rafId === null) rafId = requestAnimationFrame(animate);
+            }
+        });
+
+        if (motionQuery && motionQuery.addEventListener) {
+            motionQuery.addEventListener('change', (ev) => {
+                prefersReducedMotion = !!ev.matches;
+            });
+        }
+
+        renderer.domElement.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        });
+        renderer.domElement.addEventListener('webglcontextrestored', () => {
+            if (!isTabHidden && !isDisposed && rafId === null) {
+                clock.getDelta();
+                rafId = requestAnimationFrame(animate);
+            }
+        });
+        window.addEventListener('pagehide', disposePcrScene);
 
         // Inicialização após carregamento completo
         window.addEventListener('load', () => {

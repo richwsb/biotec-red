@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#e5efe6" />
-    <title>Folder 3D Interativo — Empresa Borcelle • Sustentabilidade</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23245526'/><path d='M22 7C12 9 9.5 17 7 24.5l2.2.8 1.2-2.7c.6.2 1.2.3 1.7.3C19.5 23 23 7 23 7Z' fill='%2397C39A'/></svg>" />
+    <meta name="theme-color" content="#f5eced" />
+    <title>Folder 3D Interativo • UFPA • Biotecnologia Vermelha</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237A161D'/><path d='M9 6c5 0 5 20 14 20M9 26c5 0 5-20 14-20' stroke='%23F8F5F5' stroke-width='2.4' fill='none' stroke-linecap='round'/><line x1='11' y1='11' x2='21' y2='11' stroke='%23EE8896' stroke-width='2' stroke-linecap='round'/><line x1='11' y1='21' x2='21' y2='21' stroke='%23EE8896' stroke-width='2' stroke-linecap='round'/></svg>" />
 
     <!-- Google Fonts: Barlow Condensed (headlines) & Poppins (body & UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,12 +31,12 @@
     <style>
         :root {
             color-scheme: light;
-            --forest: #245526;
-            --forest-dark: #1b411d;
-            --ink-deep: #143316;
-            --ink-muted: #2f5e32;
-            --sage: #97C39A;
-            --paper: #ECF2EC;
+            --forest: #7A161D;
+            --forest-dark: #5A0F15;
+            --ink-deep: #3A0A0E;
+            --ink-muted: #6B2A30;
+            --sage: #EE8896;
+            --paper: #F8F5F5;
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -69,7 +69,7 @@
             height: 100dvh;
             overflow: hidden;
             font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at 50% 42%, #f4f8f4 0%, #e5efe6 52%, #cedfce 100%);
+            background: radial-gradient(circle at 50% 42%, #fbf8f8 0%, #f3eaeb 52%, #e6d5d7 100%);
             user-select: none;
         }
 
@@ -84,13 +84,13 @@
 
         /* Frosted Glass UI Surfaces */
         .glass-panel {
-            background: rgba(252, 254, 252, 0.88);
+            background: rgba(253, 251, 251, 0.90);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(36, 85, 38, 0.18);
+            border: 1px solid rgba(122, 22, 29, 0.20);
             box-shadow:
-                0 14px 36px -12px rgba(24, 58, 26, 0.22),
-                0 4px 12px -4px rgba(24, 58, 26, 0.10),
+                0 14px 36px -12px rgba(74, 12, 17, 0.22),
+                0 4px 12px -4px rgba(74, 12, 17, 0.10),
                 inset 0 1px 0 rgba(255, 255, 255, 0.92);
         }
 
@@ -146,8 +146,16 @@
             .state-btn,
             #btn-flip-side,
             #btn-reset-cam,
-            #btn-open-upload {
+            #btn-open-upload,
+            #btn-download-pdf {
                 min-height: 44px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .glass-panel {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
             }
         }
 
@@ -157,7 +165,7 @@
             appearance: none;
             height: 6px;
             border-radius: 999px;
-            background: linear-gradient(to right, var(--forest) 0%, var(--forest) var(--val, 0%), rgba(36, 85, 38, 0.18) var(--val, 0%), rgba(36, 85, 38, 0.18) 100%);
+            background: linear-gradient(to right, var(--forest) 0%, var(--forest) var(--val, 0%), rgba(122, 22, 29, 0.18) var(--val, 0%), rgba(122, 22, 29, 0.18) 100%);
             outline: none;
             cursor: pointer;
         }
@@ -170,7 +178,7 @@
             border-radius: 50%;
             background: var(--forest);
             border: 2.5px solid #ffffff;
-            box-shadow: 0 2px 8px rgba(36, 85, 38, 0.4);
+            box-shadow: 0 2px 8px rgba(122, 22, 29, 0.4);
             transition: transform 0.15s ease, background-color 0.15s ease;
         }
 
@@ -185,7 +193,7 @@
             border-radius: 50%;
             background: var(--forest);
             border: 2.5px solid #ffffff;
-            box-shadow: 0 2px 8px rgba(36, 85, 38, 0.4);
+            box-shadow: 0 2px 8px rgba(122, 22, 29, 0.4);
             transition: transform 0.15s ease;
         }
 
@@ -219,18 +227,18 @@
 
 <body>
     <!-- 3D Viewport Container -->
-    <div id="canvas-container" aria-label="Visualizador 3D do Folder Informativo"></div>
+    <div id="canvas-container" aria-label="Visualizador 3D do folder informativo"></div>
 
     <!-- Loading Overlay (waits for fonts & crisp high-res canvas textures) -->
     <div id="loader-overlay"
-        class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#eef3ee]/95 backdrop-blur-md">
-        <div class="w-12 h-12 rounded-2xl bg-[#245526] flex items-center justify-center shadow-lg mb-4 animate-pulse">
+        class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f6efef]/95 backdrop-blur-md">
+        <div class="w-12 h-12 rounded-2xl bg-[#7A161D] flex items-center justify-center shadow-lg mb-4 animate-pulse">
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
         </div>
-        <p class="text-sm font-semibold text-[#245526] tracking-wide">Preparando folder 3D em alta resolução...</p>
+        <p class="text-sm font-semibold text-[#7A161D] tracking-wide">Preparando o folder 3D...</p>
     </div>
 
     <!-- Top HUD Bar -->
@@ -239,84 +247,97 @@
         <!-- Top-Left Brand Badge -->
         <div class="glass-panel rounded-2xl px-2.5 py-2 sm:px-4 sm:py-3 flex items-center gap-2 sm:gap-3 pointer-events-auto min-w-0">
             <div
-                class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#245526] flex items-center justify-center shrink-0 shadow-sm">
-                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#97C39A]" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
+                class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#7A161D] flex items-center justify-center shrink-0 shadow-sm">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#F8D7DC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M5 4c4.5 0 4.5 16 9 16s4.5-16 9-16" />
+                    <path d="M5 20c4.5 0 4.5-16 9-16s4.5 16 9 16" />
+                    <line x1="7.5" y1="8.5" x2="17.5" y2="8.5" />
+                    <line x1="7.5" y1="15.5" x2="17.5" y2="15.5" />
                 </svg>
             </div>
             <div class="leading-tight min-w-0">
-                <h1 class="font-display-cond text-base sm:text-lg font-extrabold text-[var(--ink-deep)] leading-none truncate [text-wrap:balance]">Folder 3D Interativo</h1>
-                <p class="hidden sm:block text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] mt-0.5 truncate">Empresa Borcelle • Sustentabilidade</p>
+                <h1 class="font-display-cond text-base sm:text-lg font-extrabold text-[var(--ink-deep)] leading-none truncate [text-wrap:balance]">Folder 3D interativo</h1>
+                <p class="hidden sm:block text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] mt-0.5 truncate">UFPA • Biotecnologia Vermelha • Diagnóstico Genético</p>
             </div>
         </div>
 
         <!-- Top-Right Action Buttons -->
         <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
+            <a id="btn-download-pdf" href="./folder.pdf" download="Folder-Diagnostico-Genetico-UFPA.pdf"
+                title="Baixar o folder oficial em PDF"
+                class="rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-white bg-[#7A161D] hover:bg-[#5A0F15] shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer no-underline">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span class="hidden sm:inline">Baixar PDF</span>
+                <span class="sm:hidden">PDF</span>
+            </a>
+
             <button id="btn-flip-side" type="button" title="Girar para ver o verso ou frente"
-                class="glass-panel rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-[#245526] hover:bg-white/95 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+                class="glass-panel rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 text-[11px] sm:text-xs font-semibold text-[#7A161D] hover:bg-white/95 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
-                <span id="flip-side-label">Ver Verso</span>
+                <span id="flip-side-label">Ver verso</span>
             </button>
 
             <button id="btn-reset-cam" type="button" title="Resetar posição da câmera"
-                class="glass-panel rounded-xl p-2 sm:px-3.5 sm:py-2.5 text-xs font-semibold text-[#245526] hover:bg-white/95 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+                class="glass-panel rounded-xl p-2 sm:px-3.5 sm:py-2.5 text-xs font-semibold text-[#7A161D] hover:bg-white/95 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span class="hidden sm:inline">Resetar Câmera</span>
+                <span class="hidden sm:inline">Centralizar câmera</span>
             </button>
 
             <button id="btn-open-upload" type="button" title="Trocar imagens de frente e verso"
-                class="glass-panel rounded-xl p-2 sm:px-3.5 sm:py-2.5 text-xs font-semibold text-[#245526] hover:bg-white/95 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+                class="glass-panel rounded-xl p-2 sm:px-3.5 sm:py-2.5 text-xs font-semibold text-[#7A161D] hover:bg-white/95 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <span class="hidden md:inline">Trocar Imagens</span>
+                <span class="hidden md:inline">Trocar imagens</span>
             </button>
         </div>
     </header>
 
     <!-- Toast Feedback -->
     <div id="toast" role="status" aria-live="polite"
-        class="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-full px-4 py-2 text-xs font-semibold text-[#245526] opacity-0 -translate-y-2 pointer-events-none whitespace-nowrap max-w-[92vw] truncate">
+        class="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-full px-4 py-2 text-xs font-semibold text-[#7A161D] opacity-0 -translate-y-2 pointer-events-none whitespace-nowrap max-w-[92vw] truncate">
     </div>
 
     <!-- Bottom Floating Pill Toolbar -->
     <footer id="folder-bottom-hud">
         <div
-            class="glass-panel rounded-2xl sm:rounded-3xl px-2.5 py-2 sm:px-4 sm:py-3 w-full flex flex-col gap-2 sm:gap-2.5 pointer-events-auto border border-[#97C39A]/45">
+            class="glass-panel rounded-2xl sm:rounded-3xl px-2.5 py-2 sm:px-4 sm:py-3 w-full flex flex-col gap-2 sm:gap-2.5 pointer-events-auto border border-[#7A161D]/20">
             <!-- State Buttons -->
-            <div class="grid grid-cols-4 gap-1 sm:gap-1.5 bg-[#245526]/[0.08] border border-[#245526]/10 p-1 rounded-xl sm:rounded-2xl" role="group"
+            <div class="grid grid-cols-4 gap-1 sm:gap-1.5 bg-[#7A161D]/[0.08] border border-[#7A161D]/12 p-1 rounded-xl sm:rounded-2xl" role="group"
                 aria-label="Estados de abertura do folder">
                 <button data-state="0"
-                    class="state-btn rounded-lg sm:rounded-xl py-1.5 sm:py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">Fechado</button>
+                    class="state-btn rounded-lg sm:rounded-xl py-1.5 sm:py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap">Fechado</button>
                 <button data-state="1"
-                    class="state-btn rounded-lg sm:rounded-xl py-1.5 sm:py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">Meio</button>
+                    class="state-btn rounded-lg sm:rounded-xl py-1.5 sm:py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap">Meio</button>
                 <button data-state="2"
-                    class="state-btn rounded-lg sm:rounded-xl py-1.5 sm:py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">Aberto</button>
+                    class="state-btn rounded-lg sm:rounded-xl py-1.5 sm:py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap">Aberto</button>
                 <button data-state="3"
-                    class="state-btn rounded-lg sm:rounded-xl py-1.5 sm:py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">Plano</button>
+                    class="state-btn rounded-lg sm:rounded-xl py-1.5 sm:py-2 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap">Plano</button>
             </div>
 
             <!-- Continuous Fold Progress Slider -->
             <div class="flex items-center gap-2.5 sm:gap-3 px-1">
-                <label for="fold-slider" class="text-[11px] font-semibold text-[#245526]/85 shrink-0">Abertura</label>
+                <label for="fold-slider" class="text-[11px] font-semibold text-[#7A161D]/85 shrink-0">Abertura</label>
                 <input id="fold-slider" type="range" min="0" max="100" step="0.5" value="0" class="eco-slider w-full"
                     aria-label="Controle manual de abertura do folder" />
                 <span id="fold-percent"
-                    class="text-[11px] font-bold text-[#245526] w-9 text-right tabular-nums">0%</span>
+                    class="text-[11px] font-bold text-[#7A161D] w-9 text-right tabular-nums">0%</span>
             </div>
         </div>
 
         <!-- Subtle Hint Line -->
         <p
-            class="text-[10px] sm:text-xs font-medium text-[var(--ink-muted)] bg-white/75 backdrop-blur-sm border border-[#245526]/10 px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full text-center">
+            class="text-[10px] sm:text-xs font-medium text-[var(--ink-muted)] bg-white/80 backdrop-blur-sm border border-[#7A161D]/15 px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full text-center">
             <span class="sm:hidden">Toque para abrir • Arraste • Pinça</span>
             <span class="hidden sm:inline">Clique no folder para abrir • Arraste para girar • Role para aproximar</span>
         </p>
@@ -324,15 +345,15 @@
 
     <!-- Optional Custom Image Upload Modal -->
     <div id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title"
-        class="fixed inset-0 z-40 hidden items-center justify-center bg-[#18381a]/45 backdrop-blur-sm p-3 sm:p-4">
+        class="fixed inset-0 z-40 hidden items-center justify-center bg-[#3A0A0E]/45 backdrop-blur-sm p-3 sm:p-4">
         <div class="glass-panel bg-white/95 rounded-3xl w-full max-w-md max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h2 id="upload-modal-title" class="font-display-cond text-xl font-extrabold text-[var(--ink-deep)] [text-wrap:balance]">Trocar Imagens do Folder</h2>
+                    <h2 id="upload-modal-title" class="font-display-cond text-xl font-extrabold text-[var(--ink-deep)] [text-wrap:balance]">Trocar imagens do folder</h2>
                     <p class="text-xs text-[var(--ink-muted)] [text-wrap:pretty]">Cada imagem é dividida automaticamente em 3 painéis.</p>
                 </div>
                 <button id="btn-close-modal" type="button"
-                    class="w-8 h-8 rounded-full hover:bg-[#245526]/10 flex items-center justify-center text-[#245526] cursor-pointer"
+                    class="w-8 h-8 rounded-full hover:bg-[#7A161D]/10 flex items-center justify-center text-[#7A161D] cursor-pointer"
                     aria-label="Fechar janela">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -342,36 +363,39 @@
 
             <div class="space-y-3 my-4">
                 <label
-                    class="block rounded-2xl border-2 border-dashed border-[#245526]/25 hover:border-[#245526]/60 bg-[#f5faf5] p-3.5 cursor-pointer transition">
-                    <span class="block text-xs font-bold text-[#245526] mb-1">1. Parte Interna (3 colunas: Dicas •
-                        Caneca • Gotas)</span>
-                    <span id="inside-file-name" class="block text-[11px] text-[#245526]/70">Arte vetorial HD ativa —
-                        clique para enviar JPEG/PNG</span>
+                    class="block rounded-2xl border-2 border-dashed border-[#7A161D]/25 hover:border-[#7A161D]/60 bg-[#fdf7f8] p-3.5 cursor-pointer transition">
+                    <span class="block text-xs font-bold text-[#7A161D] mb-1">1. Parte interna (3 colunas: DNA •
+                        Diagnóstico • Benefícios)</span>
+                    <span id="inside-file-name" class="block text-[11px] text-[#7A161D]/70">Arte oficial UFPA ativa. Clique
+                        para enviar JPEG ou PNG.</span>
                     <input id="input-inside-img" type="file" accept="image/*" class="hidden" />
                 </label>
 
                 <label
-                    class="block rounded-2xl border-2 border-dashed border-[#245526]/25 hover:border-[#245526]/60 bg-[#f5faf5] p-3.5 cursor-pointer transition">
-                    <span class="block text-xs font-bold text-[#245526] mb-1">2. Parte Externa (3 colunas: Aba • Verso •
-                        Capa)</span>
-                    <span id="outside-file-name" class="block text-[11px] text-[#245526]/70">Arte vetorial HD ativa —
-                        clique para enviar JPEG/PNG</span>
+                    class="block rounded-2xl border-2 border-dashed border-[#7A161D]/25 hover:border-[#7A161D]/60 bg-[#fdf7f8] p-3.5 cursor-pointer transition">
+                    <span class="block text-xs font-bold text-[#7A161D] mb-1">2. Parte externa (3 colunas: Nucleotídeos •
+                        Estrutura • Capa UFPA)</span>
+                    <span id="outside-file-name" class="block text-[11px] text-[#7A161D]/70">Arte oficial UFPA ativa. Clique
+                        para enviar JPEG ou PNG.</span>
                     <input id="input-outside-img" type="file" accept="image/*" class="hidden" />
                 </label>
             </div>
 
             <div class="flex items-center justify-between gap-2 pt-2">
                 <button id="btn-restore-default" type="button"
-                    class="rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#245526] bg-[#245526]/10 hover:bg-[#245526]/15 transition cursor-pointer">
-                    Restaurar Arte Original
+                    class="rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#7A161D] bg-[#7A161D]/10 hover:bg-[#7A161D]/15 transition cursor-pointer">
+                    Restaurar arte oficial
                 </button>
                 <button id="btn-done-modal" type="button"
-                    class="rounded-xl px-4 py-2.5 text-xs font-semibold text-white bg-[#245526] hover:bg-[#1b411d] transition cursor-pointer">
+                    class="rounded-xl px-4 py-2.5 text-xs font-semibold text-white bg-[#7A161D] hover:bg-[#5A0F15] transition cursor-pointer">
                     Concluir
                 </button>
             </div>
         </div>
     </div>
+
+    <!-- Official Rasterized Reference Textures (works identically on file:/// and HTTP) -->
+    <script src="./folder-textures.js"></script>
 
     <!-- Main Three.js Application Module -->
     <script type="module">
@@ -382,31 +406,38 @@
         // 1. DESIGN TOKENS & CONSTANTS
         // =========================================================================
         const COLORS = {
-            darkGreen: '#245526',
-            sageGreen: '#97C39A',
+            burgundy: '#7A161D',
+            burgundyDark: '#5A0F15',
+            roseAccent: '#EE8896',
+            cream: '#F8F5F5',
             white: '#FFFFFF',
-            paperEdge: '#ECF2EC',
-            inkDark: '#232B24'
+            paperEdge: '#F5ECEC',
+            inkDark: '#2E1014',
+            baseA: '#D93848',
+            baseT: '#169C8B',
+            baseC: '#C86D2E',
+            baseG: '#3F7D3C'
         };
 
-        // Panel geometry dimensions (exact 900:1900 aspect ratio)
+        // Caminhos oficiais baseados em folder.pdf (A4 paisagem 842.25 x 595.5 -> 3 painéis 280.75 x 595.5)
+        const OFFICIAL_OUTSIDE_SVG = './folder_pagina_1.svg';
+        const OFFICIAL_INSIDE_SVG = './folder_pagina_2.svg';
+
+        // Panel geometry dimensions (exact 280.75:595.5 aspect ratio from folder.pdf)
         const PANEL_W = 2.0;
-        const PANEL_H = (1900 / 900) * PANEL_W; // ~4.2222
+        const PANEL_H = (595.5 / 280.75) * PANEL_W; // ~4.2422
         const PANEL_T = 0.022;
         const TEX_W = 900;
-        const TEX_H = 1900;
+        const TEX_H = Math.round((595.5 / 280.75) * TEX_W); // 1909
 
         // 4 Interactive States on continuous openProgress [0..1]
         const STATE_PROGRESS = [0.0, 0.36, 0.78, 1.0];
-        const STATE_NAMES = ['Fechado', 'Meio Aberto', 'Aberto 3D', 'Plano 180°'];
+        const STATE_NAMES = ['Fechado', 'Meio aberto', 'Aberto 3D', 'Plano 180°'];
 
         // =========================================================================
-        // 2. CANVAS 2D HIGH-RESOLUTION VECTOR TEXTURE PAINTERS
+        // 2. CANVAS 2D FALLBACK VECTOR TEXTURE PAINTERS (UFPA • BIOTEC VERMELHA)
         // =========================================================================
 
-        /**
-         * Helper: Draw centered multiline text cleanly.
-         */
         function drawCenteredLines(ctx, lines, cx, startY, lineHeight, font, color) {
             ctx.save();
             ctx.font = font;
@@ -419,888 +450,289 @@
             ctx.restore();
         }
 
-        /**
-         * Helper: Draw the "Empresa Borcelle" overlapping triangular play logo.
-         * @param {boolean} darkSolid - true on sage background (Front Cover), false on dark green (Inside Right).
-         */
-        function drawBorcelleLogo(ctx, cx, cy, darkSolid) {
+        function drawLeftLines(ctx, lines, x, startY, lineHeight, font, color) {
             ctx.save();
-            ctx.translate(cx, cy);
-
-            const drawTri = (offsetX, size, fill, stroke, lineW) => {
-                const h = size * 1.12;
-                const w = size * 0.92;
-                ctx.beginPath();
-                ctx.moveTo(offsetX - w * 0.45, -h * 0.5);
-                ctx.lineTo(offsetX + w * 0.55, 0);
-                ctx.lineTo(offsetX - w * 0.45, h * 0.5);
-                ctx.closePath();
-                if (fill) {
-                    ctx.fillStyle = fill;
-                    ctx.fill();
-                }
-                if (stroke) {
-                    ctx.strokeStyle = stroke;
-                    ctx.lineWidth = lineW;
-                    ctx.lineJoin = 'miter';
-                    ctx.stroke();
-                }
-            };
-
-            // Leftmost solid triangle
-            drawTri(-30, 74, darkSolid ? COLORS.darkGreen : 'rgba(255,255,255,0.88)', null, 0);
-            // Middle semi-overlapping outlined triangle
-            drawTri(-6, 76, null, COLORS.white, 6);
-            // Rightmost crisp outlined triangle
-            drawTri(18, 76, null, COLORS.white, 6);
-
-            ctx.restore();
-
-            drawCenteredLines(
-                ctx,
-                ['Empresa', 'Borcelle'],
-                cx,
-                cy + 106,
-                54,
-                '700 46px "Poppins", sans-serif',
-                COLORS.white
-            );
-        }
-
-        /**
-         * PANEL 1: INSIDE LEFT (+Z of Left Panel)
-         * Dark Green #245526 — "DICAS:", stacked docs, PDF tip, recycling symbol, reuse paper tip
-         */
-        function paintInsideLeft(canvas) {
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = COLORS.darkGreen;
-            ctx.fillRect(0, 0, TEX_W, TEX_H);
-
-            // Top heading
-            drawCenteredLines(ctx, ['DICAS:'], 450, 210, 120, '800 132px "Barlow Condensed", sans-serif', COLORS.white);
-
-            // Upper illustration: Tilted stacked paper sheets (-10 deg)
-            ctx.save();
-            ctx.translate(445, 535);
-            ctx.rotate(-10 * Math.PI / 180);
-            ctx.lineJoin = 'round';
-            ctx.lineCap = 'round';
-
-            const drawSheet = (x, y, w, h, fold) => {
-                ctx.beginPath();
-                ctx.moveTo(x + 14, y);
-                ctx.lineTo(x + w - fold, y);
-                ctx.lineTo(x + w, y + fold);
-                ctx.lineTo(x + w, y + h - 14);
-                ctx.quadraticCurveTo(x + w, y + h, x + w - 14, y + h);
-                ctx.lineTo(x + 14, y + h);
-                ctx.quadraticCurveTo(x, y + h, x, y + h - 14);
-                ctx.lineTo(x, y + 14);
-                ctx.quadraticCurveTo(x, y, x + 14, y);
-                ctx.closePath();
-            };
-
-            // Back sheet
-            drawSheet(-120, -145, 250, 320, 44);
-            ctx.fillStyle = COLORS.darkGreen;
-            ctx.fill();
-            ctx.strokeStyle = COLORS.sageGreen;
-            ctx.lineWidth = 17;
-            ctx.stroke();
-
-            // Front sheet shifted up-left
-            drawSheet(-162, -182, 250, 320, 68);
-            ctx.fillStyle = COLORS.darkGreen;
-            ctx.fill();
-            ctx.strokeStyle = COLORS.sageGreen;
-            ctx.lineWidth = 17;
-            ctx.stroke();
-
-            // Folded dog-ear crease on front sheet
-            ctx.beginPath();
-            ctx.moveTo(-162 + 250 - 68, -182);
-            ctx.lineTo(-162 + 250 - 68, -182 + 68);
-            ctx.lineTo(-162 + 250, -182 + 68);
-            ctx.stroke();
-
-            // 4 clean horizontal lines inside front sheet
-            const lineY = [-58, -10, 38, 86];
-            const lineW = [142, 142, 142, 68];
-            ctx.lineWidth = 16;
-            lineY.forEach((ly, idx) => {
-                ctx.beginPath();
-                ctx.moveTo(-110, ly);
-                ctx.lineTo(-110 + lineW[idx], ly);
-                ctx.stroke();
+            ctx.font = font;
+            ctx.fillStyle = color;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            lines.forEach((line, i) => {
+                ctx.fillText(line, x, startY + i * lineHeight);
             });
             ctx.restore();
+        }
 
-            // Upper body text
-            drawCenteredLines(
-                ctx,
-                ['Evite ficar imprimindo', 'diversas folhas que', 'poderiam estar em PDF.'],
-                450,
-                875,
-                56,
-                '400 41px "Poppins", sans-serif',
-                COLORS.white
-            );
-
-            // Lower illustration: Classic solid 3-arrow recycling symbol
+        function drawBannerPill(ctx, cx, cy, w, h, bg, text, fg, fontSize = 44) {
             ctx.save();
-            ctx.translate(450, 1255);
-            for (let i = 0; i < 3; i++) {
-                ctx.save();
-                ctx.rotate((i * 120) * Math.PI / 180);
+            ctx.fillStyle = bg;
+            ctx.beginPath();
+            ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 24);
+            ctx.fill();
+            drawCenteredLines(ctx, [text], cx, cy + 2, fontSize, `800 ${fontSize}px "Barlow Condensed", sans-serif`, fg);
+            ctx.restore();
+        }
 
-                // One bent arrow side along the bottom-right-to-bottom-left segment
-                ctx.fillStyle = COLORS.sageGreen;
-
-                // Straight tail ribbon segment (upper-left leg of corner)
+        function drawDnaStripPattern(ctx, y, w) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(122, 22, 29, 0.25)';
+            ctx.lineWidth = 4;
+            for (let x = 20; x < w - 20; x += 46) {
                 ctx.beginPath();
-                ctx.moveTo(-118, -86);
-                ctx.lineTo(-50, -142);
-                ctx.quadraticCurveTo(-34, -155, -14, -152);
-                ctx.lineTo(32, -146);
-                ctx.lineTo(-22, -52);
-                ctx.lineTo(-82, -88);
-                ctx.closePath();
-                // Let's draw an iconic, geometrically accurate Möbius recycling arrow leg!
-                ctx.beginPath();
-                // Outer ribbon corner + arrow pointing clockwise
-                ctx.moveTo(-42, -148);
-                ctx.lineTo(36, -148);
-                ctx.quadraticCurveTo(60, -148, 72, -126);
-                ctx.lineTo(106, -68);
-                ctx.lineTo(132, -83);
-                ctx.lineTo(94, -12);
-                ctx.lineTo(16, -16);
-                ctx.lineTo(42, -31);
-                ctx.lineTo(2, -98);
-                ctx.lineTo(-70, -98);
-                ctx.closePath();
-                ctx.fill();
-
-                // Subtle dark crease line for classic folded-paper recycling look
-                ctx.strokeStyle = COLORS.darkGreen;
-                ctx.lineWidth = 10;
-                ctx.lineJoin = 'round';
-                ctx.beginPath();
-                ctx.moveTo(2, -98);
-                ctx.lineTo(36, -148);
+                ctx.moveTo(x, y - 16);
+                ctx.bezierCurveTo(x + 15, y + 16, x + 31, y - 16, x + 46, y + 16);
                 ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(x, y + 16);
+                ctx.bezierCurveTo(x + 15, y - 16, x + 31, y + 16, x + 46, y - 16);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
 
-                ctx.restore();
+        function paintInsideLeft(canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = COLORS.cream;
+            ctx.fillRect(0, 0, TEX_W, TEX_H);
+            drawDnaStripPattern(ctx, 42, TEX_W);
+            drawDnaStripPattern(ctx, TEX_H - 42, TEX_W);
+
+            drawBannerPill(ctx, 450, 210, 620, 128, COLORS.burgundy, 'O QUE É O DNA E SEUS BLOCOS?', COLORS.white, 48);
+            drawLeftLines(ctx, [
+                'O DNA (ácido desoxirribonucleico)',
+                'é a molécula que guarda toda a',
+                'informação hereditária.'
+            ], 78, 390, 50, '600 35px "Poppins", sans-serif', COLORS.inkDark);
+
+            drawLeftLines(ctx, [
+                'Seus blocos construtores, os',
+                'nucleotídeos, formam sequências',
+                'específicas (genes) que orientam',
+                'a produção de proteínas.'
+            ], 78, 620, 48, '500 33px "Poppins", sans-serif', COLORS.inkDark);
+
+            // Stylized Chromosome + Helix + Gene flow
+            ctx.save();
+            ctx.strokeStyle = COLORS.burgundy;
+            ctx.lineWidth = 14;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < 6; i++) {
+                const x = 140 + i * 115;
+                ctx.beginPath();
+                ctx.moveTo(x, 970);
+                ctx.bezierCurveTo(x + 40, 910, x + 75, 1050, x + 115, 970);
+                ctx.stroke();
             }
             ctx.restore();
 
-            // Lower body text
-            drawCenteredLines(
-                ctx,
-                ['Folhas que não serão mais', 'utilizadas podem virar', 'rascunhos ou serem', 'recicladas.'],
-                450,
-                1520,
-                55,
-                '400 40px "Poppins", sans-serif',
-                COLORS.white
-            );
+            drawCenteredLines(ctx, ['EXPRESSÃO GÊNICA'], 450, 1220, 50, '800 44px "Barlow Condensed", sans-serif', COLORS.burgundy);
+            drawCenteredLines(ctx, ['Gene (DNA)  →  RNA Mensageiro  →  Proteína  →  Fenótipo'], 450, 1340, 46, '600 28px "Poppins", sans-serif', COLORS.inkDark);
+            drawCenteredLines(ctx, ['Biotecnologia Vermelha • UFPA'], 450, 1780, 40, '600 26px "Poppins", sans-serif', COLORS.burgundy);
         }
 
-        /**
-         * PANEL 2: INSIDE CENTER (+Z of Center Panel)
-         * Sage Green #97C39A — Coffee mug with steam, reusable cup tip, lightbulb with 7 rays, energy tip
-         */
         function paintInsideCenter(canvas) {
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = COLORS.sageGreen;
+            ctx.fillStyle = COLORS.burgundy;
             ctx.fillRect(0, 0, TEX_W, TEX_H);
 
-            // Upper illustration: Coffee mug + 3 wavy steam lines
-            ctx.save();
-            ctx.translate(442, 470);
+            drawBannerPill(ctx, 450, 210, 680, 104, COLORS.white, 'COMO O DIAGNÓSTICO É FEITO?', COLORS.burgundy, 50);
 
-            // 3 wavy vertical steam lines rising above cup
-            ctx.strokeStyle = COLORS.darkGreen;
-            ctx.lineWidth = 9;
-            ctx.lineCap = 'round';
-            const steamX = [-22, 16, 54];
-            const steamTop = [-215, -242, -205];
-            steamX.forEach((sx, i) => {
+            const steps = [
+                { n: '1', title: '1. Coleta da amostra', desc: ['Sangue, saliva ou swab bucal', 'de forma simples e segura.'], y: 540 },
+                { n: '2', title: '2. Extração e amplificação', desc: ['Isolamento do material genético', 'e multiplicação via PCR.'], y: 980 },
+                { n: '3', title: '3. Análise e leitura molecular', desc: ['Sequenciamento ou sondas', 'identificam variantes e mutações.'], y: 1420 }
+            ];
+            steps.forEach((s) => {
+                ctx.save();
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+                ctx.lineWidth = 4;
                 ctx.beginPath();
-                ctx.moveTo(sx, -128);
-                ctx.bezierCurveTo(sx - 20, -158, sx + 22, -182, sx + 4, steamTop[i]);
+                ctx.roundRect(75, s.y - 145, 750, 290, 32);
+                ctx.fill();
                 ctx.stroke();
-            });
 
-            // Slightly tilted mug body (+11 deg clockwise)
-            ctx.rotate(11 * Math.PI / 180);
-
-            // Handle on right (solid dark green thick curve)
-            ctx.beginPath();
-            ctx.moveTo(96, -54);
-            ctx.bezierCurveTo(188, -68, 192, 62, 82, 74);
-            ctx.strokeStyle = COLORS.darkGreen;
-            ctx.lineWidth = 34;
-            ctx.lineCap = 'round';
-            ctx.stroke();
-
-            // Inner handle cutout in sage green
-            ctx.beginPath();
-            ctx.moveTo(98, -32);
-            ctx.bezierCurveTo(154, -40, 154, 42, 88, 52);
-            ctx.strokeStyle = COLORS.sageGreen;
-            ctx.lineWidth = 14;
-            ctx.stroke();
-
-            // Tapered cup body filled Dark Green
-            ctx.beginPath();
-            ctx.moveTo(-104, -108);
-            ctx.lineTo(104, -108);
-            ctx.lineTo(86, 118);
-            ctx.quadraticCurveTo(80, 148, 0, 152);
-            ctx.quadraticCurveTo(-80, 148, -86, 118);
-            ctx.closePath();
-            ctx.fillStyle = COLORS.darkGreen;
-            ctx.fill();
-
-            // Curved light-green top rim ellipse highlight
-            ctx.beginPath();
-            ctx.ellipse(0, -106, 98, 17, 0, 0, Math.PI * 2);
-            ctx.fillStyle = COLORS.sageGreen;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.ellipse(0, -105, 86, 10, 0, 0, Math.PI * 2);
-            ctx.fillStyle = COLORS.darkGreen;
-            ctx.fill();
-
-            ctx.restore();
-
-            // Upper body text
-            drawCenteredLines(
-                ctx,
-                ['Leve sua própria garrafa e', 'caneca e evite o uso de', 'copos descartáveis.'],
-                450,
-                800,
-                56,
-                '400 41px "Poppins", sans-serif',
-                COLORS.white
-            );
-
-            // Lower illustration: Lightbulb outline + 7 radiating light rays
-            ctx.save();
-            ctx.translate(450, 1185);
-            ctx.strokeStyle = COLORS.darkGreen;
-            ctx.lineWidth = 17;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            // Bulb glass silhouette
-            ctx.beginPath();
-            ctx.arc(0, -26, 98, Math.PI * 0.78, Math.PI * 2.22, false);
-            ctx.bezierCurveTo(78, 52, 54, 72, 48, 102);
-            ctx.lineTo(-48, 102);
-            ctx.bezierCurveTo(-54, 72, -78, 52, -75, 36);
-            ctx.stroke();
-
-            // Screw base horizontal grooves & rounded bottom
-            ctx.beginPath();
-            ctx.moveTo(-46, 102);
-            ctx.lineTo(46, 102);
-            ctx.lineTo(42, 136);
-            ctx.quadraticCurveTo(40, 154, 22, 154);
-            ctx.lineTo(-22, 154);
-            ctx.quadraticCurveTo(-40, 154, -42, 136);
-            ctx.closePath();
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(-42, 128);
-            ctx.lineTo(42, 128);
-            ctx.stroke();
-
-            // 7 short radiating light rays around top/sides
-            const rayAngles = [-180, -150, -120, -90, -60, -30, 0];
-            rayAngles.forEach((deg) => {
-                const rad = deg * Math.PI / 180;
-                const r1 = 132;
-                const r2 = 162;
+                ctx.fillStyle = COLORS.white;
                 ctx.beginPath();
-                ctx.moveTo(Math.cos(rad) * r1, -26 + Math.sin(rad) * r1);
-                ctx.lineTo(Math.cos(rad) * r2, -26 + Math.sin(rad) * r2);
-                ctx.stroke();
+                ctx.arc(165, s.y, 52, 0, Math.PI * 2);
+                ctx.fill();
+                drawCenteredLines(ctx, [s.n], 165, s.y + 4, 60, '800 58px "Barlow Condensed", sans-serif', COLORS.burgundy);
+                drawLeftLines(ctx, [s.title], 245, s.y - 48, 44, '700 34px "Poppins", sans-serif', COLORS.white);
+                drawLeftLines(ctx, s.desc, 245, s.y + 26, 40, '400 28px "Poppins", sans-serif', '#FCEAED');
+                ctx.restore();
             });
-            ctx.restore();
-
-            // Lower body text
-            drawCenteredLines(
-                ctx,
-                [
-                    'Use tecnologias que',
-                    'economizem energia, sistemas',
-                    'de automação para controle',
-                    'de consumo e equipamentos',
-                    'mais eficientes.'
-                ],
-                450,
-                1475,
-                54,
-                '400 39px "Poppins", sans-serif',
-                COLORS.white
-            );
         }
 
-        /**
-         * PANEL 3: INSIDE RIGHT (+Z of Right Panel)
-         * Dark Green #245526 — Two water drops, water tip, "JUNTOS PODEMOS SALVAR O PLANETA!", logo
-         */
         function paintInsideRight(canvas) {
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = COLORS.darkGreen;
+            ctx.fillStyle = COLORS.burgundy;
             ctx.fillRect(0, 0, TEX_W, TEX_H);
 
-            // Helper: Draw teardrop outline + curved inner highlight arc
-            const drawDrop = (cx, topY, w, h, strokeW) => {
-                const bottomY = topY + h;
-                const bulgeY = topY + h * 0.67;
+            drawBannerPill(ctx, 450, 250, 620, 128, COLORS.white, 'BENEFÍCIOS DO DIAGNÓSTICO', COLORS.burgundy, 50);
 
-                ctx.save();
-                ctx.strokeStyle = COLORS.sageGreen;
-                ctx.lineWidth = strokeW;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-
-                ctx.beginPath();
-                ctx.moveTo(cx, topY);
-                ctx.bezierCurveTo(cx + w * 0.16, topY + h * 0.25, cx + w * 0.55, bulgeY - h * 0.12, cx + w * 0.5, bulgeY);
-                ctx.bezierCurveTo(cx + w * 0.48, bottomY + h * 0.02, cx - w * 0.48, bottomY + h * 0.02, cx - w * 0.5, bulgeY);
-                ctx.bezierCurveTo(cx - w * 0.55, bulgeY - h * 0.12, cx - w * 0.16, topY + h * 0.25, cx, topY);
-                ctx.closePath();
-                ctx.stroke();
-
-                // Inner highlight arc near lower-right curve
-                ctx.beginPath();
-                ctx.arc(cx, bulgeY - h * 0.02, w * 0.31, Math.PI * 0.12, Math.PI * 0.42);
-                ctx.lineWidth = strokeW * 0.82;
-                ctx.stroke();
-                ctx.restore();
-            };
-
-            // Larger left drop & smaller upper-right drop
-            drawDrop(385, 290, 210, 315, 19);
-            drawDrop(555, 222, 118, 178, 16);
-
-            // Upper body text
-            drawCenteredLines(
-                ctx,
-                [
-                    'Implemente práticas para',
-                    'economizar água, como',
-                    'sistemas de reuso e',
-                    'monitoramento do consumo.'
-                ],
-                450,
-                775,
-                56,
-                '400 41px "Poppins", sans-serif',
-                COLORS.white
-            );
-
-            // Middle-lower display headline
-            drawCenteredLines(
-                ctx,
-                ['JUNTOS PODEMOS', 'SALVAR O PLANETA!'],
-                450,
-                1215,
-                112,
-                '700 102px "Barlow Condensed", sans-serif',
-                COLORS.white
-            );
-
-            // Bottom brand logo
-            drawBorcelleLogo(ctx, 450, 1545, false);
-        }
-
-        /**
-         * PANEL 4: OUTSIDE RIGHT = FRONT COVER (-Z of Left Panel)
-         * Sage Green #97C39A — Borcelle logo, "RECICLE REDUZA REUSE", Earth cradled by two hands
-         */
-        function paintOutsideRightFrontCover(canvas) {
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = COLORS.sageGreen;
-            ctx.fillRect(0, 0, TEX_W, TEX_H);
-
-            // Top brand logo (Dark Green solid left triangle)
-            drawBorcelleLogo(ctx, 450, 210, true);
-
-            // Stacked huge condensed display headline
-            drawCenteredLines(ctx, ['RECICLE'], 450, 655, 180, '700 184px "Barlow Condensed", sans-serif', COLORS.darkGreen);
-            drawCenteredLines(ctx, ['REDUZA'], 450, 845, 180, '700 184px "Barlow Condensed", sans-serif', COLORS.white);
-            drawCenteredLines(ctx, ['REUSE'], 450, 1035, 180, '700 184px "Barlow Condensed", sans-serif', COLORS.darkGreen);
-
-            // Bottom illustration: Earth globe cradled symmetrically by two flat-vector hands
-            const gx = 450;
-            const gy = 1365;
-            const gr = 238;
-
-            ctx.save();
-            // Clip Earth contents to circle
-            ctx.beginPath();
-            ctx.arc(gx, gy, gr, 0, Math.PI * 2);
-            ctx.save();
-            ctx.clip();
-
-            // Sky-blue ocean
-            ctx.fillStyle = '#60B5D8';
-            ctx.fillRect(gx - gr - 10, gy - gr - 10, gr * 2 + 20, gr * 2 + 20);
-
-            // Subtle shaded ocean arc along bottom
-            ctx.beginPath();
-            ctx.arc(gx, gy - 16, gr, 0, Math.PI * 2);
-            ctx.fillStyle = '#6EC2E3';
-            ctx.fill();
-
-            // Organic stylized continents with crisp dark outlines
-            const drawContinent = (pathFn, fill) => {
-                ctx.beginPath();
-                pathFn();
-                ctx.closePath();
-                ctx.fillStyle = fill;
-                ctx.fill();
-                ctx.strokeStyle = COLORS.inkDark;
-                ctx.lineWidth = 9;
-                ctx.lineJoin = 'round';
-                ctx.stroke();
-            };
-
-            // Upper-left light green landmass
-            drawContinent(() => {
-                ctx.moveTo(gx - 260, gy - 120);
-                ctx.bezierCurveTo(gx - 180, gy - 230, gx - 45, gy - 210, gx - 58, gy - 120);
-                ctx.bezierCurveTo(gx - 68, gy - 55, gx - 165, gy - 35, gx - 215, gy - 10);
-                ctx.lineTo(gx - 260, gy - 10);
-            }, '#A8DA7C');
-
-            // Upper-right lush teal-green landmass
-            drawContinent(() => {
-                ctx.moveTo(gx + 15, gy - 255);
-                ctx.bezierCurveTo(gx - 25, gy - 175, gx + 20, gy - 105, gx + 105, gy - 90);
-                ctx.bezierCurveTo(gx + 170, gy - 78, gx + 195, gy - 15, gx + 260, gy - 35);
-                ctx.lineTo(gx + 260, gy - 255);
-            }, '#3E9A68');
-
-            // Lower-right bright green landmass
-            drawContinent(() => {
-                ctx.moveTo(gx + 255, gy + 5);
-                ctx.bezierCurveTo(gx + 155, gy + 5, gx + 70, gy - 35, gx + 20, gy + 20);
-                ctx.bezierCurveTo(gx - 25, gy + 70, gx + 25, gy + 185, gx + 125, gy + 210);
-                ctx.lineTo(gx + 255, gy + 160);
-            }, '#A8DA7C');
-
-            // Bottom center-left small green continent
-            drawContinent(() => {
-                ctx.moveTo(gx - 160, gy + 125);
-                ctx.bezierCurveTo(gx - 95, gy + 95, gx - 5, gy + 135, gx + 45, gy + 215);
-                ctx.lineTo(gx - 120, gy + 265);
-                ctx.lineTo(gx - 230, gy + 190);
-            }, '#7CC45E');
-
-            ctx.restore(); // End globe clip
-
-            // Crisp dark Earth outline
-            ctx.beginPath();
-            ctx.arc(gx, gy, gr, 0, Math.PI * 2);
-            ctx.strokeStyle = COLORS.inkDark;
-            ctx.lineWidth = 10;
-            ctx.stroke();
-
-            // Symmetrical cradling hands (left and mirrored right)
-            const drawHand = (mirror) => {
-                ctx.save();
-                ctx.translate(gx, gy);
-                ctx.scale(mirror ? -1 : 1, 1);
-
-                ctx.fillStyle = '#F6DDD3';
-                ctx.strokeStyle = COLORS.inkDark;
-                ctx.lineWidth = 10;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-
-                // Main palm + outer fingers + wrist silhouette
-                ctx.beginPath();
-                // Start at bottom-inner wrist
-                ctx.moveTo(-62, 392);
-                // Bottom wrist flat edge to outer wrist
-                ctx.lineTo(-195, 392);
-                // Rise up outer wrist & back of hand
-                ctx.bezierCurveTo(-195, 325, -248, 285, -284, 212);
-                // Curve up outermost finger hugging the globe
-                ctx.bezierCurveTo(-320, 140, -330, 52, -312, 4);
-                ctx.bezierCurveTo(-304, -18, -280, -18, -274, 4);
-                // Dip slightly and curve back along inner palm edge
-                ctx.bezierCurveTo(-266, 32, -264, 92, -238, 142);
-                // Rise to curved inner thumb embracing bottom-left of Earth
-                ctx.bezierCurveTo(-222, 174, -206, 172, -192, 134);
-                ctx.bezierCurveTo(-175, 86, -155, 62, -134, 72);
-                ctx.bezierCurveTo(-114, 82, -108, 120, -116, 165);
-                // Down inner palm to inner wrist
-                ctx.bezierCurveTo(-112, 232, -62, 295, -62, 392);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                // Finger separation contours on left side of hand
-                ctx.beginPath();
-                ctx.moveTo(-298, 28);
-                ctx.bezierCurveTo(-298, 102, -266, 178, -214, 216);
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(-268, 48);
-                ctx.bezierCurveTo(-262, 114, -235, 168, -190, 198);
-                ctx.stroke();
-
-                // Subtle inner palm crease
-                ctx.beginPath();
-                ctx.moveTo(-116, 168);
-                ctx.bezierCurveTo(-125, 215, -148, 245, -182, 256);
-                ctx.stroke();
-
-                ctx.restore();
-            };
-
-            drawHand(false); // Left hand
-            drawHand(true);  // Right hand
-            ctx.restore();
-        }
-
-        /**
-         * PANEL 5: OUTSIDE CENTER = BACK COVER (-Z of Center Panel)
-         * Dark Green #245526 — "VOCÊ SABIA..." headline + "Para saber mais acesse:" + 3 contact rows
-         */
-        function paintOutsideCenterBackCover(canvas) {
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = COLORS.darkGreen;
-            ctx.fillRect(0, 0, TEX_W, TEX_H);
-
-            // Upper-to-middle bold condensed headline
-            drawCenteredLines(
-                ctx,
-                [
-                    'VOCÊ SABIA',
-                    'QUE É POSSIVEL',
-                    'AJUDAR O',
-                    'PLANETA COM',
-                    'PEQUENAS',
-                    'ATITUDES NA',
-                    'SUA EMPRESA?'
-                ],
-                450,
-                290,
-                130,
-                '700 118px "Barlow Condensed", sans-serif',
-                COLORS.white
-            );
-
-            // Contact label
-            drawCenteredLines(
-                ctx,
-                ['Para saber mais acesse:'],
-                450,
-                1330,
-                50,
-                '700 44px "Poppins", sans-serif',
-                COLORS.white
-            );
-
-            // 3 Contact rows with thin circular #97C39A icons
-            const iconX = 205;
-            const textX = 268;
-            const rows = [
-                { y: 1455, text: 'www.grandesite.com.br', type: 'globe' },
-                { y: 1572, text: '@grandesite', type: 'instagram' },
-                { y: 1689, text: '(12) 3456-7890', type: 'phone' }
+            const items = [
+                { title: '• Detecção precoce', desc: ['Identifica predisposições e alterações', 'antes mesmo dos sintomas.'], y: 630 },
+                { title: '• Rapidez e precisão', desc: ['Resultados direcionados com alta', 'sensibilidade clínica.'], y: 1020 },
+                { title: '• Tratamento personalizado', desc: ['Auxilia na escolha de terapias', 'mais eficazes para cada paciente.'], y: 1410 }
             ];
-
-            rows.forEach((row) => {
+            items.forEach((it) => {
                 ctx.save();
-                ctx.strokeStyle = COLORS.sageGreen;
-                ctx.fillStyle = COLORS.sageGreen;
-                ctx.lineWidth = 4;
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-
-                // Outer badge ring
-                ctx.beginPath();
-                ctx.arc(iconX, row.y, 36, 0, Math.PI * 2);
-                ctx.stroke();
-
-                if (row.type === 'globe') {
-                    const r = 21;
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    ctx.arc(iconX, row.y, r, 0, Math.PI * 2);
-                    ctx.stroke();
-                    // Vertical meridian ellipse
-                    ctx.beginPath();
-                    ctx.ellipse(iconX, row.y, r * 0.48, r, 0, 0, Math.PI * 2);
-                    ctx.stroke();
-                    // Equator & latitudes
-                    ctx.beginPath();
-                    ctx.moveTo(iconX - r, row.y);
-                    ctx.lineTo(iconX + r, row.y);
-                    ctx.moveTo(iconX - r * 0.85, row.y - r * 0.48);
-                    ctx.lineTo(iconX + r * 0.85, row.y - r * 0.48);
-                    ctx.moveTo(iconX - r * 0.85, row.y + r * 0.48);
-                    ctx.lineTo(iconX + r * 0.85, row.y + r * 0.48);
-                    ctx.stroke();
-                } else if (row.type === 'instagram') {
-                    ctx.lineWidth = 3.2;
-                    const s = 18;
-                    ctx.beginPath();
-                    ctx.roundRect(iconX - s, row.y - s, s * 2, s * 2, 9);
-                    ctx.stroke();
-                    ctx.beginPath();
-                    ctx.arc(iconX, row.y, 8.5, 0, Math.PI * 2);
-                    ctx.stroke();
-                    ctx.beginPath();
-                    ctx.arc(iconX + 10.5, row.y - 10.5, 2.3, 0, Math.PI * 2);
-                    ctx.fill();
-                } else if (row.type === 'phone') {
-                    ctx.save();
-                    ctx.translate(iconX, row.y);
-                    ctx.beginPath();
-                    ctx.moveTo(-12, -16);
-                    ctx.quadraticCurveTo(-18, -12, -15, -2);
-                    ctx.quadraticCurveTo(-10, 12, 4, 16);
-                    ctx.quadraticCurveTo(13, 18, 17, 12);
-                    ctx.lineTo(11, 5);
-                    ctx.quadraticCurveTo(8, 8, 4, 6);
-                    ctx.quadraticCurveTo(-2, 3, -5, -4);
-                    ctx.quadraticCurveTo(-7, -8, -4, -10);
-                    ctx.closePath();
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                // Row label text
-                ctx.font = '400 37px "Poppins", sans-serif';
                 ctx.fillStyle = COLORS.white;
-                ctx.textAlign = 'left';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(row.text, textX, row.y + 2);
+                ctx.beginPath();
+                ctx.roundRect(80, it.y - 125, 740, 250, 30);
+                ctx.fill();
+                drawLeftLines(ctx, [it.title], 130, it.y - 46, 44, '700 34px "Poppins", sans-serif', COLORS.burgundy);
+                drawLeftLines(ctx, it.desc, 130, it.y + 26, 40, '400 28px "Poppins", sans-serif', COLORS.inkDark);
                 ctx.restore();
             });
         }
 
-        /**
-         * PANEL 6: OUTSIDE LEFT = INNER FLAP (-Z of Right Panel)
-         * Sage Green #97C39A — White pin/bubble "+" badge, "SUSTENTABILIDADE NAS EMPRESAS", kawaii Earth
-         */
-        function paintOutsideLeftInnerFlap(canvas) {
+        function paintOutsideRightFrontCover(canvas) {
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = COLORS.sageGreen;
+            ctx.fillStyle = COLORS.white;
+            ctx.fillRect(0, 0, TEX_W, TEX_H);
+            drawDnaStripPattern(ctx, TEX_H - 42, TEX_W);
+
+            // Crest badge
+            ctx.save();
+            ctx.fillStyle = COLORS.burgundy;
+            ctx.beginPath();
+            ctx.roundRect(380, 110, 140, 140, 28);
+            ctx.fill();
+            drawCenteredLines(ctx, ['UFPA'], 450, 182, 50, '800 50px "Barlow Condensed", sans-serif', COLORS.white);
+            ctx.restore();
+
+            drawCenteredLines(ctx, ['UNIVERSIDADE FEDERAL DO PARÁ', 'BIOTECNOLOGIA VERMELHA'], 450, 330, 48, '700 32px "Poppins", sans-serif', COLORS.burgundy);
+            drawCenteredLines(ctx, ['DIAGNÓSTICO', 'GENÉTICO:', 'O PODER DO DNA'], 450, 560, 108, '800 96px "Barlow Condensed", sans-serif', COLORS.burgundy);
+            drawCenteredLines(ctx, ['COMO A BIOTECNOLOGIA VERMELHA', 'TRANSFORMA A LEITURA DO CÓDIGO', 'GENÉTICO EM MEDICINA DE PRECISÃO.'], 450, 960, 46, '600 30px "Poppins", sans-serif', COLORS.burgundyDark);
+
+            // Stylized DNA & lab backdrop
+            ctx.save();
+            ctx.fillStyle = '#FCEAED';
+            ctx.beginPath();
+            ctx.roundRect(90, 1160, 720, 560, 44);
+            ctx.fill();
+            ctx.strokeStyle = COLORS.burgundy;
+            ctx.lineWidth = 10;
+            for (let y = 1240; y <= 1640; y += 68) {
+                const offset = Math.sin((y - 1240) * 0.02) * 140;
+                ctx.beginPath();
+                ctx.moveTo(450 - offset, y);
+                ctx.lineTo(450 + offset, y);
+                ctx.stroke();
+            }
+            drawCenteredLines(ctx, ['ICB • FABIOTEC • EXTENSÃO'], 450, 1440, 54, '800 44px "Barlow Condensed", sans-serif', COLORS.burgundy);
+            ctx.restore();
+        }
+
+        function paintOutsideCenterBackCover(canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = COLORS.burgundy;
             ctx.fillRect(0, 0, TEX_W, TEX_H);
 
-            // Top icon: Thick white circular pin/bubble with pointed bottom-left corner + "+" inside
-            ctx.save();
-            ctx.translate(450, 355);
-            const R = 185;
-            ctx.beginPath();
-            ctx.arc(0, 0, R, Math.PI * 0.5, Math.PI * 1.0, true); // 270 deg major arc
-            // Draw exact rounded speech-bubble with bottom-left corner
-            ctx.beginPath();
-            ctx.moveTo(-R, 0);
-            ctx.arc(0, 0, R, Math.PI, Math.PI * 2.5, false); // clockwise from 9 o'clock around top & right to 6 o'clock
-            ctx.lineTo(-R + 26, R);
-            ctx.quadraticCurveTo(-R, R, -R, R - 26);
-            ctx.closePath();
-            ctx.strokeStyle = COLORS.white;
-            ctx.lineWidth = 44;
-            ctx.lineJoin = 'round';
-            ctx.stroke();
+            drawBannerPill(ctx, 450, 210, 560, 100, COLORS.white, 'A ESTRUTURA DO DNA', COLORS.burgundy, 54);
 
-            // Thick centered white "+" sign
-            ctx.beginPath();
-            ctx.moveTo(-98, 0);
-            ctx.lineTo(98, 0);
-            ctx.moveTo(0, -98);
-            ctx.lineTo(0, 98);
-            ctx.lineWidth = 42;
-            ctx.lineCap = 'butt';
-            ctx.stroke();
-            ctx.restore();
+            drawLeftLines(ctx, [
+                'O DNA apresenta uma estrutura',
+                'formada por duas fitas',
+                'complementares em dupla-hélice,',
+                'organizadas de maneira antiparalela.',
+                '',
+                '• Adenina (A) ↔ Timina (T): 2 ligações',
+                '• Guanina (G) ↔ Citosina (C): 3 ligações'
+            ], 78, 430, 50, '500 31px "Poppins", sans-serif', COLORS.white);
 
-            // Middle display headline
-            drawCenteredLines(ctx, ['SUSTENTA'], 450, 725, 160, '700 166px "Barlow Condensed", sans-serif', COLORS.darkGreen);
-            drawCenteredLines(ctx, ['BILIDADE'], 450, 890, 160, '700 166px "Barlow Condensed", sans-serif', COLORS.darkGreen);
-            drawCenteredLines(ctx, ['NAS EMPRESAS'], 450, 1030, 100, '700 96px "Barlow Condensed", sans-serif', COLORS.white);
-
-            // Bottom illustration: Cute kawaii cartoon Earth globe!
-            const cx = 450;
-            const cy = 1435;
-            const r = 258;
-
-            ctx.save();
-
-            // Left hanging cute cartoon arm
-            ctx.strokeStyle = '#2A3138';
-            ctx.fillStyle = '#2A3138';
-            ctx.lineWidth = 14;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            ctx.beginPath();
-            ctx.moveTo(cx - 242, cy + 52);
-            ctx.quadraticCurveTo(cx - 292, cy + 148, cx - 282, cy + 225);
-            ctx.stroke();
-            // Left cute mitten hand
-            ctx.beginPath();
-            ctx.ellipse(cx - 282, cy + 238, 17, 25, 0.15, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(cx - 270, cy + 228);
-            ctx.lineTo(cx - 258, cy + 244);
-            ctx.lineWidth = 10;
-            ctx.stroke();
-
-            // Earth Circle clipped
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.clip();
-
-            // Ocean blue
-            ctx.fillStyle = '#48A8E0';
-            ctx.fillRect(cx - r - 10, cy - r - 10, r * 2 + 20, r * 2 + 20);
-
-            // Soft bottom-edge ocean shadow
-            ctx.beginPath();
-            ctx.arc(cx - 25, cy - 28, r * 1.03, 0, Math.PI * 2);
-            ctx.fillStyle = '#53B4EB';
-            ctx.fill();
-
-            // Bright green cartoon continents (placed harmoniously around the kawaii face)
-            const paintBlob = (pts, color) => {
+            // Base pair chips
+            const pairs = [
+                { l: 'A', r: 'T', c1: COLORS.baseA, c2: COLORS.baseT, y: 1020 },
+                { l: 'C', r: 'G', c1: COLORS.baseC, c2: COLORS.baseG, y: 1180 },
+                { l: 'T', r: 'A', c1: COLORS.baseT, c2: COLORS.baseA, y: 1340 },
+                { l: 'G', r: 'C', c1: COLORS.baseG, c2: COLORS.baseC, y: 1500 }
+            ];
+            pairs.forEach((p) => {
+                ctx.save();
+                ctx.fillStyle = p.c1;
                 ctx.beginPath();
-                ctx.moveTo(pts[0][0], pts[0][1]);
-                for (let i = 0; i < pts.length; i++) {
-                    const p1 = pts[i];
-                    const p2 = pts[(i + 1) % pts.length];
-                    const mx = (p1[0] + p2[0]) / 2;
-                    const my = (p1[1] + p2[1]) / 2;
-                    ctx.quadraticCurveTo(p1[0], p1[1], mx, my);
-                }
-                ctx.closePath();
-                ctx.fillStyle = color;
+                ctx.roundRect(180, p.y - 44, 210, 88, 20);
                 ctx.fill();
-            };
+                ctx.fillStyle = p.c2;
+                ctx.beginPath();
+                ctx.roundRect(510, p.y - 44, 210, 88, 20);
+                ctx.fill();
+                ctx.strokeStyle = COLORS.white;
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(395, p.y);
+                ctx.lineTo(505, p.y);
+                ctx.stroke();
+                drawCenteredLines(ctx, [p.l], 285, p.y + 4, 52, '800 48px "Barlow Condensed", sans-serif', COLORS.white);
+                drawCenteredLines(ctx, [p.r], 615, p.y + 4, 52, '800 48px "Barlow Condensed", sans-serif', COLORS.white);
+                ctx.restore();
+            });
+        }
 
-            // Top-left America-inspired landmass
-            paintBlob([
-                [cx - 285, cy - 125], [cx - 175, cy - 155], [cx - 120, cy - 75],
-                [cx - 150, cy - 10], [cx - 190, cy + 10], [cx - 270, cy - 20]
-            ], '#A6D762');
+        function paintOutsideLeftInnerFlap(canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = COLORS.cream;
+            ctx.fillRect(0, 0, TEX_W, TEX_H);
+            drawDnaStripPattern(ctx, 42, TEX_W);
+            drawDnaStripPattern(ctx, TEX_H - 42, TEX_W);
 
-            // Top-center Greenland-like island
-            paintBlob([
-                [cx - 115, cy - 225], [cx - 25, cy - 210], [cx - 45, cy - 150], [cx - 125, cy - 165]
-            ], '#A6D762');
+            drawBannerPill(ctx, 450, 210, 690, 100, COLORS.burgundy, 'O QUE SÃO OS NUCLEOTÍDEOS?', COLORS.white, 48);
 
-            // Lower-left South America landmass
-            paintBlob([
-                [cx - 190, cy + 45], [cx - 105, cy + 75], [cx - 110, cy + 175],
-                [cx - 165, cy + 215], [cx - 205, cy + 135]
-            ], '#A6D762');
+            drawLeftLines(ctx, [
+                'São as unidades básicas que',
+                'formam os ácidos nucleicos.',
+                'Cada nucleotídeo possui 3 partes:',
+                '',
+                '• Um grupo fosfato',
+                '• Um açúcar (desoxirribose)',
+                '• Uma base nitrogenada (A, T, C, G)'
+            ], 78, 410, 52, '600 32px "Poppins", sans-serif', COLORS.inkDark);
 
-            // Center-right Africa/Eurasia landmass
-            paintBlob([
-                [cx - 15, cy - 105], [cx + 95, cy - 155], [cx + 225, cy - 115],
-                [cx + 255, cy - 15], [cx + 150, cy + 25], [cx + 90, cy + 95],
-                [cx + 35, cy + 125], [cx - 30, cy + 55], [cx - 25, cy - 25]
-            ], '#92CA52');
-
-            // Lower-right Australia-inspired island
-            paintBlob([
-                [cx + 145, cy + 85], [cx + 245, cy + 75], [cx + 255, cy + 175], [cx + 165, cy + 170]
-            ], '#A6D762');
-
-            ctx.restore(); // End Earth clip
-
-            // Right raised arm waving cute two-finger peace sign (drawn over edge)
-            ctx.strokeStyle = '#2A3138';
-            ctx.lineWidth = 14;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.moveTo(cx + 188, cy + 22);
-            ctx.bezierCurveTo(cx + 280, cy + 20, cx + 318, cy - 32, cx + 298, cy - 102);
-            ctx.stroke();
-
-            // Cute peace-sign hand
-            ctx.fillStyle = '#2A3138';
-            ctx.beginPath();
-            ctx.arc(cx + 292, cy - 105, 19, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.lineWidth = 12;
-            ctx.beginPath();
-            ctx.moveTo(cx + 286, cy - 112);
-            ctx.lineTo(cx + 266, cy - 148); // Peace finger 1
-            ctx.moveTo(cx + 296, cy - 114);
-            ctx.lineTo(cx + 305, cy - 154); // Peace finger 2
-            ctx.stroke();
-
-            // Kawaii Face!
-            // Left winking eye (upward happy arch)
-            ctx.strokeStyle = '#2A3138';
-            ctx.lineWidth = 14;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.arc(cx - 88, cy - 42, 34, Math.PI * 1.12, Math.PI * 1.88, false);
-            ctx.stroke();
-
-            // Right large glossy dark oval eye
+            // Stylized nucleotide triad
             ctx.save();
-            ctx.translate(cx + 80, cy - 52);
-            ctx.rotate(-0.14);
-            ctx.fillStyle = '#2A3138';
+            ctx.fillStyle = '#F3B43F';
             ctx.beginPath();
-            ctx.ellipse(0, 0, 29, 39, 0, 0, Math.PI * 2);
+            ctx.arc(210, 1060, 86, 0, Math.PI * 2);
             ctx.fill();
-            // White specular shine dots
-            ctx.fillStyle = '#FFFFFF';
+            drawCenteredLines(ctx, ['PO₄'], 210, 1064, 48, '800 46px "Barlow Condensed", sans-serif', COLORS.white);
+
+            ctx.fillStyle = '#24B0BA';
             ctx.beginPath();
-            ctx.ellipse(-9, -11, 10, 14, -0.2, 0, Math.PI * 2);
+            ctx.roundRect(355, 974, 175, 175, 28);
             ctx.fill();
+            drawCenteredLines(ctx, ['Açúcar'], 442, 1064, 42, '700 34px "Poppins", sans-serif', COLORS.white);
+
+            ctx.fillStyle = '#7A5EA8';
             ctx.beginPath();
-            ctx.arc(8, 12, 6, 0, Math.PI * 2);
+            ctx.roundRect(590, 974, 210, 175, 28);
             ctx.fill();
+            drawCenteredLines(ctx, ['Base'], 695, 1064, 42, '700 34px "Poppins", sans-serif', COLORS.white);
             ctx.restore();
 
-            // Rosy pink oval cheeks
-            ctx.fillStyle = 'rgba(244, 154, 174, 0.88)';
-            ctx.beginPath();
-            ctx.ellipse(cx - 114, cy + 2, 30, 16, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.ellipse(cx + 110, cy + 2, 30, 16, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Cheerful curved smile
-            ctx.strokeStyle = '#2A3138';
-            ctx.lineWidth = 14;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.arc(cx - 2, cy + 26, 62, Math.PI * 0.22, Math.PI * 0.78, false);
-            ctx.stroke();
-
-            ctx.restore();
+            // 4 nitrogenous bases badges
+            const bases = [
+                { label: 'A', x: 250, y: 1420, c: COLORS.baseA },
+                { label: 'T', x: 650, y: 1420, c: COLORS.baseT },
+                { label: 'C', x: 250, y: 1640, c: COLORS.baseC },
+                { label: 'G', x: 650, y: 1640, c: COLORS.baseG }
+            ];
+            bases.forEach((b) => {
+                ctx.save();
+                ctx.fillStyle = b.c;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, 76, 0, Math.PI * 2);
+                ctx.fill();
+                drawCenteredLines(ctx, [b.label], b.x, b.y + 4, 68, '800 66px "Barlow Condensed", sans-serif', COLORS.white);
+                ctx.restore();
+            });
         }
 
         /**
          * Generates a seamless procedural matte cardstock paper grain bump/roughness map.
          */
         function createPaperGrainTexture() {
-            const size = 512;
+            const size = isMobileDevice ? 256 : 512;
             const canvas = document.createElement('canvas');
             canvas.width = size;
             canvas.height = size;
@@ -1326,7 +758,8 @@
             // Subtle micro cardstock fibers
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
             ctx.lineWidth = 1;
-            for (let f = 0; f < 420; f++) {
+            const fiberCount = isMobileDevice ? 180 : 420;
+            for (let f = 0; f < fiberCount; f++) {
                 const x = Math.random() * size;
                 const y = Math.random() * size;
                 const len = 4 + Math.random() * 14;
@@ -1341,36 +774,59 @@
             tex.wrapS = THREE.RepeatWrapping;
             tex.wrapT = THREE.RepeatWrapping;
             tex.repeat.set(2, 4);
+            tex.anisotropy = Math.min(4, maxAnisotropy);
             tex.needsUpdate = true;
             return tex;
         }
 
         /**
          * Helper to build an ultra-crisp sRGB CanvasTexture from a painter function.
+         * On mobile viewports, renders in logical 900x1900 coordinates and downsamples
+         * cleanly to 512x1081 (~3x lower WebGL VRAM footprint).
          */
-        function createPanelTexture(painterFn, maxAnisotropy) {
-            const canvas = document.createElement('canvas');
-            canvas.width = TEX_W;
-            canvas.height = TEX_H;
-            painterFn(canvas);
+        function createPanelTexture(painterFn, anisotropy) {
+            const paintCanvas = document.createElement('canvas');
+            paintCanvas.width = TEX_W;
+            paintCanvas.height = TEX_H;
+            painterFn(paintCanvas);
 
-            const tex = new THREE.CanvasTexture(canvas);
+            let outCanvas = paintCanvas;
+            if (isMobileDevice) {
+                const mobCanvas = document.createElement('canvas');
+                mobCanvas.width = MOB_TEX_W;
+                mobCanvas.height = MOB_TEX_H;
+                const mctx = mobCanvas.getContext('2d');
+                mctx.imageSmoothingEnabled = true;
+                mctx.imageSmoothingQuality = 'high';
+                mctx.drawImage(paintCanvas, 0, 0, MOB_TEX_W, MOB_TEX_H);
+                outCanvas = mobCanvas;
+            }
+
+            const tex = new THREE.CanvasTexture(outCanvas);
             tex.colorSpace = THREE.SRGBColorSpace;
-            tex.anisotropy = maxAnisotropy;
+            tex.anisotropy = anisotropy;
             tex.generateMipmaps = true;
             tex.minFilter = THREE.LinearMipmapLinearFilter;
             tex.magFilter = THREE.LinearFilter;
             tex.needsUpdate = true;
-            return { tex, canvas };
+            return { tex, canvas: outCanvas };
         }
 
         // =========================================================================
         // 3. THREE.JS SCENE, LIGHTING, GEOMETRY & CHOREOGRAPHY
         // =========================================================================
+        const isMobileDevice = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+        const motionMediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let prefersReducedMotion = motionMediaQuery.matches;
+        const MOB_TEX_W = 512;
+        const MOB_TEX_H = Math.round((TEX_H / TEX_W) * MOB_TEX_W);
+
         let scene, camera, renderer, controls;
         let brochureRoot, leftPivot, rightPivot;
-        let leftMesh, centerMesh, rightMesh;
-        let paperGrainTex, maxAnisotropy = 1;
+        let leftMesh, centerMesh, rightMesh, brochureMeshes = [];
+        let panelGeo, floorGeo, edgeMat, floorMat, paperGrainTex, maxAnisotropy = 1;
+        let rafId = null, isPageHidden = false, isContextLost = false;
+        let cachedCanvasRect = null;
 
         // References to the 6 printable materials for optional custom image slicing
         let faceMaterials = {};
@@ -1386,6 +842,7 @@
         // Smooth camera framing transition (cancels immediately on user orbit drag)
         const camAnim = {
             active: false,
+            sphericalOrbit: false,
             startPos: new THREE.Vector3(),
             endPos: new THREE.Vector3(),
             startTarget: new THREE.Vector3(),
@@ -1393,6 +850,9 @@
             elapsed: 0,
             duration: 0.72
         };
+        const _camStartOff = new THREE.Vector3();
+        const _camEndOff = new THREE.Vector3();
+        const _camCurOff = new THREE.Vector3();
 
         const clock = new THREE.Clock();
         const raycaster = new THREE.Raycaster();
@@ -1513,8 +973,16 @@
         /**
          * Smoothly animates the camera to a target position/lookAt (yields immediately on user drag).
          */
-        function animateCameraTo(endPos, endTarget = new THREE.Vector3(0, 0, 0), duration = 0.72) {
+        function animateCameraTo(endPos, endTarget = new THREE.Vector3(0, 0, 0), duration = 0.72, sphericalOrbit = false) {
+            if (prefersReducedMotion) {
+                camera.position.copy(endPos);
+                controls.target.copy(endTarget);
+                controls.update();
+                camAnim.active = false;
+                return;
+            }
             camAnim.active = true;
+            camAnim.sphericalOrbit = sphericalOrbit || (Math.sign(camera.position.z || 1) !== Math.sign(endPos.z || 1));
             camAnim.startPos.copy(camera.position);
             camAnim.endPos.copy(endPos);
             camAnim.startTarget.copy(controls.target);
@@ -1537,11 +1005,11 @@
                 const isActive = idx === activeStateIdx;
                 btn.setAttribute('aria-pressed', String(isActive));
                 if (isActive) {
-                    btn.classList.add('bg-[#245526]', 'text-white', 'shadow-sm');
-                    btn.classList.remove('text-[#245526]', 'hover:bg-[#245526]/10');
+                    btn.classList.add('bg-[#7A161D]', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-[#7A161D]', 'hover:bg-[#7A161D]/10');
                 } else {
-                    btn.classList.remove('bg-[#245526]', 'text-white', 'shadow-sm');
-                    btn.classList.add('text-[#245526]', 'hover:bg-[#245526]/10');
+                    btn.classList.remove('bg-[#7A161D]', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-[#7A161D]', 'hover:bg-[#7A161D]/10');
                 }
             });
         }
@@ -1576,20 +1044,35 @@
 
             // Renderer with alpha so radial studio CSS background shows seamlessly
             renderer = new THREE.WebGLRenderer({
-                antialias: true,
+                antialias: !isMobileDevice,
                 alpha: true,
                 powerPreference: 'high-performance'
             });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.outputColorSpace = THREE.SRGBColorSpace;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.04;
             renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.shadowMap.type = THREE.PCFShadowMap;
             container.appendChild(renderer.domElement);
 
-            maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+            cachedCanvasRect = renderer.domElement.getBoundingClientRect();
+            renderer.domElement.addEventListener('webglcontextlost', (e) => {
+                e.preventDefault();
+                isContextLost = true;
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            });
+            renderer.domElement.addEventListener('webglcontextrestored', () => {
+                isContextLost = false;
+                clock.getDelta();
+                if (!isPageHidden && rafId === null) animate();
+            });
+
+            maxAnisotropy = Math.min(isMobileDevice ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
 
             // OrbitControls
             controls = new OrbitControls(camera, renderer.domElement);
@@ -1607,7 +1090,7 @@
             });
 
             // Studio Lighting Setup
-            const hemiLight = new THREE.HemisphereLight(0xf9fff9, 0xc3d5c5, 1.35);
+            const hemiLight = new THREE.HemisphereLight(0xfff9f9, 0xd8c3c6, 1.35);
             hemiLight.position.set(0, 10, 0);
             scene.add(hemiLight);
 
@@ -1615,7 +1098,8 @@
             const keyLight = new THREE.DirectionalLight(0xfffdf8, 1.35);
             keyLight.position.set(4.5, 7.5, 6.5);
             keyLight.castShadow = true;
-            keyLight.shadow.mapSize.set(2048, 2048);
+            const shadowRes = isMobileDevice ? 1024 : 2048;
+            keyLight.shadow.mapSize.set(shadowRes, shadowRes);
             keyLight.shadow.camera.near = 1;
             keyLight.shadow.camera.far = 25;
             const d = 5.5;
@@ -1624,11 +1108,12 @@
             keyLight.shadow.camera.top = d;
             keyLight.shadow.camera.bottom = -d;
             keyLight.shadow.bias = -0.0005;
+            keyLight.shadow.normalBias = 0.015;
             keyLight.shadow.radius = 4;
             scene.add(keyLight);
 
             // Back Fill Light (ensures back cover & exterior look bright when orbiting 360°)
-            const backLight = new THREE.DirectionalLight(0xf0f8f1, 1.05);
+            const backLight = new THREE.DirectionalLight(0xfcf2f3, 1.05);
             backLight.position.set(-4.0, 4.5, -6.5);
             scene.add(backLight);
 
@@ -1638,9 +1123,9 @@
             scene.add(rimLight);
 
             // Subtle Shadow-Catching Studio Floor Plane
-            const floorGeo = new THREE.PlaneGeometry(24, 24);
-            const floorMat = new THREE.ShadowMaterial({
-                color: 0x1e4020,
+            floorGeo = new THREE.PlaneGeometry(24, 24);
+            floorMat = new THREE.ShadowMaterial({
+                color: 0x3a0a0e,
                 opacity: 0.16
             });
             const floorMesh = new THREE.Mesh(floorGeo, floorMat);
@@ -1679,7 +1164,7 @@
                 metalness: 0.015
             });
 
-            const edgeMat = new THREE.MeshStandardMaterial({
+            edgeMat = new THREE.MeshStandardMaterial({
                 color: new THREE.Color(COLORS.paperEdge),
                 roughness: 0.88,
                 metalness: 0.0
@@ -1695,7 +1180,7 @@
             };
 
             // BoxGeometry material order: [+X, -X, +Y, -Y, +Z (Inside), -Z (Outside)]
-            const panelGeo = new THREE.BoxGeometry(PANEL_W, PANEL_H, PANEL_T);
+            panelGeo = new THREE.BoxGeometry(PANEL_W, PANEL_H, PANEL_T);
 
             // Brochure Root Group
             brochureRoot = new THREE.Group();
@@ -1703,7 +1188,7 @@
             scene.add(brochureRoot);
 
             // CENTER PANEL (x = 0)
-            // +Z = Inside Center (Mug/Lightbulb), -Z = Outside Center (Back Cover)
+            // +Z = Inside Center ("Como o diagnóstico é feito?"), -Z = Outside Center (Back Cover "A Estrutura do DNA")
             centerMesh = new THREE.Mesh(panelGeo, [
                 edgeMat, edgeMat, edgeMat, edgeMat,
                 faceMaterials.insideCenter,
@@ -1714,7 +1199,7 @@
             brochureRoot.add(centerMesh);
 
             // RIGHT PIVOT (x = +W/2) -> holds Right Panel shifted +W/2
-            // +Z = Inside Right (Drops/Juntos), -Z = Outside Left (Inner Flap "+ SUSTENTABILIDADE")
+            // +Z = Inside Right ("Benefícios do Diagnóstico Simples"), -Z = Outside Left (Inner Flap "O que são os nucleotídeos?")
             rightPivot = new THREE.Group();
             rightPivot.position.set(PANEL_W / 2, 0, 0);
             brochureRoot.add(rightPivot);
@@ -1730,7 +1215,7 @@
             rightPivot.add(rightMesh);
 
             // LEFT PIVOT (x = -W/2) -> holds Left Panel shifted -W/2
-            // +Z = Inside Left ("DICAS:"), -Z = Outside Right (Front Cover "RECICLE REDUZA REUSE")
+            // +Z = Inside Left ("O que é o DNA e seus blocos?"), -Z = Outside Right (Front Cover "Diagnóstico Genético: O Poder do DNA")
             leftPivot = new THREE.Group();
             leftPivot.position.set(-PANEL_W / 2, 0, 0);
             brochureRoot.add(leftPivot);
@@ -1745,6 +1230,8 @@
             leftMesh.receiveShadow = true;
             leftPivot.add(leftMesh);
 
+            brochureMeshes = [leftMesh, centerMesh, rightMesh];
+
             // Initial state: Fechado (Front Cover cleanly facing camera)
             openProgress = 0.0;
             targetProgress = 0.0;
@@ -1756,7 +1243,7 @@
         // 4. INTERACTION EVENTS (RAYCASTER CLICK-TO-OPEN, HOVER, HUD, MODAL)
         // =========================================================================
         function updatePointerNDC(event) {
-            const rect = renderer.domElement.getBoundingClientRect();
+            const rect = cachedCanvasRect || (cachedCanvasRect = renderer.domElement.getBoundingClientRect());
             pointerNDC.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
             pointerNDC.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
         }
@@ -1764,17 +1251,48 @@
         function hitTestBrochure(event) {
             updatePointerNDC(event);
             raycaster.setFromCamera(pointerNDC, camera);
-            const hits = raycaster.intersectObjects([leftMesh, centerMesh, rightMesh], false);
+            const hits = raycaster.intersectObjects(brochureMeshes, false);
             return hits.length > 0;
+        }
+
+        function onWindowResize() {
+            if (!camera || !renderer) return;
+            camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+            camera.updateProjectionMatrix();
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            cachedCanvasRect = renderer.domElement.getBoundingClientRect();
+        }
+
+        function onOrientationResize() {
+            setTimeout(onWindowResize, 120);
+        }
+
+        function onVisibilityChange() {
+            isPageHidden = document.hidden;
+            if (isPageHidden) {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            } else if (!isContextLost && rafId === null) {
+                clock.getDelta();
+                animate();
+            }
         }
 
         function bindEvents() {
             const domEl = renderer.domElement;
 
-            // Click-to-open with drag threshold (< 6px so orbiting never triggers clicks)
+            // Click-to-open with adaptive drag threshold (< 6px mouse / < 14px touch)
             domEl.addEventListener('pointerdown', (e) => {
                 if (e.button !== 0 && e.pointerType === 'mouse') return;
+                cachedCanvasRect = domEl.getBoundingClientRect();
                 pointerDownPos = { x: e.clientX, y: e.clientY };
+            });
+
+            domEl.addEventListener('pointercancel', () => {
+                pointerDownPos = null;
             });
 
             domEl.addEventListener('pointerup', (e) => {
@@ -1782,7 +1300,8 @@
                 const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
                 pointerDownPos = null;
 
-                if (dist < 6 && hitTestBrochure(e)) {
+                const threshold = e.pointerType === 'touch' ? 14 : 6;
+                if (dist < threshold && hitTestBrochure(e)) {
                     // Cycle smoothly: Fechado (0) -> Meio Aberto (1) -> Aberto 3D (2) -> Fechado (0)
                     const nextState = currentState === 0 ? 1 : currentState === 1 ? 2 : 0;
                     setBrochureState(nextState, true);
@@ -1812,6 +1331,10 @@
             foldSlider.addEventListener('input', (e) => {
                 const val = parseFloat(e.target.value) / 100;
                 targetProgress = val;
+                if (prefersReducedMotion) {
+                    openProgress = val;
+                    applyBrochureFold(openProgress);
+                }
                 // Highlight closest matching preset badge if within 2%
                 let matched = -1;
                 STATE_PROGRESS.forEach((sp, i) => {
@@ -1821,31 +1344,36 @@
                 syncHUD(val, matched);
             });
 
-            // Flip Camera (Ver Verso / Ver Frente)
+            // Flip Camera (Ver Verso / Ver Frente) with spherical orbit around brochure
             btnFlipSide.addEventListener('click', () => {
                 isViewingBack = !isViewingBack;
-                flipSideLabel.textContent = isViewingBack ? 'Ver Frente' : 'Ver Verso';
+                flipSideLabel.textContent = isViewingBack ? 'Ver frente' : 'Ver verso';
                 const dist = Math.max(4.6, Math.min(10.0, camera.position.length()));
                 const zSign = isViewingBack ? -1 : 1;
                 const targetPos = new THREE.Vector3(0.25 * zSign, 0.35, dist * zSign);
-                animateCameraTo(targetPos, new THREE.Vector3(0, 0, 0), 0.82);
+                animateCameraTo(targetPos, new THREE.Vector3(0, 0, 0), 0.82, true);
                 showToast(isViewingBack ? 'Visualizando o verso' : 'Visualizando a frente');
             });
 
             // Reset Camera
             btnResetCam.addEventListener('click', () => {
                 isViewingBack = false;
-                flipSideLabel.textContent = 'Ver Verso';
-                animateCameraTo(getIdealCameraPos(currentState, false), new THREE.Vector3(0, 0, 0), 0.72);
+                flipSideLabel.textContent = 'Ver verso';
+                const idealPos = getIdealCameraPos(currentState, false);
+                animateCameraTo(idealPos, new THREE.Vector3(0, 0, 0), 0.72, camera.position.z < -0.2);
                 showToast('Câmera centralizada');
             });
 
-            // Responsive Resize
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
+            // Responsive Resize, Visibility & Lifecycle
+            window.addEventListener('resize', onWindowResize);
+            window.addEventListener('orientationchange', onOrientationResize);
+            document.addEventListener('visibilitychange', onVisibilityChange);
+            window.addEventListener('pagehide', disposeFolderScene);
+            if (motionMediaQuery && motionMediaQuery.addEventListener) {
+                motionMediaQuery.addEventListener('change', (e) => {
+                    prefersReducedMotion = e.matches;
+                });
+            }
 
             // Optional Image Upload Modal Controls
             const modal = document.getElementById('upload-modal');
@@ -1875,7 +1403,104 @@
             });
 
             /**
-             * Slices an uploaded wide trifold image evenly into 3 vertical 900x1900 textures.
+             * Slices a loaded Image evenly into 3 vertical textures and applies them to target materials.
+             */
+            function applyImageToPanels(img, targetMaterialKeys) {
+                const srcW = img.naturalWidth || img.width || (TEX_W * 3);
+                const srcH = img.naturalHeight || img.height || TEX_H;
+                const sliceW = srcW / 3;
+                const sliceH = srcH;
+
+                const outW = isMobileDevice ? MOB_TEX_W : TEX_W;
+                const outH = isMobileDevice ? MOB_TEX_H : TEX_H;
+                const built = [];
+
+                for (let colIdx = 0; colIdx < targetMaterialKeys.length; colIdx++) {
+                    const key = targetMaterialKeys[colIdx];
+                    const c = document.createElement('canvas');
+                    c.width = outW;
+                    c.height = outH;
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, outW, outH);
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(
+                        img,
+                        colIdx * sliceW, 0, sliceW, sliceH,
+                        0, 0, outW, outH
+                    );
+                    // Verify origin safety before uploading to WebGL
+                    ctx.getImageData(0, 0, 1, 1);
+
+                    const newTex = new THREE.CanvasTexture(c);
+                    newTex.colorSpace = THREE.SRGBColorSpace;
+                    newTex.anisotropy = maxAnisotropy;
+                    newTex.generateMipmaps = true;
+                    newTex.minFilter = THREE.LinearMipmapLinearFilter;
+                    newTex.magFilter = THREE.LinearFilter;
+                    newTex.needsUpdate = true;
+                    built.push({ key, newTex });
+                }
+
+                built.forEach(({ key, newTex }) => {
+                    const mat = faceMaterials[key];
+                    if (!mat) {
+                        newTex.dispose();
+                        return;
+                    }
+                    if (mat.map) mat.map.dispose();
+                    mat.map = newTex;
+                    mat.needsUpdate = true;
+                });
+                return true;
+            }
+
+            /**
+             * Loads an external trifold SVG/PNG URL and slices it across 3 panels.
+             */
+            function loadTrifoldImageUrl(url, targetMaterialKeys) {
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.decoding = 'async';
+                    img.onload = () => {
+                        try {
+                            applyImageToPanels(img, targetMaterialKeys);
+                            resolve(true);
+                        } catch (err) {
+                            console.warn('Fallback para textura vetorial Canvas 2D:', url, err);
+                            resolve(false);
+                        }
+                    };
+                    img.onerror = () => resolve(false);
+                    img.src = url;
+                });
+            }
+
+            /**
+             * Applies the official UFPA Biotecnologia Vermelha reference artwork (data URIs from folder-textures.js, with SVG fallback).
+             */
+            async function applyOfficialReferenceArtwork() {
+                const embedded = window.UFPA_FOLDER_TEXTURES || {};
+                const outKeys = ['outsideLeftInnerFlap', 'outsideCenterBackCover', 'outsideRightFrontCover'];
+                const inKeys = ['insideLeft', 'insideCenter', 'insideRight'];
+                const loadSide = async (dataUri, svgUrl, keys) => {
+                    if (dataUri) {
+                        const ok = await loadTrifoldImageUrl(dataUri, keys);
+                        if (ok) return true;
+                    }
+                    return loadTrifoldImageUrl(svgUrl, keys);
+                };
+                await Promise.all([
+                    loadSide(embedded.outside, OFFICIAL_OUTSIDE_SVG, outKeys),
+                    loadSide(embedded.inside, OFFICIAL_INSIDE_SVG, inKeys)
+                ]);
+            }
+
+            window.__applyOfficialFolderArtwork = applyOfficialReferenceArtwork;
+
+            /**
+             * Slices an uploaded wide trifold image evenly into 3 vertical panel textures.
              */
             function sliceImageIntoPanels(file, targetMaterialKeys, labelEl) {
                 if (!file) return;
@@ -1883,33 +1508,14 @@
                 reader.onload = (ev) => {
                     const img = new Image();
                     img.onload = () => {
-                        const sliceW = img.width / 3;
-                        const sliceH = img.height;
-
-                        targetMaterialKeys.forEach((key, colIdx) => {
-                            const c = document.createElement('canvas');
-                            c.width = TEX_W;
-                            c.height = TEX_H;
-                            const ctx = c.getContext('2d');
-                            ctx.drawImage(
-                                img,
-                                colIdx * sliceW, 0, sliceW, sliceH,
-                                0, 0, TEX_W, TEX_H
-                            );
-
-                            const newTex = new THREE.CanvasTexture(c);
-                            newTex.colorSpace = THREE.SRGBColorSpace;
-                            newTex.anisotropy = maxAnisotropy;
-                            newTex.needsUpdate = true;
-
-                            const mat = faceMaterials[key];
-                            if (mat.map) mat.map.dispose();
-                            mat.map = newTex;
-                            mat.needsUpdate = true;
-                        });
-
-                        labelEl.textContent = `Carregado: ${file.name}`;
-                        showToast('Textura aplicada nos 3 painéis!');
+                        try {
+                            applyImageToPanels(img, targetMaterialKeys);
+                            labelEl.textContent = `Carregado: ${file.name}`;
+                            showToast('Imagem aplicada nos 3 painéis.');
+                        } catch (err) {
+                            console.warn('Erro ao processar imagem enviada:', err);
+                            showToast('Não foi possível processar esta imagem.');
+                        }
                     };
                     img.src = ev.target.result;
                 };
@@ -1933,52 +1539,121 @@
                 );
             });
 
-            document.getElementById('btn-restore-default').addEventListener('click', () => {
+            document.getElementById('btn-restore-default').addEventListener('click', async () => {
                 Object.keys(defaultPainters).forEach((key) => {
                     const mat = faceMaterials[key];
                     if (mat.map) mat.map.dispose();
                     mat.map = createPanelTexture(defaultPainters[key], maxAnisotropy).tex;
                     mat.needsUpdate = true;
                 });
-                document.getElementById('inside-file-name').textContent = 'Arte vetorial HD ativa — clique para enviar JPEG/PNG';
-                document.getElementById('outside-file-name').textContent = 'Arte vetorial HD ativa — clique para enviar JPEG/PNG';
+                await applyOfficialReferenceArtwork();
+                document.getElementById('inside-file-name').textContent = 'Arte oficial UFPA ativa. Clique para enviar JPEG ou PNG.';
+                document.getElementById('outside-file-name').textContent = 'Arte oficial UFPA ativa. Clique para enviar JPEG ou PNG.';
                 document.getElementById('input-inside-img').value = '';
                 document.getElementById('input-outside-img').value = '';
-                showToast('Arte original restaurada!');
+                showToast('Arte oficial UFPA restaurada.');
             });
         }
 
         // =========================================================================
-        // 5. ANIMATION LOOP & BOOTSTRAP
+        // 5. ANIMATION LOOP, CLEANUP & BOOTSTRAP
         // =========================================================================
+        function disposeFolderScene() {
+            window.removeEventListener('resize', onWindowResize);
+            window.removeEventListener('orientationchange', onOrientationResize);
+            document.removeEventListener('visibilitychange', onVisibilityChange);
+            window.removeEventListener('pagehide', disposeFolderScene);
+
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            if (toastTimer) {
+                clearTimeout(toastTimer);
+                toastTimer = null;
+            }
+
+            if (panelGeo) { panelGeo.dispose(); panelGeo = null; }
+            if (floorGeo) { floorGeo.dispose(); floorGeo = null; }
+            if (edgeMat) { edgeMat.dispose(); edgeMat = null; }
+            if (floorMat) { floorMat.dispose(); floorMat = null; }
+            if (paperGrainTex) { paperGrainTex.dispose(); paperGrainTex = null; }
+
+            Object.keys(faceMaterials).forEach((key) => {
+                const mat = faceMaterials[key];
+                if (mat) {
+                    if (mat.map) mat.map.dispose();
+                    mat.dispose();
+                }
+            });
+            faceMaterials = {};
+
+            if (controls) { controls.dispose(); controls = null; }
+            if (renderer) {
+                renderer.dispose();
+                if (renderer.domElement && renderer.domElement.parentNode) {
+                    renderer.domElement.parentNode.removeChild(renderer.domElement);
+                }
+                renderer = null;
+            }
+        }
+
         function animate() {
-            requestAnimationFrame(animate);
+            if (isPageHidden || isContextLost) {
+                rafId = null;
+                return;
+            }
+            rafId = requestAnimationFrame(animate);
 
             const dt = Math.min(clock.getDelta(), 0.05);
             const elapsed = clock.elapsedTime;
 
             // Smoothly interpolate fold progress toward targetProgress
             if (Math.abs(targetProgress - openProgress) > 0.0004) {
-                const speed = 5.4;
-                openProgress += (targetProgress - openProgress) * Math.min(1, dt * speed);
-                if (Math.abs(targetProgress - openProgress) <= 0.0005) {
+                if (prefersReducedMotion) {
                     openProgress = targetProgress;
+                } else {
+                    const alpha = 1 - Math.exp(-5.4 * dt);
+                    openProgress += (targetProgress - openProgress) * alpha;
+                    if (Math.abs(targetProgress - openProgress) <= 0.0005) {
+                        openProgress = targetProgress;
+                    }
                 }
                 applyBrochureFold(openProgress);
             }
 
-            // Subtle living studio float + hover elevation
+            // Subtle living studio float + hover elevation (suppressed when reduced-motion is preferred)
             const hoverLift = isHoveringBrochure ? 0.045 : 0.0;
-            const targetY = 0.08 + Math.sin(elapsed * 1.45) * 0.028 + hoverLift;
-            brochureRoot.position.y += (targetY - brochureRoot.position.y) * Math.min(1, dt * 6);
+            const floatOffset = prefersReducedMotion ? 0.0 : Math.sin(elapsed * 1.45) * 0.028;
+            const targetY = 0.08 + floatOffset + hoverLift;
+            brochureRoot.position.y += (targetY - brochureRoot.position.y) * (1 - Math.exp(-6.0 * dt));
 
-            // Update camera framing animation if active
+            // Update camera framing animation if active (spherical orbit avoids clipping through brochure)
             if (camAnim.active) {
                 camAnim.elapsed += dt;
                 const t = Math.min(1, camAnim.elapsed / camAnim.duration);
                 const eased = 1 - Math.pow(1 - t, 3); // Cubic ease-out
-                camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, eased);
                 controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, eased);
+
+                if (camAnim.sphericalOrbit) {
+                    _camStartOff.subVectors(camAnim.startPos, camAnim.startTarget);
+                    _camEndOff.subVectors(camAnim.endPos, camAnim.endTarget);
+
+                    const r0 = Math.hypot(_camStartOff.x, _camStartOff.z);
+                    const r1 = Math.hypot(_camEndOff.x, _camEndOff.z);
+                    const a0 = Math.atan2(_camStartOff.x, _camStartOff.z);
+                    const a1 = Math.atan2(_camEndOff.x, _camEndOff.z);
+                    let deltaA = a1 - a0;
+                    if (deltaA > Math.PI) deltaA -= Math.PI * 2;
+                    if (deltaA < -Math.PI) deltaA += Math.PI * 2;
+
+                    const r = lerp(r0, r1, eased);
+                    const a = a0 + deltaA * eased;
+                    _camCurOff.set(Math.sin(a) * r, lerp(_camStartOff.y, _camEndOff.y, eased), Math.cos(a) * r);
+                    camera.position.copy(controls.target).add(_camCurOff);
+                } else {
+                    camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, eased);
+                }
                 if (t >= 1) camAnim.active = false;
             }
 
@@ -1986,7 +1661,7 @@
             const currentlyBehind = camera.position.z < -0.5;
             if (currentlyBehind !== isViewingBack && !camAnim.active) {
                 isViewingBack = currentlyBehind;
-                flipSideLabel.textContent = isViewingBack ? 'Ver Frente' : 'Ver Verso';
+                flipSideLabel.textContent = isViewingBack ? 'Ver frente' : 'Ver verso';
             }
 
             controls.update();
@@ -2012,6 +1687,12 @@
             try {
                 initScene();
                 bindEvents();
+                if (typeof window.__applyOfficialFolderArtwork === 'function') {
+                    await Promise.race([
+                        window.__applyOfficialFolderArtwork(),
+                        new Promise((r) => setTimeout(r, 3500))
+                    ]);
+                }
                 animate();
             } catch (err) {
                 console.error('Erro ao iniciar visualizador 3D:', err);

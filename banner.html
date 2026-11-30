@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d080c" />
-    <title>Biotecnologia Vermelha • Banner 3D Interativo (UFPA)</title>
+    <title>Biotecnologia Vermelha • Banner 3D interativo (UFPA)</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a0000'/><path d='M9 7c5 0 5 18 14 18M9 25c5 0 5-18 14-18' stroke='%23fda4af' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>" />
 
     <!-- Tailwind CSS para interface responsiva moderna -->
@@ -27,6 +27,9 @@
       }
     }
   </script>
+
+    <!-- Textura Oficial de Alta Fidelidade (embarcada diretamente do PDF oficial) -->
+    <script src="./banner_texture_data.js"></script>
 
     <style>
         :root {
@@ -226,6 +229,13 @@
             }
         }
 
+        @media (max-width: 767px) {
+            .glass-panel {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -272,7 +282,7 @@
                         Biotecnologia Vermelha</span>
                 </div>
                 <div id="intro-phase-title" class="text-xs sm:text-base font-bold mt-0.5 text-white truncate">
-                    Pareamento Molecular de Nucleotídeos
+                    Pareamento molecular de nucleotídeos
                 </div>
             </div>
 
@@ -289,8 +299,8 @@
         <div class="flex flex-col items-center mb-[72px] sm:mb-10">
             <div class="w-56 sm:w-72 h-1 bg-white/15 rounded-full overflow-hidden mt-3">
                 <div id="intro-progress-bar"
-                    class="h-full bg-gradient-to-r from-red-600 via-rose-400 to-white transition-all duration-75"
-                    style="width: 0%;"></div>
+                    class="h-full w-full origin-left bg-gradient-to-r from-red-600 via-rose-400 to-white transition-transform duration-75"
+                    style="transform: scaleX(0);"></div>
             </div>
         </div>
     </div>
@@ -302,13 +312,13 @@
         <div class="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-start justify-between gap-2">
             <!-- Identificação e Botão de Menu -->
             <div class="flex items-center gap-2 pointer-events-auto">
-                <button id="btn-toggle-menu" title="Abrir/Recolher Menu de Seções"
+                <button id="btn-toggle-menu" title="Abrir ou recolher menu de seções"
                     class="glass-panel hover:bg-red-950/80 text-white p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl flex items-center gap-2 transition cursor-pointer">
                     <svg id="icon-menu" class="w-5 h-5 text-red-300" fill="none" stroke="currentColor" stroke-width="2"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
                     </svg>
-                    <span class="text-xs sm:text-sm font-semibold hidden sm:inline">Seções do Banner</span>
+                    <span class="text-xs sm:text-sm font-semibold hidden sm:inline">Seções do banner</span>
                 </button>
 
                 <div class="glass-panel rounded-xl px-3.5 py-2 text-white hidden md:block">
@@ -319,11 +329,37 @@
                 </div>
             </div>
 
-            <!-- Ações Rápidas (Rever Intro + Upload de Imagem Própria) -->
+            <!-- Ações Rápidas (PDF Oficial + Rever Intro + Upload de Imagem Própria) -->
             <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto flex-wrap justify-end">
+                <a id="btn-banner-svg" href="./banner.svg" target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-panel hover:bg-red-900/75 text-white text-xs font-semibold px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer"
+                    title="Abrir ou baixar o banner oficial atualizado em SVG (vetorial)">
+                    <svg class="w-4 h-4 text-rose-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span class="hidden sm:inline">Banner SVG</span>
+                    <span class="sm:hidden">SVG</span>
+                </a>
+
+                <a id="btn-banner-pdf" href="./DNA%20E%20DIAGN%C3%93STICO%20BIOTEC%2024.pdf" target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-panel hover:bg-red-900/75 text-white text-xs font-semibold px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer"
+                    title="Abrir ou baixar o banner oficial atualizado em PDF">
+                    <svg class="w-4 h-4 text-rose-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span class="hidden sm:inline">Banner PDF</span>
+                    <span class="sm:hidden">PDF</span>
+                </a>
+
                 <button id="btn-replay-intro"
                     class="glass-panel hover:bg-red-900/75 text-white text-xs font-semibold px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer"
-                    title="Rever animação cinematográfica de DNA e montagem do tripé">
+                    title="Rever animação do DNA e montagem do tripé">
                     <svg class="w-4 h-4 text-rose-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -341,26 +377,26 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
-                    <span class="hidden sm:inline">Usar imagem própria .JPG/.PNG</span>
+                    <span class="hidden sm:inline">Usar imagem própria</span>
                     <span class="sm:hidden">Imagem</span>
                 </label>
                 <input id="input-custom-image" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
 
                 <button id="btn-reset-texture"
                     class="hidden glass-panel hover:bg-red-900/75 text-rose-200 text-xs font-semibold px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-xl transition cursor-pointer"
-                    title="Restaurar textura vetorial fiel em alta definição">
-                    Padrão HD
+                    title="Restaurar arte original do banner">
+                    Arte original
                 </button>
             </div>
         </div>
 
         <!-- Painel Lateral Recolhível de Navegação por Seções -->
         <aside id="sections-drawer"
-            class="pointer-events-auto absolute top-16 sm:top-20 left-3 sm:left-4 w-[min(17.5rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-11.5rem)] glass-panel rounded-2xl p-3 text-white flex flex-col transition-all duration-300 origin-top-left">
+            class="pointer-events-auto absolute top-16 sm:top-20 left-3 sm:left-4 w-[min(17.5rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-11.5rem)] glass-panel rounded-2xl p-3 text-white flex flex-col transition-[transform,opacity] duration-300 origin-top-left">
             <div class="flex items-center justify-between px-1 pb-2 mb-2 border-b border-white/10">
                 <div>
                     <h2 class="text-xs font-bold uppercase tracking-wider text-rose-300 [text-wrap:balance]">Focar Seção</h2>
-                    <p class="text-[11px] text-rose-100/75 [text-wrap:pretty]">Clique para aproximar com nitidez</p>
+                    <p class="text-[11px] text-rose-100/75 [text-wrap:pretty]">Clique em uma seção para aproximar</p>
                 </div>
                 <button id="btn-close-drawer"
                     class="p-1.5 rounded-lg hover:bg-white/10 text-rose-100/80 hover:text-white transition cursor-pointer"
@@ -376,14 +412,14 @@
             </div>
         </aside>
 
-        <!-- Dica Contextual (ex: atalho para o card de Aplicações quando em Diagnóstico Molecular) -->
+        <!-- Dica Contextual (atalho para a página de Referências ABNT) -->
         <div id="context-pill"
             class="pointer-events-auto hidden absolute glass-panel rounded-full px-4 py-2 text-white text-xs font-semibold flex items-center gap-2.5 border border-rose-400/40 shadow-lg">
-            <span id="context-pill-text" class="text-gray-200">Continuação na coluna direita:</span>
-            <button id="btn-jump-aplicacoes"
+            <span id="context-pill-text" class="text-gray-200">Fontes bibliográficas completas:</span>
+            <a id="btn-context-action" href="./referencias.html"
                 class="bg-red-800 hover:bg-red-700 text-white px-3 py-1 rounded-full transition flex items-center gap-1 cursor-pointer">
-                <span id="context-pill-btn-label">Ver Card: Aplicações ↗</span>
-            </button>
+                <span id="context-pill-btn-label">Abrir Referências (ABNT) ↗</span>
+            </a>
         </div>
 
         <!-- Barra Inferior: Enrolar / Desenrolar + Slider Contínuo -->
@@ -395,19 +431,19 @@
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
                 </svg>
-                <span id="label-toggle-roll">Enrolar Banner</span>
+                <span id="label-toggle-roll">Enrolar banner</span>
             </button>
 
             <div class="flex-1 flex flex-col gap-1 min-w-0">
                 <div class="flex items-center justify-between text-[11px] font-medium text-rose-50/90">
-                    <span>Abertura da Lona</span>
+                    <span>Abertura da lona</span>
                     <span id="roll-percent" class="font-mono font-bold text-rose-300 tabular-nums">100%</span>
                 </div>
                 <input id="slider-roll" type="range" min="0" max="100" step="0.5" value="100"
                     class="roll-slider w-full cursor-pointer" />
             </div>
 
-            <button id="btn-reset-view" title="Visão Geral (Enquadrar Banner Completo)"
+            <button id="btn-reset-view" title="Visão geral (enquadrar banner completo)"
                 class="shrink-0 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -419,7 +455,7 @@
 
     <!-- Toast de Notificação Discreta (substitui qualquer alert) -->
     <div id="toast-box"
-        class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-[-8px]">
+        class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-[transform,opacity] duration-300 translate-y-[-8px]">
         <div id="toast-content"
             class="glass-panel rounded-xl px-4 py-2.5 text-white text-xs sm:text-sm font-medium border border-rose-400/40">
         </div>
@@ -428,6 +464,7 @@
     <script type="module">
         import * as THREE from 'three';
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
         // =========================================================================
         // 1. CONSTANTES FÍSICAS E GEOMÉTRICAS DO BANNER E DO TRIPÉ (em metros)
@@ -450,18 +487,32 @@
 
         // Sequência exata dos 8 pares de bases do banner (da esquerda para a direita)
         const DNA_SEQUENCE = [
-            { top: 'G', bottom: 'C', bonds: 3, desc: 'Guanina — Citosina • 3 pontes de hidrogênio' },
-            { top: 'T', bottom: 'A', bonds: 2, desc: 'Timina — Adenina • 2 pontes de hidrogênio' },
-            { top: 'G', bottom: 'C', bonds: 3, desc: 'Guanina — Citosina • 3 pontes de hidrogênio' },
-            { top: 'C', bottom: 'G', bonds: 3, desc: 'Citosina — Guanina • 3 pontes de hidrogênio' },
-            { top: 'T', bottom: 'A', bonds: 2, desc: 'Timina — Adenina • 2 pontes de hidrogênio' },
-            { top: 'G', bottom: 'C', bonds: 3, desc: 'Guanina — Citosina • 3 pontes de hidrogênio' },
-            { top: 'A', bottom: 'T', bonds: 2, desc: 'Adenina — Timina • 2 pontes de hidrogênio' },
-            { top: 'A', bottom: 'T', bonds: 2, desc: 'Adenina — Timina • 2 pontes de hidrogênio' }
+            { top: 'G', bottom: 'C', bonds: 3, desc: 'Guanina e Citosina • 3 pontes de hidrogênio' },
+            { top: 'T', bottom: 'A', bonds: 2, desc: 'Timina e Adenina • 2 pontes de hidrogênio' },
+            { top: 'G', bottom: 'C', bonds: 3, desc: 'Guanina e Citosina • 3 pontes de hidrogênio' },
+            { top: 'C', bottom: 'G', bonds: 3, desc: 'Citosina e Guanina • 3 pontes de hidrogênio' },
+            { top: 'T', bottom: 'A', bonds: 2, desc: 'Timina e Adenina • 2 pontes de hidrogênio' },
+            { top: 'G', bottom: 'C', bonds: 3, desc: 'Guanina e Citosina • 3 pontes de hidrogênio' },
+            { top: 'A', bottom: 'T', bonds: 2, desc: 'Adenina e Timina • 2 pontes de hidrogênio' },
+            { top: 'A', bottom: 'T', bonds: 2, desc: 'Adenina e Timina • 2 pontes de hidrogênio' }
         ];
 
-        // Metadados das seções (retângulos preenchidos automaticamente durante o desenho do Canvas2D)
-        const SECTION_RECTS = {};
+        // Caminhos oficiais do banner atualizado (PNG 3401x4535 + PDF)
+        const OFFICIAL_BANNER_IMAGE_PATH = './DNA%20E%20DIAGN%C3%93STICO%20BIOTEC%2024%20(1).png';
+        const OFFICIAL_BANNER_PDF_PATH = './DNA%20E%20DIAGN%C3%93STICO%20BIOTEC%2024.pdf';
+
+        // Metadados exatos das seções no banner oficial atualizado (1600 x 2133 px)
+        const SECTION_RECTS = {
+            tema: { x: 16, y: 12, w: 1568, h: 416 },
+            autores: { x: 56, y: 434, w: 1488, h: 98 },
+            introducao: { x: 44, y: 548, w: 752, h: 312 },
+            objetivo: { x: 44, y: 862, w: 752, h: 278 },
+            dna: { x: 44, y: 1142, w: 752, h: 944 },
+            molecular: { x: 812, y: 544, w: 748, h: 696 },
+            forense: { x: 812, y: 1244, w: 748, h: 238 },
+            conclusao: { x: 812, y: 1484, w: 748, h: 318 },
+            referencias: { x: 824, y: 1814, w: 660, h: 224 }
+        };
 
         const SECTIONS_MENU = [
             {
@@ -485,37 +536,43 @@
             {
                 id: 'introducao',
                 label: 'Introdução',
-                sub: 'Conceito e aplicações gerais',
+                sub: 'Conceito e exemplos na saúde',
                 icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'
+            },
+            {
+                id: 'objetivo',
+                label: 'Objetivo da Extensão',
+                sub: 'Genética e PCR nas escolas',
+                icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
             },
             {
                 id: 'dna',
                 label: 'DNA: A Molécula da Vida',
-                sub: 'Estrutura + diagrama de 8 bases',
+                sub: 'Estrutura, bases e pareamento',
                 icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 5c4 0 4 14 8 14s4-14 8-14"/><path d="M4 19c4 0 4-14 8-14s4 14 8 14"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>'
             },
             {
                 id: 'molecular',
                 label: 'Diagnóstico Molecular',
-                sub: 'Alterações genéticas e patógenos',
+                sub: 'PCR e protocolo em 5 etapas',
                 icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>'
             },
             {
                 id: 'forense',
                 label: 'Diagnóstico Forense',
-                sub: '5 etapas + quadro de importância',
+                sub: 'Vestígios e identificação humana',
                 icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>'
             },
             {
                 id: 'conclusao',
                 label: 'Conclusão',
-                sub: 'Impacto na saúde e sociedade',
+                sub: 'Descobertas e novas possibilidades',
                 icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>'
             },
             {
                 id: 'referencias',
                 label: 'Referências',
-                sub: 'Fontes científicas bibliográficas',
+                sub: 'QR Code de fontes científicas',
                 icon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
             }
         ];
@@ -523,15 +580,28 @@
         // =========================================================================
         // 2. ESTADO GLOBAL DA APLICAÇÃO
         // =========================================================================
-        let scene, camera, renderer, controls, clock;
+        let scene, camera, renderer, controls, clock, pmremGenerator, envRT;
         let studioBgMat, studioFloorMesh, contactShadowMesh;
         let hemiLight, keyLight, rimLight, introPointLight;
+
+        const isMobileDevice = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+        const motionMediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let prefersReducedMotion = motionMediaQuery.matches;
+        let rafId = null;
+        let isPageHidden = false;
+        let isContextLost = false;
+        let lastDeformedProgress = -1;
+        let lastTripodDeploy = -1;
+        let lastRollPct = -1;
+        let lastIntroPhaseText = '';
+        let finishIntroTimerId = null;
+        const cachedDom = {};
 
         // Grupos 3D principais
         let tripodGroup, tripodLegs = [], tripodStruts = [], tripodMastRig = null, tripodTopHook, tripodCollar;
         let bannerSystemGroup, bannerFrontMesh, bannerBackMesh, topRodGroup, bottomRodGroup, hangingCordMesh;
         let bannerFrontGeo, bannerBackGeo, bannerBasePositions;
-        let defaultBannerTexture, currentBannerTexture;
+        let defaultBannerTexture, currentBannerTexture, officialImageLoaded = false;
 
         // Highlight luminoso de seção focada
         let highlightGroup, highlightMat, highlightState = { active: false, elapsed: 0, duration: 3.4 };
@@ -981,22 +1051,129 @@
             ctx.restore();
         }
 
-        // Card branco arredondado com aba superior bordô e sombra suave (estilo do banner original)
-        function drawAccentCard(ctx, x, y, w, h, radius = 34) {
+        // Diagrama simplificado das Pirimidinas e Purinas para o fallback vetorial do banner
+        function drawChemicalBaseRings(ctx, startX, startY, totalW) {
             ctx.save();
-            // Aba bordô deslocada para cima-esquerda
-            ctx.fillStyle = '#7a0000';
-            drawRoundedRect(ctx, x - 16, y - 20, w - 12, h - 10, radius);
-            ctx.fill();
+            const drawPill = (label, x, y, w, h) => {
+                ctx.fillStyle = '#f28b82';
+                ctx.strokeStyle = '#7a0000';
+                ctx.lineWidth = 2;
+                drawRoundedRect(ctx, x, y, w, h, 14);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#141414';
+                ctx.font = '700 17px "Montserrat", "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, x + w / 2, y + h / 2 + 1);
+            };
 
-            // Cartão branco principal com sombra suave
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
-            ctx.shadowBlur = 20;
-            ctx.shadowOffsetX = 4;
-            ctx.shadowOffsetY = 9;
+            const drawTag = (title, code, x, y, w, h) => {
+                ctx.fillStyle = '#fde2e1';
+                ctx.strokeStyle = '#7a0000';
+                ctx.lineWidth = 1.8;
+                drawRoundedRect(ctx, x, y, w, h, 8);
+                ctx.fill();
+                ctx.stroke();
+                ctx.fillStyle = '#141414';
+                ctx.font = '700 15px "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'alphabetic';
+                ctx.fillText(title, x + w / 2, y + 20);
+                ctx.fillText(code, x + w / 2, y + 39);
+            };
+
+            const drawHex = (cx, cy, r, fill) => {
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const ang = (Math.PI / 3) * i - Math.PI / 2;
+                    const px = cx + Math.cos(ang) * r;
+                    const py = cy + Math.sin(ang) * r;
+                    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
+                ctx.strokeStyle = '#222222';
+                ctx.lineWidth = 2.4;
+                ctx.stroke();
+            };
+
+            const drawPent = (cx, cy, r, fill) => {
+                ctx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    const ang = (Math.PI * 2 / 5) * i - Math.PI / 2;
+                    const px = cx + Math.cos(ang) * r;
+                    const py = cy + Math.sin(ang) * r;
+                    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
+                ctx.strokeStyle = '#222222';
+                ctx.lineWidth = 2.4;
+                ctx.stroke();
+            };
+
+            const colW = totalW / 4;
+            drawPill('Pirimidinas', startX + colW * 0.45, startY, 152, 32);
+            drawPill('Purinas', startX + colW * 2.45, startY, 152, 32);
+
+            const ringY = startY + 104;
+            // Citosina (C)
+            drawHex(startX + colW * 0.5, ringY, 32, 'rgba(242, 139, 130, 0.72)');
+            drawTag('Citosina', '(C)', startX + colW * 0.5 - 52, startY + 170, 104, 46);
+
+            // Timina (T)
+            drawHex(startX + colW * 1.5, ringY, 32, 'rgba(242, 139, 130, 0.72)');
+            drawTag('Timina', '(T)', startX + colW * 1.5 - 52, startY + 170, 104, 46);
+
+            // Adenina (A)
+            const aCx = startX + colW * 2.5;
+            drawHex(aCx - 16, ringY, 30, 'rgba(250, 204, 21, 0.55)');
+            drawPent(aCx + 24, ringY, 22, 'rgba(250, 204, 21, 0.55)');
+            drawTag('Adenina', '(A)', aCx - 52, startY + 170, 104, 46);
+
+            // Guanina (G)
+            const gCx = startX + colW * 3.5;
+            drawHex(gCx - 16, ringY, 30, 'rgba(250, 204, 21, 0.55)');
+            drawPent(gCx + 24, ringY, 22, 'rgba(250, 204, 21, 0.55)');
+            drawTag('Guanina', '(G)', gCx - 52, startY + 170, 104, 46);
+
+            ctx.restore();
+        }
+
+        // QR Code vetorial esquemático para o fallback offline (quando em file://)
+        function drawVectorQRCode(ctx, x, y, size) {
+            ctx.save();
             ctx.fillStyle = '#ffffff';
-            drawRoundedRect(ctx, x, y, w, h, radius);
-            ctx.fill();
+            ctx.fillRect(x - 10, y - 10, size + 20, size + 20);
+            ctx.fillStyle = '#111111';
+
+            const grid = 21;
+            const cell = size / grid;
+            const drawFinder = (gx, gy) => {
+                ctx.fillRect(x + gx * cell, y + gy * cell, 7 * cell, 7 * cell);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(x + (gx + 1) * cell, y + (gy + 1) * cell, 5 * cell, 5 * cell);
+                ctx.fillStyle = '#111111';
+                ctx.fillRect(x + (gx + 2) * cell, y + (gy + 2) * cell, 3 * cell, 3 * cell);
+            };
+            drawFinder(0, 0);
+            drawFinder(grid - 7, 0);
+            drawFinder(0, grid - 7);
+
+            for (let r = 0; r < grid; r++) {
+                for (let c = 0; c < grid; c++) {
+                    const inTopLeft = r < 8 && c < 8;
+                    const inTopRight = r < 8 && c >= grid - 8;
+                    const inBotLeft = r >= grid - 8 && c < 8;
+                    if (inTopLeft || inTopRight || inBotLeft) continue;
+                    if (((r * 7 + c * 11 + r * c) % 3) === 0) {
+                        ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+                    }
+                }
+            }
             ctx.restore();
         }
 
@@ -1113,7 +1290,7 @@
             ctx.restore();
         }
 
-        // Constrói a textura fiel 1600x2133px e registra as coordenadas exatas de cada seção
+        // Constrói textura fallback vetorial 1600x2133px fiel ao novo layout (usada enquanto a PNG carrega ou em file://)
         function createBannerCanvasTexture() {
             const canvas = document.createElement('canvas');
             canvas.width = CANVAS_W;
@@ -1123,255 +1300,187 @@
             // 1. Fundo claro com textura e marca d'água DNA
             drawBackgroundWatermark(ctx);
 
-            // 2. CABEÇALHO SUPERIOR (0..222px)
-            drawUFPACrest(ctx, 126, 112);
+            // 2. CABEÇALHO SUPERIOR (0..210px)
+            drawUFPACrest(ctx, 122, 108);
 
             ctx.fillStyle = '#111111';
             ctx.font = '700 28px "Montserrat", "Inter", sans-serif';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
-            ctx.fillText('UNIVERSIDADE FEDERAL DO PARÁ', 228, 152);
+            ctx.fillText('UNIVERSIDADE FEDERAL DO PARÁ', 222, 126);
 
             ctx.textAlign = 'right';
-            ctx.font = '700 27px "Montserrat", "Inter", sans-serif';
-            ctx.fillText('INSTITUTO DE CIÊNCIAS BIOLÓGICAS', 1384, 96);
-            ctx.fillText('FACULDADE DE BIOTECNOLOGIA', 1384, 134);
-            ctx.fillText('EXTENSÃO BIOTECNOLOGIA VERMELHA', 1384, 172);
+            ctx.font = '700 26px "Montserrat", "Inter", sans-serif';
+            ctx.fillText('INSTITUTO DE CIÊNCIAS BIOLÓGICAS', 1384, 92);
+            ctx.fillText('FACULDADE DE BIOTECNOLOGIA', 1384, 128);
+            ctx.fillText('EXTENSÃO BIOTECNOLOGIA VERMELHA', 1384, 164);
 
-            drawFabiotecSeal(ctx, 1485, 96);
+            drawFabiotecSeal(ctx, 1485, 92);
 
-            // 3. FAIXA PRINCIPAL DE TEMA (222..478px)
-            const themeGrad = ctx.createLinearGradient(0, 222, CANVAS_W, 478);
+            // 3. FAIXA PRINCIPAL DE TEMA (211..421px)
+            const themeGrad = ctx.createLinearGradient(0, 211, CANVAS_W, 421);
             themeGrad.addColorStop(0, '#620000');
             themeGrad.addColorStop(0.35, '#860306');
             themeGrad.addColorStop(0.65, '#7a0000');
             themeGrad.addColorStop(1, '#580000');
             ctx.fillStyle = themeGrad;
-            ctx.fillRect(0, 222, CANVAS_W, 256);
+            ctx.fillRect(0, 211, CANVAS_W, 210);
 
-            // Leve brilho horizontal superior na faixa bordô
-            const sheenGrad = ctx.createLinearGradient(0, 222, 0, 340);
+            const sheenGrad = ctx.createLinearGradient(0, 211, 0, 315);
             sheenGrad.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
             sheenGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
             ctx.fillStyle = sheenGrad;
-            ctx.fillRect(0, 222, CANVAS_W, 118);
+            ctx.fillRect(0, 211, CANVAS_W, 104);
 
             ctx.fillStyle = '#ffffff';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
+            ctx.font = '800 68px "Montserrat", "Inter", sans-serif';
+            ctx.fillText('BIOTECNOLOGIA VERMELHA', CANVAS_W / 2, 270);
             ctx.font = '800 72px "Montserrat", "Inter", sans-serif';
-            ctx.fillText('BIOTECNOLOGIA VERMELHA', CANVAS_W / 2, 314);
-            ctx.font = '800 74px "Montserrat", "Inter", sans-serif';
-            ctx.fillText('DNA E DIAGNÓSTICO', CANVAS_W / 2, 408);
+            ctx.fillText('DNA E DIAGNÓSTICO', CANVAS_W / 2, 366);
 
-            SECTION_RECTS.tema = { x: 16, y: 12, w: 1568, h: 472 };
-
-            // 4. FAIXA DE AUTORES (486..584px)
+            // 4. FAIXA DE AUTORES (434..530px, sem sobrescrito ¹)
             ctx.fillStyle = '#111111';
-            ctx.font = '700 26.5px "Inter", sans-serif';
+            ctx.font = '700 25px "Inter", sans-serif';
             ctx.textBaseline = 'alphabetic';
             const authorsText =
-                'Hanna Gabrielle Tavares Favacho¹; Jéssica Larissa Valle de Souza¹; Julliany Christinny Girard Carneiro¹; Kayllane Cristine Bezerra Carvalho¹; Maria Kailane da Silva de Souza¹; Richard Wesley da Silva Barbosa¹.';
-            drawWrappedText(ctx, authorsText, 78, 530, 1446, 39, 'left');
-
-            SECTION_RECTS.autores = { x: 48, y: 488, w: 1504, h: 102 };
+                'Hanna Gabrielle Tavares Favacho; Jéssica Larissa Valle de Souza; Julliany Christinny Girard Carneiro; Kayllane Cristine Bezerra Carvalho; Maria Kailane da Silva de Souza; Richard Wesley da Silva Barbosa.';
+            drawWrappedText(ctx, authorsText, 82, 474, 1446, 37, 'left');
 
             // =======================================================================
             // COLUNA ESQUERDA
             // =======================================================================
 
             // 5. INTRODUÇÃO
-            drawSectionTitleBox(ctx, 'INTRODUÇÃO', 260, 628, 316, 62, 37);
+            drawSectionTitleBox(ctx, 'INTRODUÇÃO', 294, 561, 265, 55, 32);
 
             ctx.fillStyle = '#121212';
-            ctx.font = '700 25.5px "Inter", sans-serif';
+            ctx.font = '700 24.5px "Inter", sans-serif';
             ctx.textBaseline = 'alphabetic';
             const introText =
-                'A Biotecnologia Vermelha área da biotecnologia voltada à saúde, que utiliza organismos vivos, células e moléculas biológicas para desenvolver soluções na prevenção, no diagnóstico e no tratamento de doenças. Suas principais aplicações são:';
-            drawWrappedText(ctx, introText, 68, 752, 760, 38, 'left');
+                'A Biotecnologia Vermelha é a área da biotecnologia que foca na saúde humana, usando células e moléculas para prevenir, diagnosticar e tratar doenças. Seus principais exemplos são vacinas, medicamentos, diagnóstico molecular, terapias gênicas e medicina personalizada.';
+            drawWrappedText(ctx, introText, 56, 662, 728, 36, 'left');
 
-            // Card branco arredondado com 2 colunas de tópicos
-            drawAccentCard(ctx, 166, 938, 618, 142, 36);
+            // 6. OBJETIVO DA EXTENSÃO (NOVA SEÇÃO)
+            drawSectionTitleBox(ctx, 'OBJETIVO DA EXTENSÃO', 199, 874, 465, 55, 31);
+
+            ctx.fillStyle = '#121212';
+            ctx.font = '700 24.5px "Inter", sans-serif';
+            const objText =
+                'O projeto de extensão Biotecnologia Vermelha leva a genética às escolas, mostrando como técnicas laboratoriais, como a PCR, são usadas na medicina para investigar condições de saúde.';
+            drawWrappedText(ctx, objText, 56, 976, 728, 36, 'left');
+
+            // 7. DNA: A MOLÉCULA DA VIDA
+            drawSectionTitleBox(ctx, 'DNA: A MOLÉCULA DA VIDA', 171, 1156, 512, 56, 31);
+
+            ctx.fillStyle = '#121212';
+            ctx.font = '700 24px "Inter", sans-serif';
+            const dnaText =
+                'O DNA é o manual de instruções dos seres vivos, guardando e transmitindo nossas informações genéticas. Sua estrutura lembra uma escada em espiral (dupla hélice) feita de nucleotídeos e escrita com um código de quatro bases nitrogenadas: adenina se liga a timina, e citosina se liga a guanina';
+            drawWrappedText(ctx, dnaText, 56, 1254, 728, 35, 'left');
+
+            // Esquema químico de Pirimidinas e Purinas + diagrama de 8 bases
+            drawChemicalBaseRings(ctx, 84, 1492, 672);
+            drawHorizontalDNADiagram(ctx, 120, 1778, 594, 222);
+
             ctx.fillStyle = '#141414';
-            ctx.font = '700 22.5px "Inter", sans-serif';
-            drawWrappedText(ctx, '• Desenvolvimento de vacinas e medicamentos.', 188, 984, 290, 31, 'left');
-            drawWrappedText(ctx, '• Diagnóstico molecular.', 188, 1054, 290, 31, 'left');
-            drawWrappedText(ctx, '• Terapias gênicas.', 504, 998, 265, 31, 'left');
-            drawWrappedText(ctx, '• Medicina personalizada.', 504, 1038, 265, 31, 'left');
-
-            SECTION_RECTS.introducao = { x: 48, y: 612, w: 794, h: 488 };
-
-            // 6. DNA: A MOLÉCULA DA VIDA
-            drawSectionTitleBox(ctx, 'DNA: A MOLÉCULA DA VIDA', 114, 1126, 610, 62, 35);
-
-            ctx.fillStyle = '#121212';
-            ctx.font = '700 25.5px "Inter", sans-serif';
-            const dnaText1 =
-                'O DNA é a molécula responsável por armazenar e transmitir as informações genéticas dos seres vivos. Sua estrutura apresenta duas fitas em dupla hélice, formadas por nucleotídeos que possuem quatro bases nitrogenadas:';
-            let nextY = drawWrappedText(ctx, dnaText1, 68, 1244, 760, 38, 'left');
-
-            ctx.font = '700 25px "Inter", sans-serif';
-            nextY = drawWrappedText(ctx, '• Adenina (A), Timina (T), Citosina (C) e Guanina (G).', 92, nextY + 6, 730, 36, 'left');
-
-            ctx.font = '700 25.5px "Inter", sans-serif';
-            const dnaText2 =
-                'O DNA é fundamental para a hereditariedade, a produção de proteínas, o funcionamento celular e a transmissão das características genéticas.';
-            drawWrappedText(ctx, dnaText2, 68, nextY + 6, 760, 38, 'left');
-
-            // Esquema gráfico horizontal das 8 bases do DNA
-            drawHorizontalDNADiagram(ctx, 142, 1564, 610, 224);
-
-            SECTION_RECTS.dna = { x: 48, y: 1110, w: 794, h: 702 };
-
-            // 7. DIAGNÓSTICO MOLECULAR (canto inferior esquerdo)
-            drawSectionTitleBox(ctx, 'DIAGNÓSTICO MOLECULAR', 142, 1854, 600, 62, 35);
-
-            ctx.fillStyle = '#121212';
-            ctx.font = '700 25.5px "Inter", sans-serif';
-            const molText =
-                'O DNA permite identificar alterações genéticas e detectar agentes infecciosos por meio de técnicas de biologia molecular.';
-            drawWrappedText(ctx, molText, 76, 1974, 748, 38, 'left');
-
-            SECTION_RECTS.molecular = { x: 48, y: 1838, w: 794, h: 245 };
+            ctx.font = '700 18.5px "Inter", sans-serif';
+            drawWrappedText(
+                ctx,
+                'Estrutura simplificada da molécula de DNA, demonstrando o pareamento complementar das bases nitrogenadas (A-T e C-G).',
+                118,
+                2030,
+                618,
+                25,
+                'left'
+            );
 
             // =======================================================================
             // COLUNA DIREITA
             // =======================================================================
 
-            // 8. CARD DE APLICAÇÕES (topo da coluna direita)
-            drawAccentCard(ctx, 948, 616, 594, 158, 38);
-            ctx.fillStyle = '#121212';
-            ctx.font = '700 25.5px "Inter", sans-serif';
-            const appText =
-                '• Aplicações: diagnóstico de doenças hereditárias, identificação de mutações e detecção de microrganismos.';
-            drawWrappedText(ctx, appText, 976, 666, 540, 38, 'left');
-
-            SECTION_RECTS.aplicacoes = { x: 912, y: 582, w: 650, h: 214 };
-
-            // 9. DIAGNÓSTICO FORENSE
-            drawSectionTitleBox(ctx, 'DIAGNÓSTICO FORENSE', 964, 818, 540, 62, 35);
+            // 8. DIAGNÓSTICO MOLECULAR + 5 ETAPAS DA PCR
+            drawSectionTitleBox(ctx, 'DIAGNÓSTICO MOLECULAR', 945, 556, 508, 56, 31);
 
             ctx.fillStyle = '#121212';
-            ctx.font = '700 25.5px "Inter", sans-serif';
-            const forenseText =
-                'A genética forense utiliza o DNA para identificar indivíduos e auxiliar investigações criminais. A análise pode ser realizada a partir de vestígios biológicos, como sangue, saliva, sêmen e células da pele.';
-            drawWrappedText(ctx, forenseText, 902, 942, 650, 38, 'left');
+            ctx.font = '700 24px "Inter", sans-serif';
+            ctx.textBaseline = 'alphabetic';
+            const molText =
+                'O diagnóstico molecular analisa o material genético para identificar mutações e agentes infecciosos. Uma de suas principais técnicas é a PCR, que amplifica regiões específicas do DNA e é utilizada em exames como os de COVID-19, dengue e em testes do pezinho. Suas etapas são:';
+            drawWrappedText(ctx, molText, 826, 654, 712, 35, 'left');
 
-            // 5 etapas verticais à esquerda (círculo numerado + pílula bordô)
-            const steps = ['COLETA', 'EXTRAÇÃO', 'PCR', 'ANÁLISE', 'COMPARAÇÃO'];
-            const stepStartY = 1146;
-            const stepGapY = 108;
+            const steps = [
+                { label: 'COLETA', desc: 'Obtenção de amostra biológica - sangue, saliva ou mucosa bucal.' },
+                { label: 'EXTRAÇÃO', desc: 'Isolamento do DNA contido nas células da amostra.' },
+                { label: 'PCR', desc: 'Multiplicação de um trecho do DNA em milhões de cópias.' },
+                { label: 'ANÁLISE', desc: 'Leitura do DNA amplificado para detectar sequências ou mutações.' },
+                { label: 'COMPARAÇÃO', desc: 'Comparação dos dados com referências para concluir o diagnóstico.' }
+            ];
+            const stepStartY = 868;
+            const stepGapY = 84;
 
-            steps.forEach((stepLabel, idx) => {
+            steps.forEach((step, idx) => {
                 const cy = stepStartY + idx * stepGapY;
-                const cx = 968;
+                const cx = 860;
 
-                // Círculo numerado com contorno bordô espesso
                 ctx.save();
                 ctx.beginPath();
-                ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+                ctx.arc(cx, cy, 22, 0, Math.PI * 2);
                 ctx.fillStyle = '#ffffff';
                 ctx.fill();
-                ctx.lineWidth = 10;
+                ctx.lineWidth = 6;
                 ctx.strokeStyle = '#7a0000';
                 ctx.stroke();
 
                 ctx.fillStyle = '#141414';
-                ctx.font = '800 30px "Montserrat", sans-serif';
+                ctx.font = '800 21px "Montserrat", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(String(idx + 1), cx, cy + 2);
+                ctx.fillText(String(idx + 1), cx, cy + 1);
 
-                // Pílula bordô ao lado
-                const pillX = 1020;
-                const pillW = 194;
-                const pillH = 68;
-                ctx.shadowColor = 'rgba(0,0,0,0.16)';
-                ctx.shadowBlur = 10;
-                ctx.shadowOffsetY = 4;
+                const pillX = 898;
+                const pillW = 166;
+                const pillH = 44;
                 ctx.fillStyle = '#7a0000';
-                drawRoundedRect(ctx, pillX, cy - pillH / 2, pillW, pillH, 34);
+                drawRoundedRect(ctx, pillX, cy - pillH / 2, pillW, pillH, 22);
                 ctx.fill();
 
-                ctx.shadowBlur = 0;
-                ctx.shadowOffsetY = 0;
                 ctx.fillStyle = '#ffffff';
-                const pillFontSize = stepLabel.length > 9 ? 20 : (stepLabel === 'PCR' ? 28 : 23);
+                const pillFontSize = step.label.length > 9 ? 16 : (step.label === 'PCR' ? 21 : 18.5);
                 ctx.font = `700 ${pillFontSize}px "Montserrat", "Inter", sans-serif`;
-                ctx.fillText(stepLabel, pillX + pillW / 2, cy + 2);
+                ctx.fillText(step.label, pillX + pillW / 2, cy + 1);
+
+                ctx.fillStyle = '#141414';
+                ctx.font = '700 20px "Inter", sans-serif';
+                ctx.textBaseline = 'alphabetic';
+                drawWrappedText(ctx, step.desc, 1080, cy - 8, 456, 26, 'left');
                 ctx.restore();
             });
 
-            // Card "IMPORTÂNCIA" à direita das 5 etapas
-            ctx.save();
-            const impX = 1236, impY = 1134, impW = 328, impH = 434;
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
-            ctx.shadowBlur = 18;
-            ctx.shadowOffsetX = 4;
-            ctx.shadowOffsetY = 8;
-            ctx.fillStyle = '#ffffff';
-            drawRoundedRect(ctx, impX, impY, impW, impH, 42);
-            ctx.fill();
-
-            ctx.shadowBlur = 0;
-            ctx.shadowOffsetX = 0;
-            ctx.shadowOffsetY = 0;
-            ctx.lineWidth = 14;
-            ctx.strokeStyle = '#7a0000';
-            drawRoundedRect(ctx, impX, impY, impW, impH, 42);
-            ctx.stroke();
-
-            ctx.fillStyle = '#111111';
-            ctx.font = '800 26px "Montserrat", "Inter", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'alphabetic';
-            ctx.fillText('IMPORTÂNCIA', impX + impW / 2, impY + 62);
-
-            ctx.font = '700 23.5px "Inter", sans-serif';
-            let impYCurr = impY + 104;
-            const impItems = [
-                '• Identificar vítimas',
-                '• Investigar crimes',
-                '• Reconhecer restos mortais e realizar testes de vínculo biológico',
-                '• Produção de evidências científicas.'
-            ];
-            impItems.forEach((item) => {
-                impYCurr = drawWrappedText(ctx, item, impX + 28, impYCurr, impW - 52, 33, 'left') + 8;
-            });
-            ctx.restore();
-
-            SECTION_RECTS.forense = { x: 886, y: 802, w: 694, h: 836 };
-
-            // 10. CONCLUSÃO
-            drawSectionTitleBox(ctx, 'CONCLUSÃO', 1046, 1666, 300, 62, 36);
+            // 9. DIAGNÓSTICO FORENSE
+            drawSectionTitleBox(ctx, 'DIAGNÓSTICO FORENSE', 954, 1258, 534, 65, 34);
 
             ctx.fillStyle = '#121212';
-            ctx.font = '700 25.5px "Inter", sans-serif';
+            ctx.font = '700 24.5px "Inter", sans-serif';
+            ctx.textBaseline = 'alphabetic';
+            const forenseText =
+                'A genética forense aplica a análise do DNA através de vestígios biológicos para auxiliar na investigação criminal e na identificação humana.';
+            drawWrappedText(ctx, forenseText, 836, 1372, 704, 36, 'left');
+
+            // 10. CONCLUSÃO
+            drawSectionTitleBox(ctx, 'CONCLUSÃO', 1067, 1496, 297, 65, 34);
+
+            ctx.fillStyle = '#121212';
+            ctx.font = '700 24.5px "Inter", sans-serif';
             ctx.textBaseline = 'alphabetic';
             const concText =
-                'O DNA é uma ferramenta essencial para a biotecnologia moderna. Sua análise possibilita avanços no diagnóstico de doenças, na medicina personalizada e na identificação humana, demonstrando a importância da genética molecular para a saúde e a sociedade.';
-            drawWrappedText(ctx, concText, 874, 1784, 668, 38, 'left');
+                'O DNA ainda guarda muitas descobertas à espera de serem exploradas. Conhecer suas aplicações é descobrir como a ciência desvenda mistérios, transforma vidas e constrói novas possibilidades. Afinal, quanto ainda podemos descobrir através de uma molécula?';
+            drawWrappedText(ctx, concText, 836, 1612, 704, 36, 'left');
 
-            SECTION_RECTS.conclusao = { x: 856, y: 1650, w: 702, h: 316 };
-
-            // 11. REFERÊNCIAS (rodapé direito)
-            ctx.fillStyle = '#111111';
-            ctx.font = '800 26px "Montserrat", "Inter", sans-serif';
-            ctx.textAlign = 'left';
-            ctx.fillText('REFERÊNCIAS', 1004, 2002);
-
-            ctx.font = '700 17px "Inter", sans-serif';
-            const refs = [
-                '• NATIONAL HUMAN GENOME RESEARCH INSTITUTE. DNA Fact Sheet. Genome.gov.',
-                '• NATIONAL INSTITUTE OF JUSTICE. DNA Evidence: Basics of Analyzing.',
-                '• NELSON, D. L.; COX, M. M. Princípios de Bioquímica de Lehninger.'
-            ];
-            let refY = 2034;
-            refs.forEach((r) => {
-                refY = drawWrappedText(ctx, r, 990, refY, 594, 23, 'left') + 4;
-            });
-
-            SECTION_RECTS.referencias = { x: 966, y: 1966, w: 626, h: 152 };
+            // 11. REFERÊNCIAS + QR CODE (rodapé direito)
+            drawSectionTitleBox(ctx, 'REFERÊNCIAS', 847, 1843, 322, 66, 33);
+            drawVectorQRCode(ctx, 1234, 1796, 178);
 
             // Cria CanvasTexture em SRGB com anisotropia máxima
             const tex = new THREE.CanvasTexture(canvas);
@@ -1407,6 +1516,7 @@
             tex.wrapT = THREE.RepeatWrapping;
             tex.repeat.set(8, 10);
             tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
             return tex;
         }
 
@@ -1440,8 +1550,8 @@
           void main() {
             float h = normalize(vWorldPos).y;
             vec3 col = h >= 0.0
-              ? mix(uHorizonColor, uTopColor, pow(h, 0.65))
-              : mix(uHorizonColor, uBottomColor, pow(-h, 0.5));
+              ? mix(uHorizonColor, uTopColor, pow(max(h, 0.0001), 0.65))
+              : mix(uHorizonColor, uBottomColor, pow(max(-h, 0.0001), 0.5));
             gl_FragColor = vec4(col, 1.0);
           }
         `
@@ -1469,6 +1579,7 @@
 
             const floorTex = new THREE.CanvasTexture(floorCanvas);
             floorTex.colorSpace = THREE.SRGBColorSpace;
+            floorTex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
 
             const floorGeo = new THREE.CircleGeometry(9.5, 64);
             const floorMat = new THREE.MeshStandardMaterial({
@@ -1512,7 +1623,8 @@
             keyLight = new THREE.DirectionalLight('#fffaf2', 0.4);
             keyLight.position.set(2.4, 3.8, 3.2);
             keyLight.castShadow = true;
-            keyLight.shadow.mapSize.set(2048, 2048);
+            const shadowRes = isMobileDevice ? 1024 : 2048;
+            keyLight.shadow.mapSize.set(shadowRes, shadowRes);
             keyLight.shadow.camera.near = 0.5;
             keyLight.shadow.camera.far = 11;
             keyLight.shadow.camera.left = -2.2;
@@ -1520,6 +1632,7 @@
             keyLight.shadow.camera.top = 2.8;
             keyLight.shadow.camera.bottom = -0.5;
             keyLight.shadow.bias = -0.0005;
+            keyLight.shadow.normalBias = 0.02;
             scene.add(keyLight);
 
             rimLight = new THREE.DirectionalLight('#dbeafe', 0.35);
@@ -1549,13 +1662,15 @@
             const darkMetalMat = new THREE.MeshStandardMaterial({
                 color: '#22252a',
                 roughness: 0.36,
-                metalness: 0.82
+                metalness: 0.82,
+                envMapIntensity: 0.78
             });
 
             const chromeMetalMat = new THREE.MeshStandardMaterial({
                 color: '#d4dae2',
                 roughness: 0.22,
-                metalness: 0.92
+                metalness: 0.92,
+                envMapIntensity: 0.92
             });
 
             const matteBlackMat = new THREE.MeshStandardMaterial({
@@ -1651,69 +1766,57 @@
             tripodLegs = [];
             tripodStruts = [];
 
+            const legTubeGeo = new THREE.CylinderGeometry(0.010, 0.009, 1, 16);
+            const topHingeGeo = new THREE.BoxGeometry(0.015, 0.022, 0.024);
+            const legClampGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.032, 16);
+            const footConeGeo = new THREE.CylinderGeometry(0.013, 0.020, TRIPOD_FOOT_H, 18);
+            const footSoleGeo = new THREE.CylinderGeometry(0.0205, 0.021, 0.004, 18);
+            const ankleGeo = new THREE.SphereGeometry(0.0115, 14, 12);
+            const strutGeo = new THREE.BoxGeometry(0.0085, 1, 0.0065);
+            const pinGeo = new THREE.SphereGeometry(0.007, 10, 10);
+
             for (let i = 0; i < 3; i++) {
                 const az = (i * 2 * Math.PI) / 3 + Math.PI / 6;
 
                 // Tubo cilíndrico unitário da perna (orientado explicitamente via quaternion)
-                const legTube = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.010, 0.009, 1, 16),
-                    darkMetalMat
-                );
+                const legTube = new THREE.Mesh(legTubeGeo, darkMetalMat);
                 legTube.castShadow = true;
                 tripodGroup.add(legTube);
 
                 // Junta articulada no colar superior
-                const topHinge = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.015, 0.022, 0.024),
-                    matteBlackMat
-                );
+                const topHinge = new THREE.Mesh(topHingeGeo, matteBlackMat);
                 tripodGroup.add(topHinge);
 
                 // Abraçadeira intermediária da perna onde conecta a haste estabilizadora
-                const legClamp = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.014, 0.014, 0.032, 16),
-                    matteBlackMat
-                );
+                const legClamp = new THREE.Mesh(legClampGeo, matteBlackMat);
                 legClamp.castShadow = true;
                 tripodGroup.add(legClamp);
 
                 // Pé emborrachado antiderrapante — filho direto de tripodGroup com rotação (0,0,0)
                 // para manter a base perfeitamente horizontal e assentada em y = 0.000
                 const footGroup = new THREE.Group();
-                const footCone = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.013, 0.020, TRIPOD_FOOT_H, 18),
-                    rubberMat
-                );
+                const footCone = new THREE.Mesh(footConeGeo, rubberMat);
                 footCone.position.y = TRIPOD_FOOT_H * 0.5;
                 footCone.castShadow = true;
                 footCone.receiveShadow = true;
 
-                const footSole = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.0205, 0.021, 0.004, 18),
-                    matteBlackMat
-                );
+                const footSole = new THREE.Mesh(footSoleGeo, matteBlackMat);
                 footSole.position.y = 0.002;
                 footSole.receiveShadow = true;
 
-                const ankleJoint = new THREE.Mesh(
-                    new THREE.SphereGeometry(0.0115, 14, 12),
-                    chromeMetalMat
-                );
+                const ankleJoint = new THREE.Mesh(ankleGeo, chromeMetalMat);
                 ankleJoint.position.y = TRIPOD_FOOT_H;
 
                 footGroup.add(footCone, footSole, ankleJoint);
                 tripodGroup.add(footGroup);
 
                 // Haste estabilizadora (geometria unitária orientada por quaternion entre o hub e a perna)
-                const strutBar = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.0085, 1, 0.0065),
-                    darkMetalMat
-                );
+                const strutBar = new THREE.Mesh(strutGeo, darkMetalMat);
                 strutBar.castShadow = true;
                 tripodGroup.add(strutBar);
 
-                const hubPin = new THREE.Mesh(new THREE.SphereGeometry(0.007, 10, 10), chromeMetalMat);
-                const strutPin = new THREE.Mesh(new THREE.SphereGeometry(0.007, 10, 10), chromeMetalMat);
+                const hubPin = new THREE.Mesh(pinGeo, chromeMetalMat);
+                const strutPin = new THREE.Mesh(pinGeo, chromeMetalMat);
                 tripodGroup.add(hubPin, strutPin);
 
                 tripodLegs.push({ az, legTube, topHinge, legClamp, footGroup });
@@ -1724,9 +1827,19 @@
             setTripodDeployment(0);
         }
 
+        const _tripodPTop = new THREE.Vector3();
+        const _tripodPAnkle = new THREE.Vector3();
+        const _tripodPMid = new THREE.Vector3();
+        const _tripodPHub = new THREE.Vector3();
+        const _tripodDirLeg = new THREE.Vector3();
+        const _tripodDirStrut = new THREE.Vector3();
+
         // Controla abertura simétrica das 3 pernas (120°) e extensão telescópica do tripé (t de 0 a 1)
         function setTripodDeployment(t) {
             const deploy = clamp(t, 0, 1);
+            if (Math.abs(deploy - lastTripodDeploy) <= 1e-5) return;
+            lastTripodDeploy = deploy;
+
             const eased = easeOutCubic(deploy);
             const legSpreadAngle = lerp(0.05, 0.72, eased); // ~41° aberto simetricamente
 
@@ -1757,12 +1870,12 @@
 
             // Posicionamento vetorial explícito de cada uma das 3 pernas e hastes estabilizadoras
             const footRadialDist = TRIPOD_COLLAR_R + Math.sin(legSpreadAngle) * TRIPOD_LEG_LEN;
-            const pTop = new THREE.Vector3();
-            const pAnkle = new THREE.Vector3();
-            const pMid = new THREE.Vector3();
-            const pHub = new THREE.Vector3();
-            const dirLeg = new THREE.Vector3();
-            const dirStrut = new THREE.Vector3();
+            const pTop = _tripodPTop;
+            const pAnkle = _tripodPAnkle;
+            const pMid = _tripodPMid;
+            const pHub = _tripodPHub;
+            const dirLeg = _tripodDirLeg;
+            const dirStrut = _tripodDirStrut;
 
             for (let i = 0; i < tripodLegs.length; i++) {
                 const leg = tripodLegs[i];
@@ -1896,12 +2009,62 @@
             buildHighlightFrame();
 
             // Calcula bounds reais da lona desenrolada antes de aplicar estado inicial enrolado
-            updateBannerDeformation(1.0, 0);
+            updateBannerDeformation(1.0, 0, true);
             bannerFrontGeo.computeBoundingBox();
             bannerFrontGeo.computeBoundingSphere();
             bannerBackGeo.computeBoundingBox();
             bannerBackGeo.computeBoundingSphere();
-            updateBannerDeformation(0.0, 0);
+            updateBannerDeformation(0.0, 0, true);
+
+            // Aplica a imagem oficial atualizada (PNG 3401x4535) sobre a lona quando servida via HTTP/HTTPS
+            loadOfficialBannerImageTexture();
+        }
+
+        function loadOfficialBannerImageTexture() {
+            const imgSrc = (window.OFFICIAL_BANNER_DATA_URL && window.OFFICIAL_BANNER_DATA_URL.length > 100)
+                ? window.OFFICIAL_BANNER_DATA_URL
+                : OFFICIAL_BANNER_IMAGE_PATH;
+
+            const img = new Image();
+            img.onload = () => {
+                try {
+                    const maxTexSize = renderer && renderer.capabilities ? renderer.capabilities.maxTextureSize : 2048;
+                    const capH = isMobileDevice ? 1536 : 2048;
+                    const targetH = Math.min(img.naturalHeight || CANVAS_H, Math.min(maxTexSize || 2048, capH));
+                    const targetW = Math.max(1, Math.round(targetH * ((img.naturalWidth || CANVAS_W) / (img.naturalHeight || CANVAS_H))));
+
+                    const offscreen = document.createElement('canvas');
+                    offscreen.width = targetW;
+                    offscreen.height = targetH;
+                    const octx = offscreen.getContext('2d');
+                    octx.imageSmoothingEnabled = true;
+                    octx.imageSmoothingQuality = 'high';
+                    octx.drawImage(img, 0, 0, targetW, targetH);
+
+                    const officialTex = new THREE.CanvasTexture(offscreen);
+                    officialTex.colorSpace = THREE.SRGBColorSpace;
+                    officialTex.anisotropy = Math.min(isMobileDevice ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
+                    officialTex.minFilter = THREE.LinearMipmapLinearFilter;
+                    officialTex.magFilter = THREE.LinearFilter;
+                    officialTex.needsUpdate = true;
+
+                    const prevDefault = defaultBannerTexture;
+                    const usingDefault = (currentBannerTexture === prevDefault);
+                    defaultBannerTexture = officialTex;
+                    if (usingDefault) {
+                        currentBannerTexture = officialTex;
+                        bannerFrontMesh.material.map = officialTex;
+                        bannerFrontMesh.material.needsUpdate = true;
+                    }
+                    officialImageLoaded = true;
+                    if (prevDefault && prevDefault !== officialTex) {
+                        prevDefault.dispose();
+                    }
+                } catch (err) {
+                    console.warn('Erro ao carregar textura oficial:', err);
+                }
+            };
+            img.src = imgSrc;
         }
 
         function createDowelRod(length, radius) {
@@ -1992,8 +2155,11 @@
          * @param {number} progress - 0 (totalmente enrolado no topo) até 1 (totalmente aberto)
          * @param {number} time - tempo decorrido para leve balanço natural do tecido
          */
-        function updateBannerDeformation(progress, time) {
+        function updateBannerDeformation(progress, time, force = false) {
             const p = clamp(progress, 0, 1);
+            if (!force && Math.abs(p - lastDeformedProgress) <= 1e-4) return;
+            lastDeformedProgress = p;
+
             const minHanging = 0.022; // 2.2cm presos ao bastão superior
             const sSplit = lerp(minHanging, BANNER_H, p);
             const rolledLength = Math.max(0, BANNER_H - sSplit);
@@ -2011,7 +2177,7 @@
 
             // Suaviza o deslocamento do bastão inferior quando o banner está 100% aberto
             const rodRollBlend = smoothstep(0.0, 0.06, 1 - p);
-            const swayAmp = 0.0022 * p * p; // leve movimento de ar apenas quando desenrolado
+            const swayAmp = (p < 0.999 && !prefersReducedMotion) ? 0.0022 * p * p : 0; // leve ondulação durante desenrolamento
 
             const frontPos = bannerFrontGeo.attributes.position;
             const frontNorm = bannerFrontGeo.attributes.normal;
@@ -2121,22 +2287,25 @@
             const purineGeo = createIntroBaseRingGeometry(true);
             const pyrimidineGeo = createIntroBaseRingGeometry(false);
             const sugarGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.015, 5);
-            const phosGeo = new THREE.SphereGeometry(0.027, 20, 20);
+            const phosGeo = new THREE.SphereGeometry(0.027, 16, 14);
             const glycoGeo = new THREE.CylinderGeometry(0.0055, 0.0055, 0.030, 10);
-            const shockGeo = new THREE.TorusGeometry(0.095, 0.0042, 10, 36);
+            const hBondGeo = new THREE.CylinderGeometry(0.0038, 0.0038, 0.056, 8);
+            const shockGeo = new THREE.TorusGeometry(0.095, 0.0042, 10, 32);
 
-            // Materiais físicos distintos para as 4 bases nitrogenadas e esqueleto metálico
+            // Materiais físicos distintos compartilhados para as 4 bases e esqueleto metálico
+            const BaseMatClass = isMobileDevice ? THREE.MeshStandardMaterial : THREE.MeshPhysicalMaterial;
+            const coatProps = isMobileDevice ? {} : { clearcoat: 0.58 };
             const BASE_MATS = {
-                A: new THREE.MeshPhysicalMaterial({ color: '#b91c1c', emissive: '#64080c', emissiveIntensity: 0.55, roughness: 0.22, metalness: 0.2, clearcoat: 0.6 }),
-                T: new THREE.MeshPhysicalMaterial({ color: '#f8fafc', emissive: '#64748b', emissiveIntensity: 0.35, roughness: 0.24, metalness: 0.15, clearcoat: 0.55 }),
-                C: new THREE.MeshPhysicalMaterial({ color: '#fb7185', emissive: '#881337', emissiveIntensity: 0.45, roughness: 0.24, metalness: 0.18, clearcoat: 0.55 }),
-                G: new THREE.MeshPhysicalMaterial({ color: '#f59e0b', emissive: '#78350f', emissiveIntensity: 0.52, roughness: 0.22, metalness: 0.32, clearcoat: 0.65 })
+                A: new BaseMatClass({ color: '#b91c1c', emissive: '#64080c', emissiveIntensity: 0.55, roughness: 0.22, metalness: 0.2, ...coatProps }),
+                T: new BaseMatClass({ color: '#f8fafc', emissive: '#64748b', emissiveIntensity: 0.35, roughness: 0.24, metalness: 0.15, ...coatProps }),
+                C: new BaseMatClass({ color: '#fb7185', emissive: '#881337', emissiveIntensity: 0.45, roughness: 0.24, metalness: 0.18, ...coatProps }),
+                G: new BaseMatClass({ color: '#f59e0b', emissive: '#78350f', emissiveIntensity: 0.52, roughness: 0.22, metalness: 0.32, ...coatProps })
             };
 
-            const backboneMatL = new THREE.MeshStandardMaterial({ color: '#e11d48', emissive: '#580819', emissiveIntensity: 0.48, roughness: 0.20, metalness: 0.72 });
-            const backboneMatR = new THREE.MeshStandardMaterial({ color: '#e2e8f0', emissive: '#334155', emissiveIntensity: 0.36, roughness: 0.20, metalness: 0.78 });
+            const backboneMatL = new THREE.MeshStandardMaterial({ color: '#e11d48', emissive: '#580819', emissiveIntensity: 0.48, roughness: 0.20, metalness: 0.72, envMapIntensity: 0.85 });
+            const backboneMatR = new THREE.MeshStandardMaterial({ color: '#e2e8f0', emissive: '#334155', emissiveIntensity: 0.36, roughness: 0.20, metalness: 0.78, envMapIntensity: 0.85 });
             const sugarMat = new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0c4a6e', emissiveIntensity: 0.35, roughness: 0.28, metalness: 0.45 });
-            const hBondMat = new THREE.MeshBasicMaterial({ color: '#7dd3fc', transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending });
+            const hBondMat = new THREE.MeshBasicMaterial({ color: '#7dd3fc', transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false });
 
             const helixStartY = 0.56;
             const helixStepY = 0.175;
@@ -2157,9 +2326,9 @@
 
                 // Nucleotídeo esquerdo (Fita 5'→3')
                 const leftUnit = new THREE.Group();
-                const phosL = new THREE.Mesh(phosGeo, backboneMatL.clone());
+                const phosL = new THREE.Mesh(phosGeo, backboneMatL);
                 phosL.position.x = -helixRadius;
-                const sugarL = new THREE.Mesh(sugarGeo, sugarMat.clone());
+                const sugarL = new THREE.Mesh(sugarGeo, sugarMat);
                 sugarL.position.x = -0.135;
                 const glycoL = new THREE.Mesh(glycoGeo, backboneMatL);
                 glycoL.rotation.z = Math.PI / 2;
@@ -2167,16 +2336,16 @@
 
                 const ringL = new THREE.Mesh(
                     isPurineCode(pair.top) ? purineGeo : pyrimidineGeo,
-                    BASE_MATS[pair.top].clone()
+                    BASE_MATS[pair.top]
                 );
                 ringL.position.x = -0.105;
                 leftUnit.add(phosL, sugarL, glycoL, ringL);
 
                 // Nucleotídeo direito (Fita 3'→5')
                 const rightUnit = new THREE.Group();
-                const phosR = new THREE.Mesh(phosGeo, backboneMatR.clone());
+                const phosR = new THREE.Mesh(phosGeo, backboneMatR);
                 phosR.position.x = helixRadius;
-                const sugarR = new THREE.Mesh(sugarGeo, sugarMat.clone());
+                const sugarR = new THREE.Mesh(sugarGeo, sugarMat);
                 sugarR.position.x = 0.135;
                 const glycoR = new THREE.Mesh(glycoGeo, backboneMatR);
                 glycoR.rotation.z = Math.PI / 2;
@@ -2184,21 +2353,18 @@
 
                 const ringR = new THREE.Mesh(
                     isPurineCode(pair.bottom) ? purineGeo : pyrimidineGeo,
-                    BASE_MATS[pair.bottom].clone()
+                    BASE_MATS[pair.bottom]
                 );
                 ringR.rotation.y = Math.PI;
                 ringR.position.x = 0.105;
                 rightUnit.add(phosR, sugarR, glycoR, ringR);
 
-                // Pontes de hidrogênio luminosas (3 para G≡C, 2 para A=T)
+                // Pontes de hidrogênio luminosas compartilhando geometria e material (3 para G≡C, 2 para A=T)
                 const bondsGroup = new THREE.Group();
                 const offsets = pair.bonds === 3 ? [-0.014, 0, 0.014] : [-0.0095, 0.0095];
                 const bondCenterX = isPurineCode(pair.top) ? 0.018 : -0.018;
                 offsets.forEach((oz) => {
-                    const bond = new THREE.Mesh(
-                        new THREE.CylinderGeometry(0.0038, 0.0038, 0.056, 8),
-                        hBondMat.clone()
-                    );
+                    const bond = new THREE.Mesh(hBondGeo, hBondMat);
                     bond.rotation.z = Math.PI / 2;
                     bond.position.set(bondCenterX, 0, oz);
                     bondsGroup.add(bond);
@@ -2243,7 +2409,7 @@
                         mid.x *= 1.06;
                         mid.z *= 1.06;
                         const curve = new THREE.QuadraticBezierCurve3(p0, mid, p1);
-                        const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.010, 10, false), mat.clone());
+                        const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.010, 10, false), mat);
                         mesh.visible = false;
                         introGroup.add(mesh);
                         return { mesh, appearIndex: idx };
@@ -2269,8 +2435,21 @@
             introEnergyCore.visible = false;
             introGroup.add(introEnergyCore);
 
+            // Textura radial suave (sprite) para partículas circulares em vez de quadrados
+            const spriteCanvas = document.createElement('canvas');
+            spriteCanvas.width = 64;
+            spriteCanvas.height = 64;
+            const spCtx = spriteCanvas.getContext('2d');
+            const spGrad = spCtx.createRadialGradient(32, 32, 2, 32, 32, 30);
+            spGrad.addColorStop(0, 'rgba(255,255,255,1)');
+            spGrad.addColorStop(0.4, 'rgba(253,164,175,0.65)');
+            spGrad.addColorStop(1, 'rgba(253,164,175,0)');
+            spCtx.fillStyle = spGrad;
+            spCtx.fillRect(0, 0, 64, 64);
+            const particleSpriteTex = new THREE.CanvasTexture(spriteCanvas);
+
             // Partículas moleculares flutuantes ao redor da hélice
-            const pCount = 160;
+            const pCount = isMobileDevice ? 80 : 160;
             const pPositions = new Float32Array(pCount * 3);
             for (let i = 0; i < pCount; i++) {
                 const r = 0.34 + Math.random() * 1.95;
@@ -2283,7 +2462,8 @@
             pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
             const pMat = new THREE.PointsMaterial({
                 color: '#fda4af',
-                size: 0.024,
+                map: particleSpriteTex,
+                size: 0.036,
                 transparent: true,
                 opacity: 0.72,
                 blending: THREE.AdditiveBlending,
@@ -2293,20 +2473,25 @@
             introGroup.add(introParticles);
         }
 
+        const STUDIO_COLORS = {
+            darkTop: new THREE.Color('#09050b'),
+            lightTop: new THREE.Color('#dce2eb'),
+            darkHorizon: new THREE.Color('#1c0910'),
+            lightHorizon: new THREE.Color('#f1f4f8'),
+            darkBot: new THREE.Color('#0b060a'),
+            lightBot: new THREE.Color('#cfd6e0')
+        };
+        let lastStudioBrightness = -1;
+
         // Atualiza o ambiente (cores do domo + luzes) entre dark biotech (0) e estúdio claro (1)
         function setStudioBrightness(t) {
             const b = clamp(t, 0, 1);
+            if (Math.abs(b - lastStudioBrightness) <= 1e-4) return;
+            lastStudioBrightness = b;
 
-            const darkTop = new THREE.Color('#09050b');
-            const lightTop = new THREE.Color('#dce2eb');
-            const darkHorizon = new THREE.Color('#1c0910');
-            const lightHorizon = new THREE.Color('#f1f4f8');
-            const darkBot = new THREE.Color('#0b060a');
-            const lightBot = new THREE.Color('#cfd6e0');
-
-            studioBgMat.uniforms.uTopColor.value.lerpColors(darkTop, lightTop, b);
-            studioBgMat.uniforms.uHorizonColor.value.lerpColors(darkHorizon, lightHorizon, b);
-            studioBgMat.uniforms.uBottomColor.value.lerpColors(darkBot, lightBot, b);
+            studioBgMat.uniforms.uTopColor.value.lerpColors(STUDIO_COLORS.darkTop, STUDIO_COLORS.lightTop, b);
+            studioBgMat.uniforms.uHorizonColor.value.lerpColors(STUDIO_COLORS.darkHorizon, STUDIO_COLORS.lightHorizon, b);
+            studioBgMat.uniforms.uBottomColor.value.lerpColors(STUDIO_COLORS.darkBot, STUDIO_COLORS.lightBot, b);
 
             hemiLight.intensity = lerp(0.28, 1.15, b);
             keyLight.intensity = lerp(0.35, 1.48, b);
@@ -2317,6 +2502,10 @@
             contactShadowMesh.material.opacity = lerp(0.0, 0.75, b);
         }
 
+        const _introPhase2StartPos = new THREE.Vector3(Math.sin(0.30) * 0.90, 1.70, Math.cos(0.30) * 0.90);
+        const _introPhase2StartTgt = new THREE.Vector3(0, 1.62, 0);
+        const _introOverviewOut = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
+
         // Executa o quadro atual da animação de introdução (0s -> 9.6s)
         function updateIntroAnimation(dt) {
             if (!introState.active) return;
@@ -2324,10 +2513,21 @@
             introState.time += dt;
             const t = introState.time;
 
-            const progressPct = clamp((t / introState.duration) * 100, 0, 100);
-            document.getElementById('intro-progress-bar').style.width = `${progressPct}%`;
+            if (!cachedDom.introProgressBar) cachedDom.introProgressBar = document.getElementById('intro-progress-bar');
+            if (!cachedDom.phaseTitleEl) cachedDom.phaseTitleEl = document.getElementById('intro-phase-title');
 
-            const phaseTitleEl = document.getElementById('intro-phase-title');
+            const progressNorm = clamp(t / introState.duration, 0, 1);
+            if (cachedDom.introProgressBar) {
+                cachedDom.introProgressBar.style.transform = `scaleX(${progressNorm.toFixed(4)})`;
+            }
+
+            const phaseTitleEl = cachedDom.phaseTitleEl;
+            const setPhaseTitle = (title) => {
+                if (phaseTitleEl && title !== lastIntroPhaseText) {
+                    lastIntroPhaseText = title;
+                    phaseTitleEl.textContent = title;
+                }
+            };
 
             // -----------------------------------------------------------------------
             // FASE 1 (0.0s a 4.5s): Pareamento Sequencial dos 8 Nucleotídeos
@@ -2339,7 +2539,7 @@
                 introGroup.visible = true;
                 introEnergyCore.visible = false;
 
-                phaseTitleEl.textContent = 'Fase 1 • Pareamento Molecular (Purina ↔ Pirimidina)';
+                setPhaseTitle('Fase 1 • Pareamento molecular (purina ↔ pirimidina)');
 
                 const pairInterval = 0.48;
                 const pairAnimDur = 0.56;
@@ -2352,11 +2552,12 @@
                 let activeIdx = 0;
                 let maxFlash = 0;
 
-                dnaPairObjects.forEach((obj, idx) => {
+                for (let idx = 0; idx < dnaPairObjects.length; idx++) {
+                    const obj = dnaPairObjects[idx];
                     const localT = (t - idx * pairInterval) / pairAnimDur;
                     if (localT <= 0) {
                         obj.holder.visible = false;
-                        return;
+                        continue;
                     }
                     obj.holder.visible = true;
                     activeIdx = idx;
@@ -2375,14 +2576,12 @@
                     const flash = localT > 0.68 && localT < 1.32 ? Math.sin((localT - 0.68) * Math.PI / 0.64) : 0;
                     if (flash > maxFlash) maxFlash = flash;
 
+                    obj.bondsGroup.visible = bondP > 0.005;
                     obj.bondsGroup.scale.set(
                         Math.max(0.001, bondP),
                         Math.max(0.001, bondP + flash * 0.55),
                         Math.max(0.001, bondP + flash * 0.55)
                     );
-                    obj.bondsGroup.children.forEach((b) => {
-                        b.material.opacity = clamp(bondP * 0.92 + flash * 0.45, 0, 1);
-                    });
 
                     if (localT > 0.65 && localT < 1.55) {
                         const waveP = clamp((localT - 0.65) / 0.9, 0, 1);
@@ -2393,14 +2592,15 @@
                         obj.shockwaveRing.visible = false;
                         obj.shockwaveRing.material.opacity = 0;
                     }
-                });
+                }
 
                 // Mostra as fitas fosfato-açúcar conforme os pares acoplam
-                backboneSegments.forEach((seg) => {
+                for (let i = 0; i < backboneSegments.length; i++) {
+                    const seg = backboneSegments[i];
                     const segT = (t - seg.appearIndex * pairInterval) / 0.4;
                     seg.mesh.visible = segT > 0.32;
                     seg.mesh.scale.setScalar(1);
-                });
+                }
 
                 // Acompanha índice do par ativo
                 if (activeIdx !== introState.lastShownPair) {
@@ -2429,7 +2629,7 @@
                 const p2 = clamp((t - 4.5) / 2.7, 0, 1);
                 const p2Smooth = easeInOutCubic(p2);
 
-                phaseTitleEl.textContent = 'Fase 2 • Metamorfose Molecular → Tripé UFPA';
+                setPhaseTitle('Fase 2 • Montagem do tripé UFPA');
 
                 // Clareia gradualmente o estúdio
                 setStudioBrightness(smoothstep(0.05, 0.92, p2));
@@ -2448,7 +2648,8 @@
                 introEnergyCore.material.opacity = energyPulse * 0.78;
                 introEnergyCore.scale.set(lerp(1.4, 0.55, p2), clamp(p2 * 1.4, 0.25, 1), lerp(1.4, 0.55, p2));
 
-                dnaPairObjects.forEach((obj) => {
+                for (let idx = 0; idx < dnaPairObjects.length; idx++) {
+                    const obj = dnaPairObjects[idx];
                     obj.holder.visible = true;
                     obj.shockwaveRing.visible = false;
                     const radialScale = lerp(1.0, 0.08, collapseP);
@@ -2456,12 +2657,13 @@
                     obj.leftUnit.position.set(0, 0, 0);
                     obj.rightUnit.position.set(0, 0, 0);
                     obj.bondsGroup.scale.setScalar(fadeOutDNA);
-                });
+                }
 
-                backboneSegments.forEach((seg) => {
+                for (let i = 0; i < backboneSegments.length; i++) {
+                    const seg = backboneSegments[i];
                     seg.mesh.visible = fadeOutDNA > 0.02;
                     seg.mesh.scale.set(lerp(1, 0.1, collapseP), 1, lerp(1, 0.1, collapseP));
-                });
+                }
 
                 // Abertura progressiva do tripé (3 pernas a 120° + mastro telescópico + pés em y=0)
                 const tripodP = smoothstep(0.18, 0.95, p2);
@@ -2473,16 +2675,12 @@
                 unrollProgress = 0.0;
                 updateBannerDeformation(0.0, t);
 
-                // Afastamento cinematográfico da câmera até o plano geral
-                const startPos = new THREE.Vector3(Math.sin(0.30) * 0.90, 1.70, Math.cos(0.30) * 0.90);
-                const endPos = getOverviewCameraPose().pos;
-                const startTgt = new THREE.Vector3(0, 1.62, 0);
-                const endTgt = getOverviewCameraPose().target;
-
+                // Afastamento cinematográfico da câmera até o plano geral (sem alocação de vetores)
+                const overview = getOverviewCameraPose(_introOverviewOut);
                 const orbitOffset = Math.sin(p2Smooth * Math.PI) * 0.72;
-                camera.position.lerpVectors(startPos, endPos, p2Smooth);
+                camera.position.lerpVectors(_introPhase2StartPos, overview.pos, p2Smooth);
                 camera.position.x += orbitOffset;
-                controls.target.lerpVectors(startTgt, endTgt, p2Smooth);
+                controls.target.lerpVectors(_introPhase2StartTgt, overview.target, p2Smooth);
                 camera.lookAt(controls.target);
 
                 // -----------------------------------------------------------------------
@@ -2496,7 +2694,7 @@
                 setTripodDeployment(1.0);
                 bannerSystemGroup.visible = true;
 
-                phaseTitleEl.textContent = 'Fase 3 • Desenrolamento em Espiral de Arquimedes';
+                setPhaseTitle('Fase 3 • Abertura do banner');
 
                 // Desenrola suavemente com leve amortecimento no final
                 unrollProgress = easeInOutCubic(p3);
@@ -2504,10 +2702,11 @@
                 updateBannerDeformation(unrollProgress, t);
                 syncRollUI(unrollProgress);
 
-                // Pequeno ajuste elegante de câmera acompanhando a abertura
-                const overview = getOverviewCameraPose();
-                camera.position.lerp(overview.pos, 0.08);
-                controls.target.lerp(overview.target, 0.08);
+                // Pequeno ajuste suave independente de FPS acompanhando a abertura
+                const overview = getOverviewCameraPose(_introOverviewOut);
+                const camAlpha = 1 - Math.exp(-5.0 * dt);
+                camera.position.lerp(overview.pos, camAlpha);
+                controls.target.lerp(overview.target, camAlpha);
                 camera.lookAt(controls.target);
 
             } else {
@@ -2526,14 +2725,16 @@
             unrollProgress = 1.0;
             targetUnrollProgress = 1.0;
             isRollAnimating = false;
-            updateBannerDeformation(1.0, clock ? clock.getElapsedTime() : 0);
+            updateBannerDeformation(1.0, clock ? clock.getElapsedTime() : 0, true);
             syncRollUI(1.0);
 
             // Esconde overlay da intro e exibe UI interativa
             const introOverlay = document.getElementById('intro-overlay');
             const mainUI = document.getElementById('main-ui');
             introOverlay.classList.add('opacity-0');
-            setTimeout(() => {
+            if (finishIntroTimerId) clearTimeout(finishIntroTimerId);
+            finishIntroTimerId = setTimeout(() => {
+                finishIntroTimerId = null;
                 if (!introState.active) introOverlay.style.display = 'none';
             }, immediate ? 50 : 650);
 
@@ -2557,6 +2758,10 @@
             introState.active = true;
             introState.time = 0;
             introState.lastShownPair = -1;
+            lastIntroPhaseText = '';
+            lastStudioBrightness = -1;
+            lastTripodDeploy = -1;
+            lastDeformedProgress = -1;
             controls.enabled = false;
 
             const introOverlay = document.getElementById('intro-overlay');
@@ -2571,7 +2776,7 @@
         // =========================================================================
         // 9. MAPEAMENTO EXATO DE CÂMERA PARA CADA SEÇÃO DO BANNER
         // =========================================================================
-        function getOverviewCameraPose() {
+        function getOverviewCameraPose(out) {
             const aspect = window.innerWidth / Math.max(1, window.innerHeight);
             const fovRad = THREE.MathUtils.degToRad(camera.fov);
 
@@ -2582,6 +2787,11 @@
             const distH = (totalW / 2) / (Math.tan(fovRad / 2) * aspect);
             const dist = Math.max(distV, distH) * 1.12;
 
+            if (out) {
+                out.pos.set(0.18, 1.15, BANNER_Z + dist);
+                out.target.set(0, 1.06, BANNER_Z);
+                return out;
+            }
             return {
                 pos: new THREE.Vector3(0.18, 1.15, BANNER_Z + dist),
                 target: new THREE.Vector3(0, 1.06, BANNER_Z)
@@ -2657,20 +2867,14 @@
             triggerSectionHighlight(rect);
             setActiveSectionUI(sectionId);
 
-            // Mostra atalho contextual entre Diagnóstico Molecular e o Card de Aplicações
+            // Mostra atalho contextual para abrir a página dedicada de Referências ABNT
             const ctxPill = document.getElementById('context-pill');
             const ctxText = document.getElementById('context-pill-text');
             const ctxBtn = document.getElementById('context-pill-btn-label');
 
-            if (sectionId === 'molecular') {
-                ctxText.textContent = 'Card complementar no topo direito:';
-                ctxBtn.textContent = 'Ver Aplicações ↗';
-                ctxPill.dataset.target = 'aplicacoes';
-                ctxPill.classList.remove('hidden');
-            } else if (sectionId === 'aplicacoes') {
-                ctxText.textContent = 'Seção principal no canto inferior esquerdo:';
-                ctxBtn.textContent = '↙ Voltar a Diag. Molecular';
-                ctxPill.dataset.target = 'molecular';
+            if (sectionId === 'referencias') {
+                ctxText.textContent = 'Fontes bibliográficas completas:';
+                ctxBtn.textContent = 'Abrir Referências (ABNT) ↗';
                 ctxPill.classList.remove('hidden');
             } else {
                 ctxPill.classList.add('hidden');
@@ -2687,25 +2891,30 @@
         // =========================================================================
         function syncRollUI(val) {
             const pct = Math.round(clamp(val, 0, 1) * 100);
-            document.getElementById('slider-roll').value = pct;
-            document.getElementById('roll-percent').textContent = `${pct}%`;
+            if (pct === lastRollPct) return;
+            lastRollPct = pct;
 
-            const labelEl = document.getElementById('label-toggle-roll');
-            const iconEl = document.getElementById('icon-roll');
+            if (!cachedDom.slider) cachedDom.slider = document.getElementById('slider-roll');
+            if (!cachedDom.percent) cachedDom.percent = document.getElementById('roll-percent');
+            if (!cachedDom.label) cachedDom.label = document.getElementById('label-toggle-roll');
+            if (!cachedDom.icon) cachedDom.icon = document.getElementById('icon-roll');
+
+            if (cachedDom.slider) cachedDom.slider.value = pct;
+            if (cachedDom.percent) cachedDom.percent.textContent = `${pct}%`;
+
             if (pct > 50) {
-                labelEl.textContent = 'Enrolar Banner';
-                iconEl.style.transform = 'rotate(0deg)';
+                if (cachedDom.label) cachedDom.label.textContent = 'Enrolar banner';
+                if (cachedDom.icon) cachedDom.icon.style.transform = 'rotate(0deg)';
             } else {
-                labelEl.textContent = 'Desenrolar Banner';
-                iconEl.style.transform = 'rotate(180deg)';
+                if (cachedDom.label) cachedDom.label.textContent = 'Desenrolar banner';
+                if (cachedDom.icon) cachedDom.icon.style.transform = 'rotate(180deg)';
             }
         }
 
         function setActiveSectionUI(sectionId) {
             activeSectionId = sectionId;
             document.querySelectorAll('.nav-btn').forEach((btn) => {
-                const isMatch = btn.dataset.section === sectionId ||
-                    (sectionId === 'aplicacoes' && btn.dataset.section === 'molecular');
+                const isMatch = btn.dataset.section === sectionId;
                 btn.classList.toggle('active', isMatch);
                 if (isMatch) {
                     btn.setAttribute('aria-current', 'true');
@@ -2763,12 +2972,6 @@
             // Reset de visão geral
             document.getElementById('btn-reset-view').addEventListener('click', () => focusSection('geral'));
 
-            // Atalho contextual (Diagnóstico Molecular <-> Card de Aplicações)
-            document.getElementById('btn-jump-aplicacoes').addEventListener('click', () => {
-                const target = document.getElementById('context-pill').dataset.target || 'aplicacoes';
-                focusSection(target);
-            });
-
             // Botão alternador Enrolar / Desenrolar
             document.getElementById('btn-toggle-roll').addEventListener('click', () => {
                 if (introState.active) finishIntro(true);
@@ -2809,9 +3012,26 @@
                     const img = new Image();
                     img.onload = () => {
                         try {
-                            const customTex = new THREE.Texture(img);
+                            const maxTexSize = renderer && renderer.capabilities ? renderer.capabilities.maxTextureSize : 2048;
+                            const maxCap = Math.min(maxTexSize || 2048, isMobileDevice ? 1536 : 2048);
+                            const natW = img.naturalWidth || CANVAS_W;
+                            const natH = img.naturalHeight || CANVAS_H;
+                            const scale = Math.min(1, maxCap / Math.max(natW, natH));
+                            const upW = Math.max(1, Math.round(natW * scale));
+                            const upH = Math.max(1, Math.round(natH * scale));
+                            const upCanvas = document.createElement('canvas');
+                            upCanvas.width = upW;
+                            upCanvas.height = upH;
+                            const upCtx = upCanvas.getContext('2d');
+                            upCtx.imageSmoothingEnabled = true;
+                            upCtx.imageSmoothingQuality = 'high';
+                            upCtx.drawImage(img, 0, 0, upW, upH);
+
+                            const customTex = new THREE.CanvasTexture(upCanvas);
                             customTex.colorSpace = THREE.SRGBColorSpace;
-                            customTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+                            customTex.anisotropy = Math.min(isMobileDevice ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
+                            customTex.minFilter = THREE.LinearMipmapLinearFilter;
+                            customTex.magFilter = THREE.LinearFilter;
                             customTex.needsUpdate = true;
 
                             if (currentBannerTexture && currentBannerTexture !== defaultBannerTexture) {
@@ -2821,7 +3041,7 @@
                             bannerFrontMesh.material.map = customTex;
                             bannerFrontMesh.material.needsUpdate = true;
                             resetTexBtn.classList.remove('hidden');
-                            showToast('Imagem própria aplicada ao banner 3D!');
+                            showToast('Imagem aplicada ao banner 3D.');
                         } catch (err) {
                             showToast('Não foi possível aplicar a imagem selecionada.');
                         }
@@ -2841,7 +3061,7 @@
                 bannerFrontMesh.material.map = defaultBannerTexture;
                 bannerFrontMesh.material.needsUpdate = true;
                 resetTexBtn.classList.add('hidden');
-                showToast('Textura fiel HD restaurada.');
+                showToast('Arte original do banner restaurada.');
             });
         }
 
@@ -2863,10 +3083,10 @@
                 camera.position.set(0, 0.7, 0.95);
 
                 renderer = new THREE.WebGLRenderer({
-                    antialias: true,
+                    antialias: !isMobileDevice,
                     powerPreference: 'high-performance'
                 });
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2));
                 renderer.setSize(window.innerWidth, window.innerHeight);
                 renderer.outputColorSpace = THREE.SRGBColorSpace;
                 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -2874,6 +3094,25 @@
                 renderer.shadowMap.enabled = true;
                 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
                 container.appendChild(renderer.domElement);
+
+                // IBL realista suave para superfícies metálicas (alumínio e cromo do tripé)
+                pmremGenerator = new THREE.PMREMGenerator(renderer);
+                envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+                scene.environment = envRT.texture;
+
+                renderer.domElement.addEventListener('webglcontextlost', (e) => {
+                    e.preventDefault();
+                    isContextLost = true;
+                    if (rafId !== null) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
+                });
+                renderer.domElement.addEventListener('webglcontextrestored', () => {
+                    isContextLost = false;
+                    if (clock) clock.getDelta();
+                    if (!isPageHidden && rafId === null) animate();
+                });
 
                 // OrbitControls com amortecimento suave e cancelamento imediato de animações automáticas
                 controls = new OrbitControls(camera, renderer.domElement);
@@ -2899,10 +3138,10 @@
                 buildIntroDNAObjects();
                 bindUIEvents();
 
-                // Garante que fontes web estejam carregadas e re-renderiza a textura caso terminem depois
+                // Garante que fontes web estejam carregadas e re-renderiza a textura fallback caso ainda esteja ativa
                 if (document.fonts && document.fonts.ready) {
                     document.fonts.ready.then(() => {
-                        if (currentBannerTexture === defaultBannerTexture) {
+                        if (!officialImageLoaded && currentBannerTexture === defaultBannerTexture) {
                             const crispTex = createBannerCanvasTexture();
                             defaultBannerTexture.dispose();
                             defaultBannerTexture = crispTex;
@@ -2913,10 +3152,22 @@
                     });
                 }
 
-                // Evento responsivo de redimensionamento
+                // Eventos responsivos e ciclo de vida
                 window.addEventListener('resize', onWindowResize);
+                window.addEventListener('orientationchange', onOrientationResize);
+                document.addEventListener('visibilitychange', onVisibilityChange);
+                window.addEventListener('pagehide', disposeBannerScene);
+                if (motionMediaQuery && motionMediaQuery.addEventListener) {
+                    motionMediaQuery.addEventListener('change', (e) => {
+                        prefersReducedMotion = e.matches;
+                        if (prefersReducedMotion && introState.active) finishIntro(true);
+                    });
+                }
 
                 clock = new THREE.Clock();
+                if (prefersReducedMotion) {
+                    finishIntro(true);
+                }
                 animate();
             } catch (err) {
                 console.error('Erro ao inicializar a cena 3D:', err);
@@ -2924,15 +3175,94 @@
             }
         }
 
+        function onOrientationResize() {
+            setTimeout(onWindowResize, 120);
+        }
+
         function onWindowResize() {
             if (!camera || !renderer) return;
             camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
             camera.updateProjectionMatrix();
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
         }
 
+        function onVisibilityChange() {
+            isPageHidden = document.hidden;
+            if (isPageHidden) {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            } else if (!isContextLost && rafId === null) {
+                if (clock) clock.getDelta();
+                animate();
+            }
+        }
+
+        function disposeBannerScene() {
+            window.removeEventListener('resize', onWindowResize);
+            window.removeEventListener('orientationchange', onOrientationResize);
+            document.removeEventListener('visibilitychange', onVisibilityChange);
+            window.removeEventListener('pagehide', disposeBannerScene);
+
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            if (finishIntroTimerId) {
+                clearTimeout(finishIntroTimerId);
+                finishIntroTimerId = null;
+            }
+
+            if (scene) {
+                const seenGeo = new Set();
+                const seenMat = new Set();
+                const seenTex = new Set();
+                scene.traverse((obj) => {
+                    if (obj.geometry && !seenGeo.has(obj.geometry)) {
+                        seenGeo.add(obj.geometry);
+                        obj.geometry.dispose();
+                    }
+                    if (obj.material) {
+                        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                        for (let i = 0; i < mats.length; i++) {
+                            const mat = mats[i];
+                            if (!mat || seenMat.has(mat)) continue;
+                            seenMat.add(mat);
+                            for (const key in mat) {
+                                const val = mat[key];
+                                if (val && val.isTexture && !seenTex.has(val)) {
+                                    seenTex.add(val);
+                                    val.dispose();
+                                }
+                            }
+                            mat.dispose();
+                        }
+                    }
+                });
+            }
+
+            if (defaultBannerTexture) defaultBannerTexture.dispose();
+            if (currentBannerTexture && currentBannerTexture !== defaultBannerTexture) currentBannerTexture.dispose();
+            if (envRT) { envRT.dispose(); envRT = null; }
+            if (pmremGenerator) { pmremGenerator.dispose(); pmremGenerator = null; }
+            if (controls) { controls.dispose(); controls = null; }
+            if (renderer) {
+                renderer.dispose();
+                if (renderer.domElement && renderer.domElement.parentNode) {
+                    renderer.domElement.parentNode.removeChild(renderer.domElement);
+                }
+                renderer = null;
+            }
+        }
+
         function animate() {
-            requestAnimationFrame(animate);
+            if (isPageHidden || isContextLost) {
+                rafId = null;
+                return;
+            }
+            rafId = requestAnimationFrame(animate);
 
             const dt = Math.min(clock.getDelta(), 0.05);
             const elapsed = clock.getElapsedTime();
@@ -2954,7 +3284,7 @@
                     syncRollUI(unrollProgress);
                 }
 
-                // Atualiza malha da lona (espiral + leve balanço de tecido)
+                // Atualiza malha da lona apenas quando o enrolamento muda
                 updateBannerDeformation(unrollProgress, elapsed);
 
                 // Interpolação suave da câmera ao focar seções
